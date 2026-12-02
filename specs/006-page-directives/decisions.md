@@ -2,9 +2,10 @@
 
 ## Article XIII is amended rather than the directives shipped as a separate extension
 
-Sam, 2026-12-02. The theme registers `timeline`, `timeline-item`, `avatar` and `wordmark` itself.
-The amended article allows a directive that draws a daisyUI component for which Sphinx and the
-supported extensions write no markup. The rule it keeps is the one that matters: the page-body
+Sam, 2026-12-02. The theme registers `timeline`, `timeline-item` and `avatar` itself. The amended
+article allows a directive only when it directly draws one of daisyUI's own components, for which
+Sphinx and the supported extensions write no markup. Sam: "happy building and supporting custom
+directives but ONLY if they directly relate to daisyui components". The rule it keeps is the one that matters: the page-body
 styles never restyle what another extension writes. A separate opt-in extension was the
 alternative; it would have cost every site one line in `extensions` and the theme a second entry
 point for no gain.
@@ -20,3 +21,10 @@ A site building with `-W` sees the mistake instead of shipping it.
 
 Self-resolved. Nobody sets out to centre the page: it changes every site's wide-screen look. It is
 written into spec 001 in this pull request, so that spec reads as current.
+
+## The wordmark is not ported
+
+Sam, 2026-12-02. The prototype's `wordmark` directive draws a logo in place of the page title. It
+is not a daisyUI component, so under the amended Article XIII it does not belong in the theme.
+samueljennings.dev does not use it. Its styles in the prototype's `content.css` (the hidden title,
+`.daisy-wordmark`, and the wordmark case of the introduction rule) are left behind with it.

@@ -1,4 +1,4 @@
-# Feature Specification: Timelines, page avatars and wordmarks, and pages without the right sidebar
+# Feature Specification: Timelines, page avatars, and pages without the right sidebar
 
 **Feature Branch**: `006-page-directives`
 
@@ -18,14 +18,18 @@ goal id.
 
 ## Summary
 
-A site author writes a page's events as a timeline, heads a page with a portrait beside its title
-or a logo in place of it, and lets a single page give up its secondary sidebar so the text takes
+A site author writes a page's events as a timeline, heads a page with a portrait beside its title,
+and lets a single page give up its secondary sidebar so the text takes
 the room. Each is drawn as a daisyUI component, so it follows every daisyUI theme in light and
 dark.
 
 These are the first directives the theme registers. Article XIII is amended in this feature to
-allow directives that draw a daisyUI component for which Sphinx and the supported extensions write
-no markup of their own. The page-body styles still never restyle what another extension writes.
+allow a directive only when it draws one of daisyUI's own components (timeline, avatar), for which
+Sphinx and the supported extensions write no markup. A directive that is not a daisyUI component
+stays out of the theme. The page-body styles still never restyle what another extension writes.
+
+The prototype also has a `wordmark` directive, a logo drawn in place of the page title. It is not a
+daisyUI component, so it is left out of this feature and does not reach main.
 
 The same pull request changes how every page sits on a wide screen: the layout becomes one
 centred block as wide as its three columns, so the navbar's ends line up with the sidebars' edges.
@@ -75,22 +79,20 @@ this branch against the same pages built on `92046eb`.
 
 ---
 
-### User Story 2 - A site author heads a page with an image (Priority: P2)
+### User Story 2 - A site author heads a page with an avatar (Priority: P2)
 
 A site author puts a portrait or a logo at the head of a page. The `avatar` directive draws an
-image in a daisyUI avatar frame, with a `:shape:` of circle (the default), rounded or square, a
+image in daisyUI's avatar component, with a `:shape:` of circle (the default), rounded or square, a
 `:size:` and an `:alt:` text. With `:beside-title:` it sits beside the page title and the
 paragraph under it, centred on them; with `:beside-title: title` it sits beside the title alone and
-the paragraph runs under both. On a narrow screen the avatar stacks above the title. The `wordmark`
-directive, placed after the page title, draws a logo in its place at a `:height:`. The title stays
-in the page, unseen, for the browser tab, the contents list and screen readers. Both directives
-take a `:dark:` image, drawn instead in dark mode.
+the paragraph runs under both. On a narrow screen the avatar stacks above the title. A `:dark:`
+image is drawn instead in dark mode.
 
 **Why this priority**: it gives a site a home page with a face or a brand on it, and
 samueljennings.dev's home page uses the avatar beside its title.
 
-**Independent Test**: build a test site with an avatar in each shape and each placement, and a
-wordmark with and without a dark image, on pages at the top of the site and two folders deep;
+**Independent Test**: build a test site with an avatar in each shape and each placement, with and
+without a dark image, on pages at the top of the site and two folders deep;
 check the image addresses, the alternative text and the page structure. Walk the home page of
 samueljennings.dev against `92046eb` at phone, tablet and desktop widths, in light and dark.
 
@@ -104,22 +106,19 @@ samueljennings.dev against `92046eb` at phone, tablet and desktop widths, in lig
    screen it sits above them.
 3. **Given** an `avatar` with `:beside-title: title`, **When** a reader views the page, **Then**
    the avatar sits beside the title alone, and the paragraph after the title runs under both.
-4. **Given** a page whose first paragraph follows the title, an avatar beside the title or a
-   wordmark, **When** a reader views it, **Then** that paragraph is drawn as the page's
-   introduction, as it is under a plain title.
-5. **Given** a `wordmark` after a page title, **When** the site builds, **Then** the logo is shown
-   where the title would be, the title is not visible, and the title is still the page's name in
-   the browser tab, the site navigation and to a screen reader.
-6. **Given** either directive with `:dark:`, **When** a reader switches between light and dark
+4. **Given** a page whose first paragraph follows the title and an avatar beside it, **When** a
+   reader views it, **Then** that paragraph is drawn as the page's introduction, as it is under a
+   plain title.
+5. **Given** an avatar with `:dark:`, **When** a reader switches between light and dark
    mode, **Then** the image for that mode is the one shown, and the other is not.
-7. **Given** an avatar with `:alt:`, **When** a screen reader reaches it, **Then** the text is
-   read; a wordmark's images are read as decoration, because the hidden title names the page.
-8. **Given** an image path that names no file the site copies, **When** the site builds, **Then**
+6. **Given** an avatar with `:alt:`, **When** a screen reader reaches it, **Then** the text is
+   read; with no `:alt:` the image is read as decoration.
+7. **Given** an image path that names no file the site copies, **When** the site builds, **Then**
    the build warns, naming the file, the line and the path.
-9. **Given** an image address starting with a scheme such as `https://`, **When** the site builds,
+8. **Given** an image address starting with a scheme such as `https://`, **When** the site builds,
    **Then** it is used as given.
-10. **Given** a path, size, height or alternative text holding markup characters, **When** the
-    site builds, **Then** each reaches the page escaped.
+9. **Given** a path, size or alternative text holding markup characters, **When** the site
+   builds, **Then** each reaches the page escaped.
 
 ---
 
@@ -158,10 +157,9 @@ not, and check which pages carry the secondary sidebar and how wide their text m
 - Two `timeline-item` directives with the same `:name:` give Sphinx's own duplicate-label warning.
 - An `avatar` with `:beside-title:` that is not right after the page title is drawn as a plain
   avatar where it is written.
-- A `wordmark` on a page with no title draws the logo, and hides nothing.
 - A `:shape:` or `:beside-title:` value outside its choices stops the directive with Sphinx's own
   error naming the allowed values.
-- An avatar or wordmark inside an element with the escape class is drawn the same way.
+- An avatar inside an element with the escape class is drawn the same way.
 
 ## Requirements *(mandatory)*
 
@@ -181,20 +179,18 @@ not, and check which pages carry the secondary sidebar and how wide their text m
 - **FR-005**: Content inside a `timeline` that is not a `timeline-item` MUST be left out with a
   build warning naming its location.
 
-**Avatar and wordmark (US2)**
+**Avatar (US2)**
 
 - **FR-006**: The theme MUST register an `avatar` directive whose argument is an image, with
   optional `:alt:`, `:size:`, `:shape:` (`circle`, `rounded`, `square`), `:dark:` and
   `:beside-title:` (empty for the title and the paragraph under it, `title` for the title alone).
-- **FR-007**: The theme MUST register a `wordmark` directive whose argument is an image, with
-  optional `:height:` and `:dark:`, that draws the logo in place of the page title and keeps the
-  title in the page for the tab, the navigation and screen readers (Article XIV).
+- **FR-007**: The avatar MUST be drawn with daisyUI's `avatar` component classes.
 - **FR-008**: An image with a `:dark:` partner MUST be shown only in light mode, and its partner
   only in dark mode, following the reader's mode as the logo does.
 - **FR-009**: An image path MUST resolve from a page at any depth; a path that names no file the
   site copies MUST warn with its location.
 - **FR-010**: The paragraph after a page title MUST be drawn as the page's introduction whether
-  the title stands alone, has an avatar beside it, or is replaced by a wordmark.
+  the title stands alone or has an avatar beside it.
 
 **Pages without the secondary sidebar (US3)**
 
@@ -215,9 +211,10 @@ not, and check which pages carry the secondary sidebar and how wide their text m
 - **FR-015**: Everything these directives draw MUST take its colours from daisyUI tokens
   (Article XI), and the classes they need MUST be compiled into the shipped stylesheet (Article
   XII).
-- **FR-016**: Article XIII MUST be amended to permit directives that draw a daisyUI component
-  Sphinx has no markup for, and `CONTEXT.md` MUST define timeline, timeline item, avatar and
-  wordmark.
+- **FR-016**: Article XIII MUST be amended to permit a directive only when it draws one of
+  daisyUI's own components that Sphinx has no markup for, and `CONTEXT.md` MUST define timeline,
+  timeline item and avatar.
+- **FR-019**: The prototype's `wordmark` directive MUST NOT be ported.
 - **FR-017**: Each directive, its options and the metadata key MUST be documented in the theme's
   reference with an example, and listed in `CHANGELOG.md` (Article VI).
 - **FR-018**: The directive names, option names and the classes samueljennings.dev uses
@@ -229,7 +226,6 @@ not, and check which pages carry the secondary sidebar and how wide their text m
 - **Timeline item**: a title, an optional date, place, badge and name, and a body.
 - **Avatar**: an image (and an optional dark-mode image) in a shaped frame, optionally placed
   beside the page title.
-- **Wordmark**: a logo image (and an optional dark-mode image) drawn in place of the page title.
 
 ## Success Criteria *(mandatory)*
 
@@ -240,7 +236,7 @@ not, and check which pages carry the secondary sidebar and how wide their text m
   1100 and 1600 pixels wide in light and dark mode.
 - **SC-002**: A `{ref}` to every named timeline item in the test sites resolves without a warning.
 - **SC-003**: No value written into these directives reaches a built page unescaped.
-- **SC-004**: Every timeline, avatar and wordmark in the test sites passes a screen-reader and
+- **SC-004**: Every timeline and avatar in the test sites passes a screen-reader and
   keyboard walk: lists announced as lists, decorative images silent, titles present.
 
 ## Clarifications
@@ -249,8 +245,9 @@ not, and check which pages carry the secondary sidebar and how wide their text m
 
 - Q: The prototype adds directives, which Article XIII forbids. Amend the article, or ship them as
   a separate extension a site opts into? → A: Amend the article (Sam). The theme registers the
-  directives itself, and the article allows directives that draw a daisyUI component Sphinx has no
-  markup for.
+  directives itself, but only those that directly draw a daisyUI component: timeline and avatar
+  qualify, the wordmark does not and is dropped (Sam: "happy building and supporting custom
+  directives but ONLY if they directly relate to daisyui components").
 - Q: How many stories? → A: Three, one per thing a site author sets out to do. Centring the page
   on wide screens is a change to the page frame and is recorded in spec 001, not as a story.
 - Q: The metadata key is pydata-sphinx-theme's. Does Article X allow it? → A: Yes. Article X takes

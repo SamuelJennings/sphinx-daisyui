@@ -4,7 +4,7 @@ Notes for whoever builds this feature. Each is answered by name in the research.
 
 **The prototype.** Branch `prototype-timeline`, nine commits from `6035766` to `92046eb`. It has no
 `PROTOTYPE.md`; the commits and samueljennings.dev (which pins this package at `92046eb`) are the
-record. This feature is the whole of that branch. Port its code and styles onto main, which has
+record. This feature is that branch without the `wordmark` directive (commit `acc7915` and the wordmark parts of later commits), which Sam ruled out because it is not a daisyUI component. Port its code and styles onto main, which has
 since split the stylesheet (#73) and released v0.2.0. Never redraw them.
 
 **The real-world check.** samueljennings.dev (`~/projects/samueljennings/samueljennings.dev`, dev
