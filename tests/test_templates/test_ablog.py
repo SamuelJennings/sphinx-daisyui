@@ -324,6 +324,17 @@ class TestRows:
         assert all("<time" in row and "<a " in row for row in rows)
 
     @BLOG
+    def test_a_row_links_the_categories_of_its_post(self, app: SphinxTestApp) -> None:
+        out = build(app)
+
+        page = article(out, "blog/tag/python.html")
+        rows = page.text[: page.text.index("</ul>")].split("<li")[1:]
+        assert [hrefs(Page(row)) for row in rows] == [
+            ["../../posts/second.html", "../category/bcategory.html"],
+            ["../../posts/first.html", "../category/notes.html"],
+        ]
+
+    @BLOG
     def test_a_post_written_elsewhere_links_there(self, app: SphinxTestApp) -> None:
         out = build(app)
 
@@ -348,6 +359,24 @@ class TestRows:
         page = article(out, "blog/drafts.html")
         assert not page.find("ul")
         assert page.find("p")
+
+
+class TestBrowseLinks:
+    @BLOG
+    def test_a_collection_ends_with_links_to_every_post_and_the_indexes(
+        self, app: SphinxTestApp
+    ) -> None:
+        out = build(app)
+
+        nav = named_nav(article(out, "blog/tag/python.html"), "Browse the posts")
+        assert hrefs(nav) == ["../../blog.html", "../tag.html", "../category.html"]
+
+    @BLOG
+    def test_the_page_of_every_post_does_not_link_itself(self, app: SphinxTestApp) -> None:
+        out = build(app)
+
+        nav = named_nav(article(out, "blog.html"), "Browse the posts")
+        assert hrefs(nav) == ["blog/tag.html", "blog/category.html"]
 
 
 class TestCatalog:

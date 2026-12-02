@@ -66,3 +66,22 @@ overrides `ablog/postcard2.html`.
 live once, in `ablog/rows.html`, imported by both. ABlog ships no template of that name.
 
 **ADR:** none — local to this feature's templates.
+
+## D9 Rows carry their categories, and a collection ends with browse links
+
+The site comparison (SC-001) found two things the site draws that the plan left out: each row's
+categories as small links under its title, and links at the foot of a collection to every post
+and to the tag and category indexes. FR-012 needs both for the site to drop its templates, so
+the theme draws them from ABlog's own data (`post.category`, `ablog.posts`, `ablog.tags`,
+`ablog.category`), never from a site's paths. The site's "All articles" link leads to its own
+hand-written articles page; the theme's leads to ABlog's page of every post.
+
+**ADR:** none — local to this feature's templates.
+
+## D10 A row wraps its date with daisyUI's `list-col-wrap`
+
+daisyUI pins every child of a `list-row` to the grid's first row, so switching the grid's flow
+does not stack it. The date takes `max-sm:list-col-wrap`, daisyUI's own class for a part that
+moves to the next line, so a row stacks on a narrow screen without a rule of the theme's.
+
+**ADR:** none — local to this feature's templates.

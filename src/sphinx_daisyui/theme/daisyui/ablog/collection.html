@@ -1,5 +1,5 @@
 {#- One of ABlog's collections (a tag, a category, an author, a year, every post, the drafts):
-    its posts as rows. #}
+    its posts as rows, then links to every post and to the tag and category indexes. #}
 {%- extends "page.html" %}
 {%- from "ablog/rows.html" import rows with context %}
 {%- block body %}
@@ -13,5 +13,16 @@
   {{ rows(collection) }}
   {%- else %}
 <p>{{ _("No posts yet.") }}</p>
+  {%- endif %}
+  {%- set browse %}
+    {%- for target, label in [(ablog.posts, _("All posts")), (ablog.tags, _("Tags")), (ablog.category, _("Categories"))] %}
+      {%- if target and target.docname != pagename %}
+  <a class="btn btn-sm btn-ghost font-normal" href="{{ pathto(target.docname)|e }}">{{ label }}</a>
+      {%- endif %}
+    {%- endfor %}
+  {%- endset %}
+  {%- if browse|trim %}
+<nav class="daisy-sphinx-escape mt-8 flex flex-wrap gap-2" aria-label="{{ _('Browse the posts')|e }}">{{ browse }}
+</nav>
   {%- endif %}
 {%- endblock %}
