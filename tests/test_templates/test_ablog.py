@@ -209,8 +209,9 @@ class TestPreviousAndNext:
         out = build(app)
 
         nav = named_nav(article(out, "posts/second.html"), "Previous and next post")
-        assert "Previous" in nav.text
-        assert "Next" in nav.text
+        labels = re.findall(r">\s*([^<>]+?)\s*<", nav.text)
+        assert "Previous" in labels
+        assert "Next" in labels
         assert "First &lt;b&gt;&amp;" in nav.text
         assert not nav.find("b")
 
@@ -260,10 +261,15 @@ class TestPostInformation:
         assert "Draft" in draft.text
 
     @BLOG
-    def test_it_is_a_list(self, app: SphinxTestApp) -> None:
+    def test_it_is_a_list_with_a_row_for_each_kind_of_collection(
+        self, app: SphinxTestApp
+    ) -> None:
         out = build(app)
 
-        assert sidebar(out, "posts/first.html").find("ul")
+        first = sidebar(out, "posts/first.html")
+        card = Page(first.text[first.text.index("<time") :])
+        assert len(card.find("ul")) == 1
+        assert len(card.find("li")) == 4
 
     @BLOG
     def test_every_name_reaches_the_page_escaped(self, app: SphinxTestApp) -> None:
@@ -283,7 +289,14 @@ class TestPostInformation:
 class TestEscaping:
     @BLOG
     @pytest.mark.parametrize(
-        "name", ["blog/tag.html", "blog/category.html", "blog/author.html", "blog.html"]
+        "name",
+        [
+            "blog/tag.html",
+            "blog/category.html",
+            "blog/author.html",
+            "blog/tag/btag.html",
+            "blog/category/bcategory.html",
+        ],
     )
     def test_no_name_or_title_reaches_a_generated_page_as_markup(
         self, app: SphinxTestApp, name: str

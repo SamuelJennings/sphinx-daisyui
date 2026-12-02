@@ -1,6 +1,6 @@
 # Decisions
 
-## Templates only, no styles
+## D1 Templates only, no styles
 
 Sam, 2026-12-02: "a couple of template overrides that utilize daisyui standard classes that are
 already included with daisyui. I don't want to start writing lots of custom css in order to
@@ -10,19 +10,25 @@ the like), Tailwind utilities only where no component fits, and no stylesheet ru
 follows daisyUI's components; it is not a pixel copy of the site's CSS. The `postlist` directive is written as document
 markup, not through a template, so it is out of scope and keeps the page-body styles' list.
 
-## Generic templates, not the site's
+**ADR:** none — the rule for this feature's templates; the constitution already holds the general one.
+
+## D2 Generic templates, not the site's
 
 Self-resolved. The site's templates hard-code "All articles by date", "Nothing here yet" and a
 footer linking `articles/index` and its archive pages. A theme cannot know any of those
 addresses, so its templates use ABlog's own titles and headers, put fixed text in the message
-catalogue, and leave the footer out. The site keeps any wording it wants with a template of its
-own, which FR-001 lets it do.
+catalogue, and leave the site's footer out (D9 adds generic links in its place). The site keeps
+any wording it wants with a template of its own, which FR-001 lets it do.
 
-## The post information is in scope; ABlog's other sidebar templates are not
+**ADR:** none — local to this feature's templates.
+
+## D3 The post information is in scope; ABlog's other sidebar templates are not
 
 Self-resolved from the request, which named the post information and not the others. The tag
 cloud, recent posts and archive sidebars still render through the page-body styles and can be
 taken up as one more story later.
+
+**ADR:** none — a scope call for this feature.
 
 ## D4 ABlog's precedence switch is the one option in theme.toml a site does not set
 
@@ -32,7 +38,7 @@ it a key `html_theme_options` accepts and then ignores. Article X rules that out
 configuration; this is an extension's hook with no other way in, so it is recorded here as the one
 exception, and the reference says setting it has no effect.
 
-**ADR:** none yet; reconsidered at converge.
+**ADR:** docs/adr/0005-let-ablog-put-its-templates-after-the-themes.md
 
 ## D5 Built directly, reviewed independently
 
