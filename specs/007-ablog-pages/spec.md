@@ -23,8 +23,10 @@ next post, and the post information. A reader sees each article as one row, its 
 out and its date beside it, the date dropping under the title on a phone. A tag or category index
 opens with links that jump to each group and show how many articles it holds.
 
-The theme does this by providing its own versions of ABlog's templates, drawn with daisyUI
-components and Tailwind utilities written in the templates. It adds no stylesheet rules for ABlog.
+The theme does this with a few overrides of ABlog's templates whose markup uses daisyUI's own
+semantic component classes, such as `list` and `list-row` for the article rows and `badge` for a
+count. It adds no stylesheet rules for ABlog. Where the site's look and daisyUI's components
+differ, daisyUI's components win: the look follows daisyUI, not the site's CSS.
 What ABlog writes without a template, such as the `postlist` directive's list, is left as the
 page-body styles already draw it.
 
@@ -136,8 +138,9 @@ samueljennings.dev's `publish-articles` build.
   whenever a site loads ABlog. A site's own template of the same name MUST win over the theme's.
 - **FR-002**: The theme's templates MUST draw every catalog and collection ABlog generates, using
   ABlog's own titles and headers, with no text or link specific to any one site.
-- **FR-003**: The look MUST come from daisyUI components and Tailwind utilities written in the
-  templates. The feature MUST NOT add stylesheet rules for ABlog's markup.
+- **FR-003**: The templates MUST draw with daisyUI's semantic component classes. A Tailwind
+  utility MAY be used only for what no daisyUI component covers, such as stacking a row on a
+  narrow screen. The feature MUST NOT add stylesheet rules for ABlog's markup.
 - **FR-004**: Every value ABlog passes to the templates MUST reach the page escaped (Article V),
   and fixed text the theme writes MUST be in the message catalogue (Article VIII).
 - **FR-005**: A site that does not load ABlog MUST build exactly as before.
@@ -162,7 +165,8 @@ samueljennings.dev's `publish-articles` build.
   templates the theme provides named, and the change listed in `CHANGELOG.md` (Article VI). ABlog
   MUST NOT become a runtime requirement of the package (Article VII).
 - **FR-012**: Once the theme ships this, samueljennings.dev MUST be able to drop its
-  `_templates/ablog/` and its chip and previous-and-next styles with its pages looking the same.
+  `_templates/ablog/` and its chip and previous-and-next styles and keep the same pages, links
+  and information.
 
 ### Key Entities
 
@@ -176,9 +180,10 @@ samueljennings.dev's `publish-articles` build.
 
 - **SC-001**: samueljennings.dev, built against this branch with its own `_templates/ablog/` and its
   "Chips" and `.ablog__prev-next` styles removed, shows a tag page, the tag and category indexes,
-  the archive and an article's footer the same as the `publish-articles` build, at 390 and 1440
-  pixels wide in light and dark mode, apart from the site-specific wording listed under
-  Clarifications.
+  the archive and an article's footer with the same structure, links and information as the
+  `publish-articles` build (rows, jump links with counts, previous and next), at 390 and 1440
+  pixels wide in light and dark mode. Details of the look follow daisyUI's components rather than
+  the site's CSS, and the site-specific wording listed under Clarifications is gone.
 - **SC-002**: The test site's build with ABlog loaded passes with warnings as errors.
 - **SC-003**: No value from a post or ABlog's configuration reaches a built page unescaped.
 - **SC-004**: Every ABlog page in the test site passes a keyboard and screen-reader walk.
@@ -187,9 +192,10 @@ samueljennings.dev's `publish-articles` build.
 
 ### Session 2026-12-02
 
-- Q: Templates and styles, or templates alone? → A: Templates alone (Sam). The theme customises
-  ABlog's templates and draws them with daisyUI components and utilities; it writes no custom
-  styles for ABlog. So the `postlist` directive, which ABlog writes as document markup rather than
+- Q: Templates and styles, or templates alone? → A: Templates alone (Sam): "a couple of template
+  overrides that utilize daisyui standard classes that are already included with daisyui ...
+  semantic daisyui class names in template overrides is the goal." The theme writes no custom
+  styles for ABlog, and the look follows daisyUI's components. So the `postlist` directive, which ABlog writes as document markup rather than
   through a template, is out of scope and keeps the page-body styles' plain list. A site that
   wants rows there keeps styles of its own.
 - Q: The site's templates carry its own wording ("All articles by date", "Nothing here yet") and a

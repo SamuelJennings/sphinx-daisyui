@@ -2,8 +2,12 @@
 
 ## Templates only, no styles
 
-Sam, 2026-12-02. The theme overrides ABlog's templates and draws them with daisyUI components and
-utilities; it adds no stylesheet rules for ABlog. The `postlist` directive is written as document
+Sam, 2026-12-02: "a couple of template overrides that utilize daisyui standard classes that are
+already included with daisyui. I don't want to start writing lots of custom css in order to
+support this. semantic daisyui class names in template overrides is the goal." The theme overrides
+ABlog's templates with markup using daisyUI's component classes (`list`, `list-row`, `badge` and
+the like), Tailwind utilities only where no component fits, and no stylesheet rules. The look
+follows daisyUI's components; it is not a pixel copy of the site's CSS. The `postlist` directive is written as document
 markup, not through a template, so it is out of scope and keeps the page-body styles' list.
 
 ## Generic templates, not the site's
