@@ -192,8 +192,8 @@ same pages built on `92046eb`.
 - Q: What about the prototype's avatar beside the title, the wordmark, dropping a page's secondary
   sidebar and centring the page? → A: None of them is a daisyUI component, so none is in this
   feature (Sam: a page heading avatar "is project specific, not a daisyui component"). A plain
-  avatar component is not wanted either (Sam). The wordmark is approved by the maintainer as a
-  feature of its own, #85. Dropping a page's secondary sidebar and centring the page are changes to
+  avatar component is not wanted either (Sam). The wordmark is replaced by a page setting that
+  hides the heading, #85. Dropping a page's secondary sidebar and centring the page are changes to
   the page frame, tracked as #84. The avatar beside the title is the site's own to draw.
 - Q: Content in a `timeline` that is not an item: the prototype drops it silently. → A: It is still
   left out, and now warns, so the loss shows in the build log.

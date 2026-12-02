@@ -20,7 +20,7 @@ future." The amended article names no directive.
 
 Sam, 2026-12-02. Not daisyUI components, so not in this feature:
 
-- the `wordmark` directive, which the maintainer approved as a feature of its own (#85, FS-008);
+- the `wordmark` directive, replaced by a page setting that hides the heading (#85, FS-008);
 - the avatar's `:beside-title:` placement (used on the site's home page). Sam: a page heading
   avatar "is project specific, not a daisyui component". A plain avatar component is not wanted
   either (Sam).
