@@ -1,5 +1,11 @@
 # Decisions
 
+## Templates only, no styles
+
+Sam, 2026-12-02. The theme overrides ABlog's templates and draws them with daisyUI components and
+utilities; it adds no stylesheet rules for ABlog. The `postlist` directive is written as document
+markup, not through a template, so it is out of scope and keeps the page-body styles' list.
+
 ## Generic templates, not the site's
 
 Self-resolved. The site's templates hard-code "All articles by date", "Nothing here yet" and a

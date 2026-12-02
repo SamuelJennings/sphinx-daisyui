@@ -6,45 +6,48 @@
 
 **Status**: Draft
 
-**Input**: Issue #79. The look is ported from samueljennings.dev's `publish-articles` branch (pull
+**Input**: Issue #79. The look comes from samueljennings.dev's `publish-articles` branch (pull
 request SamuelJennings/samueljennings.dev#2): its `site/_templates/ablog/catalog.html` and
-`collection.html`, and the "Article lists", "Chips" and `.ablog__prev-next` blocks of
-`site/_static/site.css`.
+`collection.html`, and the look its "Chips" and `.ablog__prev-next` styles give.
 
 **Goals**: none recorded yet. The repository has no `GOALS.md`, so this specification cites no
 goal id.
 
-**Depends on**: nothing open. It builds on the page-body styles (spec 003), delivered.
+**Depends on**: nothing open. It builds on the page frame (spec 001), delivered.
 
 ## Summary
 
-A site that writes a blog with ABlog gets every page ABlog makes drawn by the theme, with no
-templates or styles of its own: post lists, the tag, category, author and archive pages, the
-information about a post, and the links to the previous and next post. A reader sees each article
-as one row, with its title standing out and its date beside it, the date dropping under the title
-on a phone. A tag or category index opens with links that jump to each group and show how many
-articles it holds.
+A site that writes a blog with ABlog gets ABlog's templated pages drawn by the theme, with no
+templates of its own: the tag, category, author and archive pages, the links to the previous and
+next post, and the post information. A reader sees each article as one row, its title standing
+out and its date beside it, the date dropping under the title on a phone. A tag or category index
+opens with links that jump to each group and show how many articles it holds.
+
+The theme does this by providing its own versions of ABlog's templates, drawn with daisyUI
+components and Tailwind utilities written in the templates. It adds no stylesheet rules for ABlog.
+What ABlog writes without a template, such as the `postlist` directive's list, is left as the
+page-body styles already draw it.
 
 ABlog joins sphinx-design and sphinx-copybutton as an extension the theme supports. The theme
-never requires it: its templates and styles take effect only when a site loads ABlog.
+never requires it: its templates take effect only when a site loads ABlog.
 
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - A site author publishes a blog with ABlog (Priority: P1)
 
-A site author adds `ablog` to `extensions`, writes posts, and places `postlist` directives on the
-pages that list them. They add no templates and no CSS of their own. ABlog's generated pages (the
-archive, and one page per tag, category, author, location, language and year) come out drawn by
-the theme; each post ends with the links to the previous and next post; and the post information
-(`ablog/postcard.html`), placed in a sidebar or component list, is drawn with the theme's look.
+A site author adds `ablog` to `extensions` and writes posts. They add no templates of their own.
+ABlog's generated pages (the archive, and one page per tag, category, author, location, language
+and year) come out drawn by the theme; each post ends with the links to the previous and next
+post; and the post information (`ablog/postcard.html`), placed in a sidebar or component list, is
+drawn with the theme's look.
 
 **Why this priority**: it is the whole point of the feature; the reader's story follows from it.
 
 **Independent Test**: build a test site with ABlog, several posts across tags, categories, authors
-and years, a draft, and `postlist` directives with and without excerpts; check that no ABlog page
-falls back to ABlog's own markup, and that the theme's templates are the ones used. Build
-samueljennings.dev against this branch with its own ABlog templates and article-list styles
-removed, and compare its article pages with the `publish-articles` build.
+and years, and a draft; check that the theme's templates are the ones used for every page listed
+above, and that a site's own template still wins. Build samueljennings.dev against this branch
+with its own `_templates/ablog/` and its chip and previous-and-next styles removed, and compare
+its archive pages and an article's footer with the `publish-articles` build.
 
 **Acceptance Scenarios**:
 
@@ -52,48 +55,46 @@ removed, and compare its article pages with the `publish-articles` build.
    **Then** every catalog page (tags, categories, authors, locations, languages, archive) and every
    collection page (one tag, category, author, year, all posts, drafts) is drawn from the theme's
    templates inside the theme's page.
-2. **Given** a site that provides its own `ablog/catalog.html` or `ablog/collection.html` in its
+2. **Given** a site that provides its own version of one of these templates in its
    `templates_path`, **When** the site builds, **Then** the site's own template is used.
-3. **Given** a `postlist` directive, with or without `:excerpts:` and with any `:format:`, **When**
-   the site builds, **Then** it is drawn as the theme's article list.
-4. **Given** a published post with a previous and a next post, **When** the site builds, **Then**
+3. **Given** a published post with a previous and a next post, **When** the site builds, **Then**
    the post ends with links to both, labelled as previous and next; the first and last posts carry
    only the link that exists, and a draft carries neither.
-5. **Given** `ablog/postcard.html` placed in `html_sidebars` or a component list, **When** a post
+4. **Given** `ablog/postcard.html` placed in `html_sidebars` or a component list, **When** a post
    is built, **Then** its date, update, authors, locations, languages, categories and tags are
    drawn as a list in the theme's look.
-6. **Given** a post title, tag, category or author name holding markup characters, **When** the
+5. **Given** a post title, tag, category or author name holding markup characters, **When** the
    site builds, **Then** it reaches the page escaped.
-7. **Given** a site with `language` set, **When** the site builds, **Then** the fixed text the
+6. **Given** a site with `language` set, **When** the site builds, **Then** the fixed text the
    theme writes on these pages comes from the message catalogue where a translation exists.
-8. **Given** a site that does not load ABlog, **When** the site builds, **Then** nothing in this
+7. **Given** a site that does not load ABlog, **When** the site builds, **Then** nothing in this
    feature changes its pages or warns.
-9. **Given** the built documentation, **When** a site author reads the theme's reference, **Then**
-   ABlog is listed as a supported extension, with what the theme draws and how to override it.
+8. **Given** the built documentation, **When** a site author reads the theme's reference, **Then**
+   ABlog is listed as a supported extension, with the templates the theme provides and how to
+   override one.
 
 ---
 
 ### User Story 2 - A reader browses the articles (Priority: P1)
 
-A reader opens a page listing articles, a tag, a category, an author or the archive. Each article
-is one row: its title, which stands out and links to it, and its date beside it in muted text. On
-a phone each row's date drops under its title, so the rows line up. A tag or category index opens
-with one link per group, showing the group's name and how many articles it holds; following one
-jumps to that group, whose heading links to the group's own page. At the foot of an article the
-reader moves to the previous or next article.
+A reader opens a tag, category, author or archive page. Each article is one row: its title, which
+stands out and links to it, and its date beside it in muted text. On a phone each row's date drops
+under its title. A tag or category index opens with one link per group, showing the group's name
+and how many articles it holds; following one jumps to that group, whose heading links to the
+group's own page. At the foot of an article the reader moves to the previous or next article.
 
 **Why this priority**: the reader is who the rows and jump links are for; equal to the site
 author's story, which is the same pages seen from the other side.
 
-**Independent Test**: walk the test site's article pages in a browser at phone and desktop widths,
-in light and dark mode, by keyboard and with a screen reader; compare with samueljennings.dev's
-`publish-articles` build.
+**Independent Test**: walk the test site's archive pages and a post in a browser at phone and
+desktop widths, in light and dark mode, by keyboard and with a screen reader; compare with
+samueljennings.dev's `publish-articles` build.
 
 **Acceptance Scenarios**:
 
-1. **Given** a list of articles, **When** a reader views it on a wide screen, **Then** each
-   article is one row with its title and its date, the title distinguished from the date.
-2. **Given** the same list on a narrow screen, **When** a reader views it, **Then** each date sits
+1. **Given** a catalog or collection page, **When** a reader views it on a wide screen, **Then**
+   each article is one row with its title and its date, the title distinguished from the date.
+2. **Given** the same page on a narrow screen, **When** a reader views it, **Then** each date sits
    under its title.
 3. **Given** a tag or category index, **When** a reader views it, **Then** it opens with one link
    per group naming the group and its number of articles, and following a link brings that group
@@ -111,7 +112,7 @@ in light and dark mode, by keyboard and with a screen reader; compare with samue
    **Then** every colour comes from that theme, and dimmed text meets WCAG 2.2 AA contrast on the
    default light and dark themes (Articles XI and XIV).
 9. **Given** a date in a row, **When** the page is built, **Then** it carries the machine-readable
-   date, so assistive technology and search engines read it as a date.
+   date.
 
 ---
 
@@ -119,58 +120,52 @@ in light and dark mode, by keyboard and with a screen reader; compare with samue
 
 - A post with no date (a draft) shows "Draft" and carries no machine-readable date.
 - A post with an `external_link` links to that address from every list.
-- A catalog with one empty group skips the group, both in the jump links and in the body.
-- A very long title wraps within its row, and the date stays on the row's last line on a wide
-  screen.
-- A `postlist` whose format puts the date and title in one line of text is still drawn as one row
-  per post.
-- ABlog's Font Awesome icons, when a site switches them on, sit in the rows and links without
-  breaking their layout.
+- A catalog skips an empty group, both in the jump links and in the body.
+- A very long title wraps within its row.
+- ABlog's Font Awesome icons, when a site switches them on, sit in the previous and next links and
+  the post information without breaking their layout.
 
 ## Requirements *(mandatory)*
 
 ### Functional Requirements
 
-**Pages and templates (US1)**
+**Templates (US1)**
 
-- **FR-001**: The theme MUST ship its own `ablog/catalog.html` and `ablog/collection.html`, used in
-  place of ABlog's whenever a site loads ABlog, and a site's own templates of the same name MUST
-  win over the theme's.
+- **FR-001**: The theme MUST provide its own `ablog/catalog.html`, `ablog/collection.html`, the
+  previous and next template, and the post information templates, used in place of ABlog's
+  whenever a site loads ABlog. A site's own template of the same name MUST win over the theme's.
 - **FR-002**: The theme's templates MUST draw every catalog and collection ABlog generates, using
   ABlog's own titles and headers, with no text or link specific to any one site.
-- **FR-003**: The page-body styles MUST draw a `postlist` as an article list, whatever its format
-  and excerpt options.
-- **FR-004**: The page-body styles MUST draw ABlog's previous and next links and its post
-  information in the theme's look.
-- **FR-005**: Every value ABlog passes to the templates MUST reach the page escaped (Article V),
+- **FR-003**: The look MUST come from daisyUI components and Tailwind utilities written in the
+  templates. The feature MUST NOT add stylesheet rules for ABlog's markup.
+- **FR-004**: Every value ABlog passes to the templates MUST reach the page escaped (Article V),
   and fixed text the theme writes MUST be in the message catalogue (Article VIII).
-- **FR-006**: A site that does not load ABlog MUST build exactly as before.
+- **FR-005**: A site that does not load ABlog MUST build exactly as before.
 
 **Reading (US2)**
 
-- **FR-007**: Every list of articles, from a `postlist` or a collection or catalog page, MUST be
-  drawn as one row per article: the title, linked and distinguished, and the date, muted, beside
-  it on a wide screen and under it on a narrow one.
-- **FR-008**: A catalog page MUST open with a named navigation of links, one per non-empty group,
+- **FR-006**: Every catalog group and collection MUST be drawn as one row per article: the title,
+  linked and distinguished, and the date, muted, beside it on a wide screen and under it on a
+  narrow one.
+- **FR-007**: A catalog page MUST open with a named navigation of links, one per non-empty group,
   each showing the group's name and number of articles and leading to the group on the page; each
   group's heading MUST link to its own collection page.
-- **FR-009**: Each article's date MUST be marked up as a machine-readable date; a draft MUST be
+- **FR-008**: Each article's date MUST be marked up as a machine-readable date; a draft MUST be
   marked as such in place of a date.
-- **FR-010**: Every link and row this feature draws MUST be reachable by keyboard and show a
-  visible focus state (Article XIV).
-- **FR-011**: Every colour MUST be a daisyUI token, with no fallback colour values (Article XI).
+- **FR-009**: Every link this feature draws MUST be reachable by keyboard and show a visible focus
+  state (Article XIV).
+- **FR-010**: Every colour MUST be a daisyUI token (Article XI).
 
 **Across the feature**
 
-- **FR-012**: ABlog MUST be listed as a supported extension in the theme's reference, the
+- **FR-011**: ABlog MUST be listed as a supported extension in the theme's reference, the
   templates the theme provides named, and the change listed in `CHANGELOG.md` (Article VI). ABlog
   MUST NOT become a runtime requirement of the package (Article VII).
-- **FR-013**: The class names the site's own styles use MUST NOT be needed by a site: once the
-  theme ships this, samueljennings.dev drops its overrides and its pages look the same.
+- **FR-012**: Once the theme ships this, samueljennings.dev MUST be able to drop its
+  `_templates/ablog/` and its chip and previous-and-next styles with its pages looking the same.
 
 ### Key Entities
 
-- **Article list**: the rows of articles drawn for a `postlist`, a collection or a catalog group.
 - **Catalog**: an ABlog page listing every group of one kind (tags, categories, authors,
   archive), with jump links to each.
 - **Collection**: an ABlog page listing the articles of one group.
@@ -179,38 +174,40 @@ in light and dark mode, by keyboard and with a screen reader; compare with samue
 
 ### Measurable Outcomes
 
-- **SC-001**: samueljennings.dev, built against this branch with its own `_templates/ablog/` and
-  its "Article lists", "Chips" and `.ablog__prev-next` styles removed, shows its Articles page, a
-  tag page, the tag and category indexes, the archive and an article's footer the same as the
-  `publish-articles` build, at 390 and 1440 pixels wide in light and dark mode (apart from the
-  site-specific wording listed under Assumptions).
+- **SC-001**: samueljennings.dev, built against this branch with its own `_templates/ablog/` and its
+  "Chips" and `.ablog__prev-next` styles removed, shows a tag page, the tag and category indexes,
+  the archive and an article's footer the same as the `publish-articles` build, at 390 and 1440
+  pixels wide in light and dark mode, apart from the site-specific wording listed under
+  Clarifications.
 - **SC-002**: The test site's build with ABlog loaded passes with warnings as errors.
 - **SC-003**: No value from a post or ABlog's configuration reaches a built page unescaped.
-- **SC-004**: Every article page in the test site passes a keyboard and screen-reader walk.
+- **SC-004**: Every ABlog page in the test site passes a keyboard and screen-reader walk.
 
 ## Clarifications
 
 ### Session 2026-12-02
 
+- Q: Templates and styles, or templates alone? → A: Templates alone (Sam). The theme customises
+  ABlog's templates and draws them with daisyUI components and utilities; it writes no custom
+  styles for ABlog. So the `postlist` directive, which ABlog writes as document markup rather than
+  through a template, is out of scope and keeps the page-body styles' plain list. A site that
+  wants rows there keeps styles of its own.
 - Q: The site's templates carry its own wording ("All articles by date", "Nothing here yet") and a
   footer of links to its own pages. Does the theme keep them? → A: No. The theme's templates use
   ABlog's titles and headers and the theme's message catalogue, and carry no links to any one
   site's pages. A site that wants extra wording keeps a template of its own.
 - Q: How many stories? → A: Two: the site author who publishes the blog, and the reader who browses
-  it. Each kind of ABlog page is a scenario under those two, not a story of its own.
+  it. Each kind of ABlog page is a scenario under those two.
 - Q: Which of ABlog's sidebar templates are in scope? → A: The post information
-  (`ablog/postcard.html`), as Sam named it. The tag cloud, recent posts, archives, categories and
-  authors sidebar templates are out of scope and keep ABlog's markup inside the page-body styles.
+  (`ablog/postcard.html` and the list it includes), as Sam named it. The tag cloud, recent posts,
+  archives, categories and authors sidebars are out of scope.
 - Q: Does ABlog become a dependency? → A: A test and documentation dependency only, as
-  sphinx-design is. The package never requires it.
-- Q: What does the reader see for a draft? → A: The word "Draft" in place of the date, as the
-  site's templates do.
+  sphinx-design is.
 
 ## Assumptions
 
 - ABlog 0.11 is the version supported, the one samueljennings.dev uses; it supports every Sphinx
-  version the theme does (Sphinx 7.0 and later).
-- ABlog's postlist markup (`ul.postlist`, `.ablog-post-title`, `.ablog-post-excerpt`) and its
-  previous and next markup (`.ablog__prev-next`) are what the styles attach to.
-- Out of scope: removing samueljennings.dev's overrides, which is a separate pull request on that
-  repository once the theme is released; the page directives (#78).
+  version the theme does.
+- Out of scope: the `postlist` directive's list; removing samueljennings.dev's overrides, which is
+  a separate pull request on that repository once the theme is released; the page directives
+  (#78).
