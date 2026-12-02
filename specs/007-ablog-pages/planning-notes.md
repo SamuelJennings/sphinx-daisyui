@@ -13,6 +13,7 @@ links.
 
 **The real-world check.** Build samueljennings.dev (`~/projects/samueljennings/samueljennings.dev`,
 dev server on port 8064) against this branch with those templates and styles removed, and compare
-with the `publish-articles` build. 
+with the `publish-articles` build.
+
 **After release.** The site's own overrides come out in a separate pull request on that
 repository.
