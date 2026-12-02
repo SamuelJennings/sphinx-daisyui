@@ -1,33 +1,44 @@
 # Decisions
 
-## Article XIII is amended rather than the directives shipped as a separate extension
+## One feature that grows, one component at a time
 
-Sam, 2026-12-02. The theme registers `timeline`, `timeline-item` and `avatar` itself. The amended
-article allows a directive only when it directly draws one of daisyUI's own components, for which
-Sphinx and the supported extensions write no markup. Sam: "happy building and supporting custom
-directives but ONLY if they directly relate to daisyui components". The rule it keeps is the one that matters: the page-body
-styles never restyle what another extension writes. A separate opt-in extension was the
-alternative; it would have cost every site one line in `extensions` and the theme a second entry
-point for no gain.
+Sam, 2026-12-02: "Provide support for commonly requested daisyui components. We can start with
+timeline now because it is being requested by a downstream project. We can progressively add more
+and more as we go without creating new feature specs for each request." The specification carries
+a component catalogue and a set of rules every component meets. A later component is one new way
+inside this feature, so it is a resolve run that adds a catalogue row and a section of scenarios
+to this `spec.md` in the pull request that builds it.
 
-## Two warnings the prototype does not give
+## Article XIII allows daisyUI components only
 
-Self-resolved. The prototype silently drops content in a `timeline` that is not an item, and
-passes image paths through without checking them. Both fail quietly in a built site. The spec
-warns in both cases, which matches how the theme already treats a mistyped icon name (spec 005).
-A site building with `-W` sees the mistake instead of shipping it.
+Sam, 2026-12-02: "happy building and supporting custom directives but ONLY if they directly relate
+to daisyui components". The amended article allows a directive or role only when it draws one of
+daisyUI's own components that Sphinx has no markup for.
 
-## Centring the page is a frame change, not a story
+## What the prototype carried that does not come over
 
-Self-resolved. Nobody sets out to centre the page: it changes every site's wide-screen look. It is
-written into spec 001 in this pull request, so that spec reads as current.
+Sam, 2026-12-02. Not daisyUI components, so not in this feature:
 
-## The wordmark is not ported
+- the `wordmark` directive (samueljennings.dev uses it on `projects/fair-dm.md` and
+  `projects/django-mvp.md`);
+- the avatar's `:beside-title:` placement (used on the site's home page). Sam: a page heading
+  avatar "is project specific, not a daisyui component". A plain avatar component may join the
+  catalogue later.
 
-Sam, 2026-12-02. The prototype's `wordmark` directive draws a logo in place of the page title. It
-is not a daisyUI component, so under the amended Article XIII it does not belong in the theme.
-samueljennings.dev does use it, on `projects/fair-dm.md` and `projects/django-mvp.md`. Those two
-pages move to markup of the site's own (the logo as an image in place of the title, the title kept
-for the tab, the navigation and screen readers) in the pull request that moves the site to this
-release. The theme does not carry a site-specific directive to spare that change. Its styles in the prototype's `content.css` (the hidden title,
-`.daisy-wordmark`, and the wordmark case of the introduction rule) are left behind with it.
+The site draws those in its own sources when it moves to a release that has this feature. Dropping
+a page's secondary sidebar and centring the page are page-frame changes, tracked as #84.
+
+## The first round is timeline, list and badge
+
+Sam suggested list and badge alongside the timeline. FS-007's templates use daisyUI's `list`,
+`list-row` and `badge` classes directly and do not depend on these directives.
+
+## Directive names follow daisyUI's parts
+
+`timeline` / `timeline-item` from the prototype; `list` / `list-row` the same way, after daisyUI's
+`list` and `list-row` classes; `badge` as a role because a badge sits inside a line of text.
+
+## A warning the prototype does not give
+
+Self-resolved. The prototype silently drops content in a `timeline` that is not an item. The spec
+keeps dropping it and warns, for every component, so a site building with `-W` sees the mistake.
