@@ -26,5 +26,8 @@ written into spec 001 in this pull request, so that spec reads as current.
 
 Sam, 2026-12-02. The prototype's `wordmark` directive draws a logo in place of the page title. It
 is not a daisyUI component, so under the amended Article XIII it does not belong in the theme.
-samueljennings.dev does not use it. Its styles in the prototype's `content.css` (the hidden title,
+samueljennings.dev does use it, on `projects/fair-dm.md` and `projects/django-mvp.md`. Those two
+pages move to markup of the site's own (the logo as an image in place of the title, the title kept
+for the tab, the navigation and screen readers) in the pull request that moves the site to this
+release. The theme does not carry a site-specific directive to spare that change. Its styles in the prototype's `content.css` (the hidden title,
 `.daisy-wordmark`, and the wordmark case of the introduction rule) are left behind with it.

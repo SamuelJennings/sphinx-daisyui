@@ -29,7 +29,12 @@ Sphinx and the supported extensions write no markup. A directive that is not a d
 stays out of the theme. The page-body styles still never restyle what another extension writes.
 
 The prototype also has a `wordmark` directive, a logo drawn in place of the page title. It is not a
-daisyUI component, so it is left out of this feature and does not reach main.
+daisyUI component, so it is left out of this feature and does not reach main. samueljennings.dev
+uses it on two pages (`projects/fair-dm.md`, `projects/django-mvp.md`); before that site moves to
+the release that carries this feature, it draws those logos itself, in its own sources: an image
+in place of the title, with the title kept in the page for the browser tab, the navigation and
+screen readers. The theme's introduction rule no longer recognises a wordmark, so the paragraph
+under the site's logo takes its look from the site too.
 
 The same pull request changes how every page sits on a wide screen: the layout becomes one
 centred block as wide as its three columns, so the navbar's ends line up with the sidebars' edges.
@@ -214,7 +219,9 @@ not, and check which pages carry the secondary sidebar and how wide their text m
 - **FR-016**: Article XIII MUST be amended to permit a directive only when it draws one of
   daisyUI's own components that Sphinx has no markup for, and `CONTEXT.md` MUST define timeline,
   timeline item and avatar.
-- **FR-019**: The prototype's `wordmark` directive MUST NOT be ported.
+- **FR-019**: The prototype's `wordmark` directive MUST NOT be ported. The theme's reference MUST
+  NOT document it, and the release notes MUST say that a site using it from the prototype draws its
+  logo in its own sources instead.
 - **FR-017**: Each directive, its options and the metadata key MUST be documented in the theme's
   reference with an example, and listed in `CHANGELOG.md` (Article VI).
 - **FR-018**: The directive names, option names and the classes samueljennings.dev uses
@@ -231,8 +238,9 @@ not, and check which pages carry the secondary sidebar and how wide their text m
 
 ### Measurable Outcomes
 
-- **SC-001**: samueljennings.dev, built against this branch with no change to its sources, shows
-  its home, career and education pages the same as when built on `92046eb`, side by side at 390,
+- **SC-001**: samueljennings.dev, built against this branch with no change to its sources other
+  than its two wordmarks, shows its home, career and education pages the same as when built on
+  `92046eb`, side by side at 390,
   1100 and 1600 pixels wide in light and dark mode.
 - **SC-002**: A `{ref}` to every named timeline item in the test sites resolves without a warning.
 - **SC-003**: No value written into these directives reaches a built page unescaped.
@@ -248,6 +256,10 @@ not, and check which pages carry the secondary sidebar and how wide their text m
   directives itself, but only those that directly draw a daisyUI component: timeline and avatar
   qualify, the wordmark does not and is dropped (Sam: "happy building and supporting custom
   directives but ONLY if they directly relate to daisyui components").
+- Q: samueljennings.dev uses the wordmark on two project pages. What happens to them? → A: The site
+  replaces them in its own sources before moving to the release: the logo as an image in place of
+  the title, the title kept for screen readers. That is a change on the site's repository, in the
+  same pull request that moves it to the release.
 - Q: How many stories? → A: Three, one per thing a site author sets out to do. Centring the page
   on wide screens is a change to the page frame and is recorded in spec 001, not as a story.
 - Q: The metadata key is pydata-sphinx-theme's. Does Article X allow it? → A: Yes. Article X takes

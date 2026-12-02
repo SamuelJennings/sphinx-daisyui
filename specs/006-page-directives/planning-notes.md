@@ -11,3 +11,8 @@ since split the stylesheet (#73) and released v0.2.0. Never redraw them.
 server on port 8064) uses every directive, option and the metadata key. Build it against this
 branch with no source changes and compare its home, career and education pages with the build on
 `92046eb`.
+
+**The site's two wordmarks.** `site/projects/fair-dm.md:17` and `site/projects/django-mvp.md:17`
+use `{wordmark}`. Against this branch those two pages fail to build until the site draws its logos
+itself. For the real-world check, build the site with those two directives replaced locally; the
+replacement itself lands on the site's repository with the move to the release.
