@@ -69,7 +69,11 @@ def named_nav(page: Page, name: str) -> Page:
 def footer_nav(out: Path, name: str) -> dict[str, str | None]:
     """Find the previous and next links at the foot of a post."""
     nav = named_nav(article(out, name), "Previous and next post")
-    return {rel: found[0]["href"] for rel in ("prev", "next") if (found := nav.find("a", rel=rel))}
+    return {
+        rel: found[0]["href"]
+        for rel in ("prev", "next")
+        if (found := nav.find("a", rel=rel))
+    }
 
 
 class TestBlogBuilds:
@@ -91,10 +95,14 @@ class TestTheThemesTemplates:
 
         dated = article(out, name).find("time")
         assert dated
-        assert all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", t["datetime"] or "") for t in dated)
+        assert all(
+            re.fullmatch(r"\d{4}-\d{2}-\d{2}", t["datetime"] or "") for t in dated
+        )
 
     @BLOG
-    def test_the_generated_pages_sit_inside_the_themes_page(self, app: SphinxTestApp) -> None:
+    def test_the_generated_pages_sit_inside_the_themes_page(
+        self, app: SphinxTestApp
+    ) -> None:
         out = build(app)
 
         for name in CATALOGS + COLLECTIONS:
@@ -127,7 +135,9 @@ class TestPostHead:
         freshenv=True,
         confoverrides={"fontawesome_link_cdn": "https://example.org/fa.css"},
     )
-    def test_a_post_loads_font_awesome_when_the_site_asks(self, app: SphinxTestApp) -> None:
+    def test_a_post_loads_font_awesome_when_the_site_asks(
+        self, app: SphinxTestApp
+    ) -> None:
         out = build(app)
 
         page = Page.read(out / "posts/second.html")
@@ -150,7 +160,9 @@ DISQUS = pytest.mark.sphinx(
 
 class TestComments:
     @DISQUS
-    def test_a_published_post_carries_the_comment_thread(self, app: SphinxTestApp) -> None:
+    def test_a_published_post_carries_the_comment_thread(
+        self, app: SphinxTestApp
+    ) -> None:
         out = build(app)
 
         assert Page.read(out / "posts/second.html").find("div", id="disqus_thread")
@@ -205,7 +217,9 @@ class TestPreviousAndNext:
         )
 
     @BLOG
-    def test_the_links_are_labelled_and_the_titles_escaped(self, app: SphinxTestApp) -> None:
+    def test_the_links_are_labelled_and_the_titles_escaped(
+        self, app: SphinxTestApp
+    ) -> None:
         out = build(app)
 
         nav = named_nav(article(out, "posts/second.html"), "Previous and next post")
@@ -216,7 +230,10 @@ class TestPreviousAndNext:
         assert not nav.find("b")
 
     @pytest.mark.sphinx(
-        "html", testroot="ablog", freshenv=True, confoverrides={"post_show_prev_next": False}
+        "html",
+        testroot="ablog",
+        freshenv=True,
+        confoverrides={"post_show_prev_next": False},
     )
     def test_a_site_can_turn_them_off(self, app: SphinxTestApp) -> None:
         out = build(app)
@@ -249,7 +266,10 @@ class TestPostInformation:
             "../blog/tag/btag.html",
         }
         second = sidebar(out, "posts/second.html")
-        assert [t["datetime"] for t in second.find("time")] == ["2025-06-15", "2025-07-01"]
+        assert [t["datetime"] for t in second.find("time")] == [
+            "2025-06-15",
+            "2025-07-01",
+        ]
         assert "../blog/language/german.html" in hrefs(second)
 
     @BLOG
@@ -313,13 +333,17 @@ def postlinks(page: Page) -> list[str | None]:
     return [
         a.get("href")
         for a in page.find("a")
-        if (a.get("href") or "").startswith(("../posts/", "posts/", "../../posts/", "https:"))
+        if (a.get("href") or "").startswith(
+            ("../posts/", "posts/", "../../posts/", "https:")
+        )
     ]
 
 
 class TestRows:
     @BLOG
-    def test_a_collection_lists_its_posts_newest_first(self, app: SphinxTestApp) -> None:
+    def test_a_collection_lists_its_posts_newest_first(
+        self, app: SphinxTestApp
+    ) -> None:
         out = build(app)
 
         assert postlinks(article(out, "blog/tag/python.html")) == [
@@ -328,7 +352,9 @@ class TestRows:
         ]
 
     @BLOG
-    def test_every_post_is_a_row_with_its_title_and_date(self, app: SphinxTestApp) -> None:
+    def test_every_post_is_a_row_with_its_title_and_date(
+        self, app: SphinxTestApp
+    ) -> None:
         out = build(app)
 
         page = article(out, "blog/category/notes.html")
@@ -385,7 +411,9 @@ class TestBrowseLinks:
         assert hrefs(nav) == ["../../blog.html", "../tag.html", "../category.html"]
 
     @BLOG
-    def test_the_page_of_every_post_does_not_link_itself(self, app: SphinxTestApp) -> None:
+    def test_the_page_of_every_post_does_not_link_itself(
+        self, app: SphinxTestApp
+    ) -> None:
         out = build(app)
 
         nav = named_nav(article(out, "blog.html"), "Browse the posts")
@@ -394,7 +422,9 @@ class TestBrowseLinks:
 
 class TestCatalog:
     @BLOG
-    def test_it_opens_with_a_named_navigation_of_jump_links(self, app: SphinxTestApp) -> None:
+    def test_it_opens_with_a_named_navigation_of_jump_links(
+        self, app: SphinxTestApp
+    ) -> None:
         out = build(app)
 
         page = article(out, "blog/tag.html")
@@ -418,7 +448,10 @@ class TestCatalog:
         out = build(app)
 
         page = article(out, "blog/tag.html")
-        for xref, href in [("tag-python", "tag/python.html"), ("tag-sphinx", "tag/sphinx.html")]:
+        for xref, href in [
+            ("tag-python", "tag/python.html"),
+            ("tag-sphinx", "tag/sphinx.html"),
+        ]:
             start = page.text.index(f'id="{xref}"')
             heading = Page(page.text[start : page.text.index("</h2>", start)])
             assert hrefs(heading) == [href]
