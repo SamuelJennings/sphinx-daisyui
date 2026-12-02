@@ -23,3 +23,29 @@ own, which FR-001 lets it do.
 Self-resolved from the request, which named the post information and not the others. The tag
 cloud, recent posts and archive sidebars still render through the page-body styles and can be
 taken up as one more story later.
+
+## D4 ABlog's precedence switch is the one option in theme.toml a site does not set
+
+ABlog only lets a theme's templates win when the theme's configuration answers
+`ablog_inject_templates_after_theme`. The theme declares it in `theme.toml [options]`, which makes
+it a key `html_theme_options` accepts and then ignores. Article X rules that out for another theme's
+configuration; this is an extension's hook with no other way in, so it is recorded here as the one
+exception, and the reference says setting it has no effect.
+
+**ADR:** none yet; reconsidered at converge.
+
+## D5 Built directly, reviewed independently
+
+The stories are template work of a few files each, so they are built directly, test first. The
+design and code reviews are each done by a separate reviewer, so they stay independent of the
+build.
+
+**ADR:** none — local to this run.
+
+## D6 The escape class sits on the component markup only
+
+Design review: wrapping each template whole would take its headings out of the page-body styles.
+The escape class goes on the jump-link navigation, the row lists and the previous and next links;
+headings stay in the page body.
+
+**ADR:** none — local to this feature's templates.

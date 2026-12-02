@@ -5,7 +5,7 @@
 ## Summary
 
 The theme takes precedence over ABlog's templates through ABlog's own switch in `theme.toml`, and
-ships five templates of its own under `theme/daisyui/`: `page.html` (ABlog's feed link, previous
+ships six templates of its own under `theme/daisyui/`: `page.html` (ABlog's feed link, previous
 and next and comments, when ABlog is loaded), `ablog/catalog.html`, `ablog/collection.html`,
 `ablog/postnavy.html` and `ablog/postcard.html` (with the `ablog/postcard2.html` it includes). Each
 draws with daisyUI component classes inside the escape class. No stylesheet changes, no Python
@@ -27,8 +27,9 @@ pytest with `sphinx.testing`. Test site under `tests/roots/test-ablog/`.
 - **VIII (i18n)**: fixed text (`Draft`, `Previous`, `Next`, the empty message, the jump-link
   label) through `_()`.
 - **X (own options)**: `ablog_inject_templates_after_theme` is ABlog's hook, not a theme setting a
-  site configures; it is documented as such in the reference and not listed among the theme's
-  options.
+  site configures. Declaring it in `[options]` makes it a key `html_theme_options` would accept and
+  ignore, which Article X rules out; it is recorded as the one stated exception (decisions.md) and
+  the reference says that setting it has no effect.
 - **XI (tokens)**: daisyUI classes and `base-content` opacity only.
 - **XIII (styles)**: overriding an extension's templates adds no markup for authors to write.
 - **XIV (accessibility)**: the jump links are a `<nav>` named by `aria-label`; dates are `<time>`;
@@ -48,7 +49,7 @@ src/sphinx_daisyui/theme/daisyui/
 tests/roots/test-ablog/            new test site
 tests/test_ablog.py                new
 docs/reference/page-body.md        ABlog section
-CHANGELOG.md, pyproject.toml, uv.lock
+CHANGELOG.md, pyproject.toml (dev group), uv.lock
 ```
 
 ## Risks
