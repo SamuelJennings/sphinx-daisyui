@@ -1,5 +1,6 @@
 .. post::
    :tags: python
+   :category: Lonely
 
 Unfinished
 ==========

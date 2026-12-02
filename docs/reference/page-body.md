@@ -48,10 +48,16 @@ components. Add `ablog` to `extensions` and write posts; a site adds no template
 | `ablog/postcard.html` | A post's date, and its authors, locations, languages, categories and tags as badges. Place it in `html_sidebars` or a component list, such as `secondary_sidebar_items` |
 | `ablog/postcard2.html` | The rows of that information, for a template of your own to include in a list |
 
-On the index and group pages each post is one row: its title, linked, and its date in muted
-text beside it, or under it on a narrow screen. A draft says so in place of a date. The theme
-writes ABlog's feed link and Font Awesome link into the page head, and a post's Disqus thread
-when `disqus_shortname` is set, as ABlog does.
+On the index and group pages each post is one row: its title, linked, its categories under it,
+and its date in muted text beside it, or under it on a narrow screen. A draft says so in place
+of a date. A group page lists titles only, never a post's excerpt, so ABlog's
+`blog_archive_titles` setting has no effect; a site that wants excerpts there writes its own
+`ablog/collection.html`. A group page ends with links to every post and to the tag and category
+indexes.
+
+The theme writes ABlog's feed link and Font Awesome link into the page head, as ABlog does. With
+Font Awesome switched on, the previous and next links and the post information carry its icons.
+A post's Disqus thread appears when both `disqus_shortname` and `blog_baseurl` are set.
 
 To draw one of these yourself, put a template of the same name, such as
 `_templates/ablog/collection.html`, in your `templates_path`. Yours is used in place of the

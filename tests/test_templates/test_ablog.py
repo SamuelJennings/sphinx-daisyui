@@ -87,17 +87,17 @@ class TestBlogBuilds:
 
 class TestTheThemesTemplates:
     @BLOG
-    @pytest.mark.parametrize("name", CATALOGS + COLLECTIONS[:-1])
     def test_every_generated_page_dates_its_posts_in_the_page(
-        self, app: SphinxTestApp, name: str
+        self, app: SphinxTestApp
     ) -> None:
         out = build(app)
 
-        dated = article(out, name).find("time")
-        assert dated
-        assert all(
-            re.fullmatch(r"\d{4}-\d{2}-\d{2}", t["datetime"] or "") for t in dated
-        )
+        for name in CATALOGS + COLLECTIONS[:-1]:
+            dated = article(out, name).find("time")
+            assert dated, name
+            assert all(
+                re.fullmatch(r"\d{4}-\d{2}-\d{2}", t["datetime"] or "") for t in dated
+            ), name
 
     @BLOG
     def test_the_generated_pages_sit_inside_the_themes_page(
@@ -108,6 +108,16 @@ class TestTheThemesTemplates:
         for name in CATALOGS + COLLECTIONS:
             page = Page.read(out / name)
             assert page.find("main", id="main-content"), name
+
+    @OVERRIDE
+    def test_a_sites_own_context_values_reach_its_templates(
+        self, app: SphinxTestApp
+    ) -> None:
+        out = build(app)
+
+        for name in ("index.html", "posts/only.html"):
+            shown = Page.read(out / name).having("data-site-blog")
+            assert [t["data-site-blog"] for t in shown] == ["the site's own value"]
 
     @OVERRIDE
     def test_a_sites_own_template_wins(self, app: SphinxTestApp) -> None:
@@ -212,9 +222,9 @@ class TestPreviousAndNext:
     def test_a_draft_links_neither(self, app: SphinxTestApp) -> None:
         out = build(app)
 
-        assert "Previous and next post" not in (out / "posts/draft.html").read_text(
-            encoding="utf-8"
-        )
+        page = article(out, "posts/draft.html")
+        assert not page.find("a", rel="prev")
+        assert not page.find("a", rel="next")
 
     @BLOG
     def test_the_links_are_labelled_and_the_titles_escaped(
@@ -238,8 +248,32 @@ class TestPreviousAndNext:
     def test_a_site_can_turn_them_off(self, app: SphinxTestApp) -> None:
         out = build(app)
 
-        text = (out / "posts/second.html").read_text(encoding="utf-8")
-        assert "Previous and next post" not in text
+        page = article(out, "posts/second.html")
+        assert not page.find("a", rel="prev")
+        assert not page.find("a", rel="next")
+
+    @pytest.mark.sphinx(
+        "html",
+        testroot="ablog",
+        freshenv=True,
+        confoverrides={"fontawesome_link_cdn": "https://example.org/fa.css"},
+    )
+    def test_they_carry_font_awesome_icons_when_the_site_turns_them_on(
+        self, app: SphinxTestApp
+    ) -> None:
+        out = build(app)
+
+        nav = named_nav(article(out, "posts/second.html"), "Previous and next post")
+        icons = nav.find("i")
+        assert len(icons) == 2
+        assert all(i.get("aria-hidden") == "true" for i in icons)
+
+    @BLOG
+    def test_they_carry_no_icons_otherwise(self, app: SphinxTestApp) -> None:
+        out = build(app)
+
+        nav = named_nav(article(out, "posts/second.html"), "Previous and next post")
+        assert not nav.find("i")
 
 
 def sidebar(out: Path, name: str) -> Page:
@@ -308,24 +342,21 @@ class TestPostInformation:
 
 class TestEscaping:
     @BLOG
-    @pytest.mark.parametrize(
-        "name",
-        [
+    def test_no_name_or_title_reaches_a_generated_page_as_markup(
+        self, app: SphinxTestApp
+    ) -> None:
+        out = build(app)
+
+        for name in [
             "blog/tag.html",
             "blog/category.html",
             "blog/author.html",
             "blog/tag/btag.html",
             "blog/category/bcategory.html",
-        ],
-    )
-    def test_no_name_or_title_reaches_a_generated_page_as_markup(
-        self, app: SphinxTestApp, name: str
-    ) -> None:
-        out = build(app)
-
-        page = article(out, name)
-        assert not page.find("b")
-        assert "&lt;b&gt;&amp;" in page.text
+        ]:
+            page = article(out, name)
+            assert not page.find("b"), name
+            assert "&lt;b&gt;&amp;" in page.text, name
 
 
 def postlinks(page: Page) -> list[str | None]:
@@ -388,6 +419,17 @@ class TestRows:
         assert not page.find("time")
         row = page.text[page.text.index("<li") :]
         assert "Draft" in row
+
+    @BLOG
+    def test_a_category_with_no_page_is_named_but_not_linked(
+        self, app: SphinxTestApp
+    ) -> None:
+        out = build(app)
+
+        assert not (out / "blog/category/lonely.html").exists()
+        page = article(out, "blog/drafts.html")
+        assert "Lonely" in page.text
+        assert not [h for h in hrefs(page) if h and "lonely" in h]
 
     @OVERRIDE
     def test_an_empty_collection_says_so_rather_than_listing_nothing(

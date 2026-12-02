@@ -13,7 +13,11 @@
       {%- if post.category %}
       <div class="mt-1 flex flex-wrap gap-1">
         {%- for coll in post.category %}
+          {%- if coll|length %}
         <a class="badge badge-ghost badge-sm" href="{{ pathto(coll.docname)|e }}">{{ coll|e }}</a>
+          {%- else %}
+        <span class="badge badge-ghost badge-sm">{{ coll|e }}</span>
+          {%- endif %}
         {%- endfor %}
       </div>
       {%- endif %}

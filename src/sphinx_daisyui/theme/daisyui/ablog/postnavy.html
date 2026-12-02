@@ -4,13 +4,13 @@
 <nav class="daisy-sphinx-escape mt-12 flex flex-col gap-3 border-t border-base-300 pt-6 sm:flex-row sm:justify-between" aria-label="{{ _('Previous and next post')|e }}">
   {%- if post.prev %}
   <a class="btn btn-ghost h-auto min-h-0 flex-col items-start gap-0 py-2 text-start font-normal" rel="prev" href="{{ pathto(post.prev.docname)|e }}{{ anchor(post.prev)|e }}">
-    <span class="daisy-muted text-xs">{{ _("Previous") }}</span>
+    <span class="daisy-muted text-xs">{% if ablog.fontawesome %}<i class="fa fa-arrow-circle-left" aria-hidden="true"></i> {% endif %}{{ _("Previous") }}</span>
     <span class="font-semibold">{{ post.prev.title|e }}</span>
   </a>
   {%- endif %}
   {%- if post.next %}
   <a class="btn btn-ghost h-auto min-h-0 flex-col items-end gap-0 py-2 text-end font-normal sm:ms-auto" rel="next" href="{{ pathto(post.next.docname)|e }}{{ anchor(post.next)|e }}">
-    <span class="daisy-muted text-xs">{{ _("Next") }}</span>
+    <span class="daisy-muted text-xs">{{ _("Next") }}{% if ablog.fontawesome %} <i class="fa fa-arrow-circle-right" aria-hidden="true"></i>{% endif %}</span>
     <span class="font-semibold">{{ post.next.title|e }}</span>
   </a>
   {%- endif %}

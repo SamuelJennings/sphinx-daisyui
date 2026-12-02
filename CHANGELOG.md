@@ -11,7 +11,9 @@ All notable changes to this project are recorded here. The format follows
 - ABlog's generated pages are drawn by the theme with daisyUI's own components: each index
   opens with links to its groups and each post is a row with its title and date, a post ends
   with links to the previous and next post, and `ablog/postcard.html` draws a post's date,
-  authors, categories and tags. A site using ABlog needs no templates of its own.
+  authors, categories and tags. A site using ABlog needs no templates of its own. ABlog's
+  group pages now list titles only, without each post's excerpt, and its `blog_archive_titles`
+  setting has no effect.
 
 ## [v0.2.0] - 2026-11-22
 

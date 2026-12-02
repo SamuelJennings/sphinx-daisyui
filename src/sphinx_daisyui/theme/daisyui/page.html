@@ -2,39 +2,39 @@
     carry its comment thread: this is ABlog's page template, drawn by the theme, because the
     theme puts ABlog's templates after its own. Without ABlog it is basic's page. #}
 {%- extends "layout.html" %}
-{%- set blog = ablog if ablog is defined else none %}
-{%- if blog is not none %}{% set fa = blog.fontawesome %}{% endif %}
+{#- `fa` is the name ABlog's own templates read, so a site's copy of one still works. #}
+{%- if ablog is defined %}{% set fa = ablog.fontawesome %}{% endif %}
 
 {%- block extrahead %}
   {{- super() }}
-  {%- if blog is not none %}
+  {%- if ablog is defined %}
     {%- if feed_path %}
   <link rel="alternate" type="application/atom+xml" href="{{ pathto(feed_path, 1)|e }}/atom.xml" title="{{ feed_title|e }}">
     {%- endif %}
-    {%- if blog.fontawesome_link_cdn %}
-  <link rel="stylesheet" href="{{ blog.fontawesome_link_cdn|e }}">
-    {%- elif blog.fontawesome_css_file %}
-  <link rel="stylesheet" href="{{ pathto('_static/' ~ blog.fontawesome_css_file, 1)|e }}">
+    {%- if ablog.fontawesome_link_cdn %}
+  <link rel="stylesheet" href="{{ ablog.fontawesome_link_cdn|e }}">
+    {%- elif ablog.fontawesome_css_file %}
+  <link rel="stylesheet" href="{{ pathto('_static/' ~ ablog.fontawesome_css_file, 1)|e }}">
     {%- endif %}
   {%- endif %}
 {%- endblock %}
 
 {%- block body %}
   {{- body }}
-  {%- if blog is not none %}
-    {%- set post = blog[pagename] if pagename in blog else none %}
+  {%- if ablog is defined %}
+    {%- set post = ablog[pagename] if pagename in ablog else none %}
     {%- if post is not none %}{% include "ablog/postnavy.html" %}{% endif %}
-    {%- if blog.disqus_shortname and blog.blog_baseurl
+    {%- if ablog.disqus_shortname and ablog.blog_baseurl
           and (post is none or not post.nocomments)
-          and ((post is not none and (post.published or blog.disqus_drafts))
-               or (post is none and blog.disqus_pages)) %}
+          and ((post is not none and (post.published or ablog.disqus_drafts))
+               or (post is none and ablog.disqus_pages)) %}
   <section class="daisy-sphinx-escape mt-12" aria-label="{{ _('Comments')|e }}">
     <div id="disqus_thread"></div>
     <script>
-      var disqus_shortname = {{ blog.disqus_shortname|tojson }};
-      var disqus_identifier = {{ blog.page_id(pagename)|tojson }};
+      var disqus_shortname = {{ ablog.disqus_shortname|tojson }};
+      var disqus_identifier = {{ ablog.page_id(pagename)|tojson }};
       var disqus_title = {{ title|striptags|tojson }};
-      var disqus_url = {{ blog.page_url(pagename)|tojson }};
+      var disqus_url = {{ ablog.page_url(pagename)|tojson }};
       (function () {
         var script = document.createElement("script");
         script.async = true;
