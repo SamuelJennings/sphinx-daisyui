@@ -1,0 +1,17 @@
+{#- One of ABlog's collections (a tag, a category, an author, a year, every post, the drafts):
+    its posts as rows. #}
+{%- extends "page.html" %}
+{%- from "ablog/rows.html" import rows with context %}
+{%- block body %}
+  {%- if header %}
+<p class="daisy-muted mb-1 text-sm">{{ header|e }}</p>
+<h1>{% if collection.href %}<a href="{{ collection.href|e }}">{{ collection|e }}</a>{% else %}{{ collection|e }}{% endif %}</h1>
+  {%- else %}
+<h1>{{ title|e }}</h1>
+  {%- endif %}
+  {%- if collection|length %}
+  {{ rows(collection) }}
+  {%- else %}
+<p>{{ _("No posts yet.") }}</p>
+  {%- endif %}
+{%- endblock %}

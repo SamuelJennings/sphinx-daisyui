@@ -1,0 +1,23 @@
+{#- One of ABlog's indexes (tags, categories, authors, locations, languages, the archive):
+    jump links to each group, then each group's posts as rows. #}
+{%- extends "page.html" %}
+{%- from "ablog/rows.html" import rows with context %}
+{%- block body %}
+  {%- set groups = catalog|select|list %}
+<h1>{{ title|e }}</h1>
+  {%- if groups %}
+<nav class="daisy-sphinx-escape my-6 flex flex-wrap gap-2" aria-label="{{ title|e }}">
+    {%- for collection in groups %}
+  <a class="btn btn-sm btn-outline rounded-full font-normal" href="#{{ collection.xref|e }}">{{ collection|e }} <span class="badge badge-sm">{{ collection|length }}</span></a>
+    {%- endfor %}
+</nav>
+    {%- for collection in groups %}
+<section id="{{ collection.xref|e }}">
+  <h2><a href="{{ pathto(collection.docname)|e }}">{{ collection|e }}</a></h2>
+  {{ rows(collection) }}
+</section>
+    {%- endfor %}
+  {%- else %}
+<p>{{ _("No posts yet.") }}</p>
+  {%- endif %}
+{%- endblock %}

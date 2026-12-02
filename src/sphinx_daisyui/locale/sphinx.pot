@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sphinx-daisyui VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-17 21:46+0100\n"
+"POT-Creation-Date: 2026-12-02 15:23+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -28,6 +28,9 @@ msgstr ""
 msgid "Announcement"
 msgstr ""
 
+msgid "Author"
+msgstr ""
+
 msgid "Back to top"
 msgstr ""
 
@@ -36,6 +39,9 @@ msgstr ""
 
 #, python-format
 msgid "Built with %(sphinx_link)s %(sphinx_version)s."
+msgstr ""
+
+msgid "Category"
 msgstr ""
 
 msgid "Choose a version"
@@ -50,6 +56,9 @@ msgstr ""
 msgid "Close the navigation"
 msgstr ""
 
+msgid "Comments"
+msgstr ""
+
 msgid "Current version"
 msgstr ""
 
@@ -57,6 +66,9 @@ msgid "Dark"
 msgstr ""
 
 msgid "Documentation"
+msgstr ""
+
+msgid "Draft"
 msgstr ""
 
 msgid "Edit this page"
@@ -81,6 +93,9 @@ msgstr ""
 msgid "Icon links"
 msgstr ""
 
+msgid "Language"
+msgstr ""
+
 #, python-format
 msgid "Last updated %(last_updated)s."
 msgstr ""
@@ -91,6 +106,9 @@ msgstr ""
 msgid "Link to this equation"
 msgstr ""
 
+msgid "Location"
+msgstr ""
+
 msgid "Match the system"
 msgstr ""
 
@@ -98,6 +116,9 @@ msgid "More"
 msgstr ""
 
 msgid "Next"
+msgstr ""
+
+msgid "No posts yet."
 msgstr ""
 
 #, python-format
@@ -123,6 +144,9 @@ msgid "Previous"
 msgstr ""
 
 msgid "Previous and next page"
+msgstr ""
+
+msgid "Previous and next post"
 msgstr ""
 
 msgid "Search"
@@ -159,6 +183,9 @@ msgstr ""
 msgid "Table"
 msgstr ""
 
+msgid "Tags"
+msgstr ""
+
 #, python-format
 msgid "Theme: %(theme_link)s %(version)s."
 msgstr ""
@@ -172,7 +199,13 @@ msgid ""
 "%(preferred)s."
 msgstr ""
 
+msgid "Turn on JavaScript to read the comments."
+msgstr ""
+
 msgid "Type to search pages, sections and API names."
+msgstr ""
+
+msgid "Updated"
 msgstr ""
 
 msgid "Version warning"

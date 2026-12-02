@@ -49,3 +49,20 @@ The escape class goes on the jump-link navigation, the row lists and the previou
 headings stay in the page body.
 
 **ADR:** none — local to this feature's templates.
+
+## D7 The post information leaves out ABlog's Disqus comment count
+
+ABlog's `postcard2.html` ends with a comment-count link that loads Disqus' counting script. The
+spec lists the date, update, authors, locations, languages, categories and tags, and the
+comment thread itself stays on the post (`page.html`), so the count is left out: a second
+third-party script in the sidebar for a number the thread already shows. A site that wants it
+overrides `ablog/postcard2.html`.
+
+**ADR:** none — local to this feature's templates.
+
+## D8 One shared macro file for the rows
+
+`catalog.html` and `collection.html` draw the same rows, so the row markup and the post link
+live once, in `ablog/rows.html`, imported by both. ABlog ships no template of that name.
+
+**ADR:** none — local to this feature's templates.
