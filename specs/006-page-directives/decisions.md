@@ -9,23 +9,23 @@ a component catalogue and a set of rules every component meets. A later componen
 inside this feature, so it is a resolve run that adds a catalogue row and a section of scenarios
 to this `spec.md` in the pull request that builds it.
 
-## Article XIII allows daisyUI components only
+## Article XIII allows daisyUI components, and any the maintainers approve
 
-Sam, 2026-12-02: "happy building and supporting custom directives but ONLY if they directly relate
-to daisyui components". The amended article allows a directive or role only when it draws one of
-daisyUI's own components that Sphinx has no markup for.
+Sam, 2026-12-02: first "happy building and supporting custom directives but ONLY if they directly
+relate to daisyui components", then "the constitution just says daisyui components and any approved
+by package maintainers. Then we don't have to keep modifying it to list custom directives in the
+future." The amended article names no directive.
 
 ## What the prototype carried that does not come over
 
 Sam, 2026-12-02. Not daisyUI components, so not in this feature:
 
-- the `wordmark` directive (samueljennings.dev uses it on `projects/fair-dm.md` and
-  `projects/django-mvp.md`);
+- the `wordmark` directive, which the maintainer approved as a feature of its own (#85, FS-008);
 - the avatar's `:beside-title:` placement (used on the site's home page). Sam: a page heading
-  avatar "is project specific, not a daisyui component". A plain avatar component may join the
-  catalogue later.
+  avatar "is project specific, not a daisyui component". A plain avatar component is not wanted
+  either (Sam).
 
-The site draws those in its own sources when it moves to a release that has this feature. Dropping
+The site draws the avatar beside its title in its own sources when it moves to a release that has this feature. Dropping
 a page's secondary sidebar and centring the page are page-frame changes, tracked as #84.
 
 ## The first round is timeline, list and badge

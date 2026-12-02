@@ -27,9 +27,10 @@ component catalogue below. Each has its own section of acceptance scenarios, and
 specification, made in the pull request that builds it: one row in the catalogue and one section
 of scenarios. It needs no new specification.
 
-Article XIII is amended in this feature: the theme may register a directive or role only when it
-draws one of daisyUI's own components that Sphinx and the supported extensions write no markup for.
-Anything that is not a daisyUI component stays in the site that wants it.
+Article XIII is amended in this feature: the theme may register a directive or role when it draws
+one of daisyUI's own components that Sphinx and the supported extensions write no markup for, or
+when the package's maintainers approve it. The article names no directive, so adding one never
+changes it.
 
 ## Component catalogue
 
@@ -132,8 +133,9 @@ same pages built on `92046eb`.
 - **FR-006**: Each component MUST have a section in the theme's reference with an example in
   reStructuredText and MyST, and a page in the documentation's kitchen sink showing it, and be
   listed in `CHANGELOG.md` (Article VI).
-- **FR-007**: Article XIII MUST be amended to allow a directive or role only when it draws one of
-  daisyUI's own components that Sphinx has no markup for, and `CONTEXT.md` MUST define
+- **FR-007**: Article XIII MUST be amended to allow a directive or role when it draws one of
+  daisyUI's own components that Sphinx has no markup for, or when the package's maintainers approve
+  it, without naming any directive, and `CONTEXT.md` MUST define
   **component directive** and the component catalogue. ("Component" alone already means a template
   placed in a component list.)
 
@@ -177,9 +179,10 @@ same pages built on `92046eb`.
 
 ### Session 2026-12-02
 
-- Q: The prototype adds directives, which Article XIII forbids. Amend it? → A: Yes (Sam), but only
-  for directives that directly draw a daisyUI component: "happy building and supporting custom
-  directives but ONLY if they directly relate to daisyui components".
+- Q: The prototype adds directives, which Article XIII forbids. Amend it? → A: Yes (Sam). First
+  only for daisyUI components ("happy building and supporting custom directives but ONLY if they
+  directly relate to daisyui components"), then widened: the article allows daisyUI components
+  "and any approved by package maintainers", so it never has to list directives one by one.
 - Q: One feature per component, or one feature that grows? → A: One that grows (Sam): "Provide
   support for commonly requested daisyui components ... progressively add more and more as we go
   without creating new feature specs for each request." Each later component is a row in the
@@ -188,9 +191,10 @@ same pages built on `92046eb`.
   list and badge, as Sam suggested.
 - Q: What about the prototype's avatar beside the title, the wordmark, dropping a page's secondary
   sidebar and centring the page? → A: None of them is a daisyUI component, so none is in this
-  feature (Sam: a page heading avatar "is project specific, not a daisyui component"). An avatar
-  component, without the page-title placement, can be added to the catalogue later. Dropping a
-  page's secondary sidebar and centring the page are changes to the page frame, tracked as #84. The wordmark and the avatar beside the title are the site's own to draw.
+  feature (Sam: a page heading avatar "is project specific, not a daisyui component"). A plain
+  avatar component is not wanted either (Sam). The wordmark is approved by the maintainer as a
+  feature of its own, #85. Dropping a page's secondary sidebar and centring the page are changes to
+  the page frame, tracked as #84. The avatar beside the title is the site's own to draw.
 - Q: Content in a `timeline` that is not an item: the prototype drops it silently. → A: It is still
   left out, and now warns, so the loss shows in the build log.
 
