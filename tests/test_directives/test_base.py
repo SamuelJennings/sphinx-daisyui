@@ -5,6 +5,8 @@ from sphinx.testing.util import SphinxTestApp
 
 
 @pytest.mark.sphinx("html", testroot="directives", freshenv=True)
-def test_a_site_using_every_component_builds_without_a_warning(app: SphinxTestApp) -> None:
+def test_a_site_using_every_component_builds_without_a_warning(
+    app: SphinxTestApp,
+) -> None:
     app.build()
     assert app.warning.getvalue() == ""

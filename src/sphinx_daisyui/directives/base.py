@@ -1,9 +1,10 @@
 """What every component directive does the same way.
 
-A container (a timeline, a list) keeps only the parts written for it, leaves anything else
-out with a warning naming its file and line, and draws nothing when it is empty. A part
-written outside its container is left out the same way. Every component's outer element
-carries the escape class, so the page-body styles leave daisyUI's look alone.
+A container (a timeline, a list) keeps only the parts written for it, leaves
+anything else out with a warning naming its file and line, and draws nothing when
+it is empty. A part written outside its container is left out the same way. Every
+component's outer element carries the escape class, so the page-body styles leave
+daisyUI's look alone.
 """
 
 from typing import Any, ClassVar
@@ -13,6 +14,8 @@ from sphinx.application import Sphinx
 from sphinx.util import logging
 from sphinx.util.docutils import SphinxDirective
 from sphinx.writers.html5 import HTML5Translator
+
+__all__ = ["BODY_CLASS", "ContainerDirective", "open_tag", "part_of", "setup", "warn"]
 
 logger = logging.getLogger(__name__)
 

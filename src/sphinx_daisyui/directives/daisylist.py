@@ -23,6 +23,8 @@ from sphinx.writers.html5 import HTML5Translator
 
 from .base import BODY_CLASS, ContainerDirective, open_tag, part_of, warn
 
+__all__ = ["register"]
+
 
 class daisy_list(nodes.General, nodes.Element):
     """A list of rows."""

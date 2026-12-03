@@ -15,7 +15,7 @@ WARNINGS = pytest.mark.sphinx("html", testroot="directives-warnings", freshenv=T
 
 
 def whole(text: str, tag: str, start: int) -> str:
-    """Read one element from where its start tag begins, counting nested ones of its kind."""
+    """Read one element from its start tag, counting nested ones of its kind."""
     depth = 0
     for match in re.finditer(rf"<(/?){tag}\b[^>]*>", text[start:]):
         depth += -1 if match[1] else 1
@@ -44,7 +44,9 @@ def items(timeline: str) -> list[str]:
 
 @SITE
 class TestTimeline:
-    def test_the_items_form_one_list_in_the_order_written(self, app: SphinxTestApp) -> None:
+    def test_the_items_form_one_list_in_the_order_written(
+        self, app: SphinxTestApp
+    ) -> None:
         first = timelines(app, "rst.html")[0]
         assert len(Page(first).classed("ul", "timeline")) == 1
         drawn = items(first)
@@ -55,7 +57,9 @@ class TestTimeline:
             "Third",
         ]
 
-    def test_a_comment_inside_is_left_out_without_a_warning(self, app: SphinxTestApp) -> None:
+    def test_a_comment_inside_is_left_out_without_a_warning(
+        self, app: SphinxTestApp
+    ) -> None:
         first = timelines(app, "rst.html")[0]
         assert "commented-out" not in first
         assert app.warning.getvalue() == ""
@@ -68,7 +72,7 @@ class TestTimeline:
         assert len(markers) == 3
         assert all(svg.get("aria-hidden") == "true" for svg in first.find("svg"))
         lines = first.find("hr")
-        # Three items are joined by a line below each but the last and above each but the first.
+        # Each item but the first has a line above it, and each but the last one below.
         assert len(lines) == 4
         assert all(line.get("aria-hidden") == "true" for line in lines)
 
@@ -83,7 +87,9 @@ class TestTimeline:
             assert str(escape(f"{value} {HOSTILE}")) in first
         assert len(Page(first).classed("span", "badge")) == 1
 
-    def test_date_place_and_badge_are_absent_when_not_set(self, app: SphinxTestApp) -> None:
+    def test_date_place_and_badge_are_absent_when_not_set(
+        self, app: SphinxTestApp
+    ) -> None:
         second = items(timelines(app, "rst.html")[0])[1]
         assert "Second" in second
         assert Page(second).classed("span", "badge") == []
@@ -134,7 +140,9 @@ class TestNames:
         app.build()
         page = Page.read(Path(app.outdir) / "links.html")
         assert page.find("a", href="rst.html#first-item")
-        shown = re.search(r'href="rst.html#first-item"><span[^>]*>(.*?)</span>', page.text)
+        shown = re.search(
+            r'href="rst.html#first-item"><span[^>]*>(.*?)</span>', page.text
+        )
         assert shown is not None
         assert HOSTILE not in shown[1]
         assert html.unescape(shown[1]) == f"First {HOSTILE}"
@@ -152,14 +160,18 @@ class TestWarnings:
         app.build()
         return app.warning.getvalue().splitlines()
 
-    def test_an_empty_timeline_warns_and_draws_nothing(self, app: SphinxTestApp) -> None:
+    def test_an_empty_timeline_warns_and_draws_nothing(
+        self, app: SphinxTestApp
+    ) -> None:
         warnings = self.build(app)
         assert any("empty.rst:4" in line and "empty" in line for line in warnings)
         page = (Path(app.outdir) / "empty.html").read_text(encoding="utf-8")
         assert "timeline-middle" not in page
         assert "Text after the empty timeline." in page
 
-    def test_content_that_is_not_an_item_warns_with_its_line(self, app: SphinxTestApp) -> None:
+    def test_content_that_is_not_an_item_warns_with_its_line(
+        self, app: SphinxTestApp
+    ) -> None:
         warnings = self.build(app)
         assert any("stray.rst:6" in line and "timeline" in line for line in warnings)
         page = (Path(app.outdir) / "stray.html").read_text(encoding="utf-8")
@@ -170,7 +182,9 @@ class TestWarnings:
         self, app: SphinxTestApp
     ) -> None:
         warnings = self.build(app)
-        assert any("stray.rst:12" in line and "timeline-item" in line for line in warnings)
+        assert any(
+            "stray.rst:12" in line and "timeline-item" in line for line in warnings
+        )
         page = (Path(app.outdir) / "stray.html").read_text(encoding="utf-8")
         assert "Outside" not in page
 
@@ -180,9 +194,13 @@ class TestWarnings:
         warnings = self.build(app)
         assert any("duplicate label shared-name" in line for line in warnings)
 
-    def test_one_name_twice_on_a_page_gives_a_duplicate_warning(self, app: SphinxTestApp) -> None:
+    def test_one_name_twice_on_a_page_gives_a_duplicate_warning(
+        self, app: SphinxTestApp
+    ) -> None:
         warnings = self.build(app)
-        assert any("twice.rst" in line and "duplicate" in line.lower() for line in warnings)
+        assert any(
+            "twice.rst" in line and "duplicate" in line.lower() for line in warnings
+        )
 
 
 @SITE

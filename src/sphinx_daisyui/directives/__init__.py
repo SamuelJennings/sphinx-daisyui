@@ -8,6 +8,8 @@ from sphinx.application import Sphinx
 
 from . import badge, base, daisylist, timeline
 
+__all__ = ["DIRECTIVES", "setup"]
+
 DIRECTIVES = (timeline, daisylist, badge)
 
 

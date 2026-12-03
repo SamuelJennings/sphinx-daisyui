@@ -18,14 +18,18 @@ def badges(app: SphinxTestApp, name: str) -> list[str]:
     """Build the site and return the text of each badge in the page's badge sentence."""
     app.build()
     text = (Path(app.outdir) / name).read_text(encoding="utf-8")
-    found = re.findall(r'<p>A sentence with <span class="badge">(.*?)</span> inside it\.</p>', text)
+    found = re.findall(
+        r'<p>A sentence with <span class="badge">(.*?)</span> inside it\.</p>', text
+    )
     assert all(HOSTILE not in shown for shown in found)
     return [html.unescape(shown) for shown in found]
 
 
 @SITE
 class TestBadge:
-    def test_the_text_is_an_inline_badge_in_its_sentence(self, app: SphinxTestApp) -> None:
+    def test_the_text_is_an_inline_badge_in_its_sentence(
+        self, app: SphinxTestApp
+    ) -> None:
         assert badges(app, "rst.html") == [f"New {HOSTILE}"]
 
     def test_the_myst_form_draws_the_same_badge(self, app: SphinxTestApp) -> None:

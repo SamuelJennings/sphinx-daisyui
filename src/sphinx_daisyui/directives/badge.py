@@ -8,6 +8,8 @@ from typing import Any
 from docutils import nodes, utils
 from sphinx.application import Sphinx
 
+__all__ = ["register"]
+
 
 def badge(
     name: str,

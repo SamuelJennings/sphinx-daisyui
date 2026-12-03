@@ -29,12 +29,15 @@ from sphinx.writers.html5 import HTML5Translator
 
 from .base import BODY_CLASS, ContainerDirective, open_tag, part_of
 
+__all__ = ["register"]
+
 DOT = (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"'
     ' class="h-5 w-5 text-primary" aria-hidden="true"><circle cx="10" cy="10" r="6"/>'
     "</svg>"
 )
 LINE = '<hr aria-hidden="true">'
+BADGE_CLASSES = "badge badge-accent badge-sm align-middle"
 FIGTYPE = "timeline-item"
 
 
@@ -146,14 +149,12 @@ def visit_timeline_item(translator: HTML5Translator, node: timeline_item) -> Non
         f'<div class="{box} mb-10 daisy-timeline-box">',
     ]
     if node["date"]:
-        head.append(
-            f'<p class="font-mono text-sm text-base-content/70">{escape(node["date"])}</p>'
-        )
-    badge = (
-        f' <span class="badge badge-accent badge-sm align-middle">{escape(node["badge"])}</span>'
-        if node["badge"]
-        else ""
-    )
+        date = escape(node["date"])
+        head.append(f'<p class="font-mono text-sm text-base-content/70">{date}</p>')
+    badge = ""
+    if node["badge"]:
+        label = escape(node["badge"])
+        badge = f' <span class="{BADGE_CLASSES}">{label}</span>'
     head.append(f'<p class="text-lg font-bold">{escape(node["title"])}{badge}</p>')
     if node["place"]:
         head.append(f'<p class="text-base-content/80">{escape(node["place"])}</p>')
