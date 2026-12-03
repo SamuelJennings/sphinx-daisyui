@@ -8,6 +8,10 @@ All notable changes to this project are recorded here. The format follows
 
 ### Added
 
+- Component directives: a page can draw daisyUI's timeline with the `timeline` and
+  `timeline-item` directives, its list with `list` and `list-row`, and its badge with the `badge`
+  role, in reStructuredText or MyST. A timeline item's `:name:` is a label that `{ref}` links to by
+  the item's title. Anything a timeline or list does not hold is left out with a warning.
 - ABlog's generated pages are drawn by the theme with daisyUI's own components: each index
   opens with links to its groups and each post is a row with its title and date, a post ends
   with links to the previous and next post, and `ablog/postcard.html` draws a post's date,

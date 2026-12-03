@@ -11,6 +11,7 @@ tables
 lists
 media
 design
+component-directives
 api
 deeper/index
 ```
