@@ -1,0 +1,25 @@
+{#- The rows of a post's information: its update and every collection it is in.
+    Written as list items, for a list that includes it. #}
+{%- macro row(label, icon) %}
+<li class="list-row items-baseline px-0 py-2">
+  <span class="daisy-muted">{% if ablog.fontawesome %}<i class="fa fa-fw fa-{{ icon }}" aria-hidden="true"></i> {% endif %}{{ label }}</span>
+  <div class="list-col-grow flex flex-wrap gap-1">{{ caller() }}</div>
+</li>
+{%- endmacro %}
+{%- macro links(collections) %}
+  {%- for coll in collections %}
+    {%- if coll|length %}
+  <a class="badge badge-ghost badge-sm" href="{{ pathto(coll.docname)|e }}">{{ coll|e }}</a>
+    {%- else %}
+  <span class="badge badge-ghost badge-sm">{{ coll|e }}</span>
+    {%- endif %}
+  {%- endfor %}
+{%- endmacro %}
+{%- if post.published and post.update and post.date != post.update %}
+  {%- call row(_("Updated"), "edit") %}<time datetime="{{ post.update.strftime('%Y-%m-%d') }}">{{ post.update.strftime(ablog.post_date_format)|e }}</time>{% endcall %}
+{%- endif %}
+{%- if post.author %}{% call row(_("Author"), "user") %}{{ links(post.author) }}{% endcall %}{% endif %}
+{%- if post.location %}{% call row(_("Location"), "location-arrow") %}{{ links(post.location) }}{% endcall %}{% endif %}
+{%- if post.language %}{% call row(_("Language"), "language") %}{{ links(post.language) }}{% endcall %}{% endif %}
+{%- if post.category %}{% call row(_("Category"), "folder-open") %}{{ links(post.category) }}{% endcall %}{% endif %}
+{%- if post.tags %}{% call row(_("Tags"), "tags") %}{{ links(post.tags) }}{% endcall %}{% endif %}

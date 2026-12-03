@@ -1,0 +1,17 @@
+{#- A post's date and the collections it belongs to, for a sidebar or a component list.
+    Empty on every page that is not a post. #}
+{%- if ablog is defined and pagename in ablog %}
+{%- set post = ablog[pagename] %}
+<div class="daisy-sphinx-escape my-4 text-sm">
+  <p class="font-semibold">
+    {%- if post.published %}
+    <time datetime="{{ post.date.strftime('%Y-%m-%d') }}">{{ post.date.strftime(ablog.post_date_format)|e }}</time>
+    {%- else %}
+    <span class="badge badge-warning badge-sm">{{ _("Draft") }}</span>
+    {%- endif %}
+  </p>
+  <ul class="list">
+    {%- include "ablog/postcard2.html" %}
+  </ul>
+</div>
+{%- endif %}

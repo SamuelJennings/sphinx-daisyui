@@ -35,6 +35,39 @@ The theme styles the markup these extensions write:
 The theme requires neither sphinx-design nor sphinx-copybutton. Their styles apply when a site loads
 them, and a site that does not load them is not changed.
 
+## ABlog
+
+The theme draws the pages [ABlog](https://ablog.readthedocs.io) generates with daisyUI's own
+components. Add `ablog` to `extensions` and write posts; a site adds no templates of its own.
+
+| ABlog template | What the theme draws |
+|---|---|
+| `ablog/catalog.html` | An index (tags, categories, authors, locations, languages, the archive): a row of links to each group, with the number of posts in it, then each group under a heading that links to its own page |
+| `ablog/collection.html` | One group (a tag, a category, an author, a year, every post, the drafts): its posts |
+| `ablog/postnavy.html` | The links to the previous and next post, at the foot of a published post |
+| `ablog/postcard.html` | A post's date, and its authors, locations, languages, categories and tags as badges. Place it in `html_sidebars` or a component list, such as `secondary_sidebar_items` |
+| `ablog/postcard2.html` | The rows of that information, for a template of your own to include in a list |
+
+On the index and group pages each post is one row: its title, linked, its categories under it,
+and its date in muted text beside it, or under it on a narrow screen. A draft says so in place
+of a date. A group page lists titles only, never a post's excerpt, so ABlog's
+`blog_archive_titles` setting has no effect; a site that wants excerpts there writes its own
+`ablog/collection.html`. A group page ends with links to every post and to the tag and category
+indexes.
+
+The theme writes ABlog's feed link and Font Awesome link into the page head, as ABlog does. With
+Font Awesome switched on, the previous and next links and the post information carry its icons.
+A post's Disqus thread appears when both `disqus_shortname` and `blog_baseurl` are set.
+
+To draw one of these yourself, put a template of the same name, such as
+`_templates/ablog/collection.html`, in your `templates_path`. Yours is used in place of the
+theme's. ABlog's postlist, the list its `postlist` directive writes into a page, is not drawn by
+the theme.
+
+The theme does not require ABlog. It sets the `ablog_inject_templates_after_theme` option, which
+ABlog reads to put its own templates after the theme's. Setting that option in
+`html_theme_options` has no effect.
+
 ## Scroll regions
 
 A table or a display equation that is wider than the page scrolls inside its own region, so the
