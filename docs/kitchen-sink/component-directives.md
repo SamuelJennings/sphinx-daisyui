@@ -7,29 +7,29 @@ daisyUI components drawn with the theme's directives and role. The
 
 ```{timeline}
 
-:::{timeline-item} Version 1.0
+:::{timeline-item} Results published
 :name: kitchen-sink-timeline-release
-:date: 2026
-:place: Released on PyPI
+:date: Spring
+:place: Journal article
 :badge: Latest
 
-The first stable release, with:
+The analysis written up, with:
 
-- the component directives;
-- [ABlog](https://ablog.readthedocs.io) support.
+- the data on a public repository;
+- the code on [GitHub](https://github.com).
 :::
 
-:::{timeline-item} Version 0.2
-:date: 2025
-:place: Released on PyPI
+:::{timeline-item} Fieldwork
+:date: Winter
+:place: Fifty-one sites
 
-The page-body styles ship on their own, for a site that already loads daisyUI.
+Measurements taken across the survey area over six weeks.
 :::
 
-:::{timeline-item} Version 0.1
-:date: 2024
+:::{timeline-item} Survey planned
+:date: Autumn
 
-The first release.
+The sites chosen and the permits granted.
 :::
 ```
 

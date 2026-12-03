@@ -67,8 +67,9 @@ theme already has `components/` templates. The package, its tests and its pages 
 
 Design review, verified by a build. When a site selects the theme with `html_theme` alone, the
 standard domain copies the enumerable nodes before the theme's `setup` runs, so registering the
-item node with `add_enumerable_node` alone leaves its `:name:` anonymous. A `builder-inited`
-handler adds the node to the domain's own list as well.
+item node with `add_enumerable_node` leaves its `:name:` anonymous. A `builder-inited`
+handler adds the node to the domain's own list instead; the code review found the handler
+alone does the job, so the node is registered with plain `add_node`.
 
 **ADR:** docs/adr/0006-draw-daisyui-components-with-component-directives.md
 

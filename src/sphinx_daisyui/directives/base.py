@@ -7,10 +7,11 @@ component's outer element carries the escape class, so the page-body styles leav
 daisyUI's look alone.
 """
 
-from typing import Any, ClassVar
+from typing import Any, ClassVar, cast
 
 from docutils import nodes
 from sphinx.application import Sphinx
+from sphinx.domains.std import StandardDomain
 from sphinx.util import logging
 from sphinx.util.docutils import SphinxDirective
 from sphinx.writers.html5 import HTML5Translator
@@ -31,7 +32,7 @@ def warn(message: str, location: Any) -> None:
 
     Args:
         message: What is wrong.
-        location: The node, or the document and line, the warning names.
+        location: The node, or the ``file:line`` text, the warning names.
     """
     logger.warning(message, location=location, type="daisyui", subtype="directive")
 
@@ -86,7 +87,7 @@ class ContainerDirective(SphinxDirective):
         if not node.children:
             warn(
                 f"the {self.name} is empty, so it is left out",
-                (self.env.docname, self.lineno),
+                self.get_location(),
             )
             return []
         return [node]
@@ -103,11 +104,33 @@ def drop_stray_parts(app: Sphinx, doctree: nodes.document) -> None:
         for node in list(doctree.findall(part)):
             if not isinstance(node.parent, container):
                 warn(f"a {part_name} outside a {container_name} is left out", node)
+                forget_names(app, doctree, node)
                 node.parent.remove(node)
 
 
+def forget_names(app: Sphinx, doctree: nodes.document, node: nodes.Element) -> None:
+    """Drop the labels of a part that is left out, so no link leads to it.
+
+    Args:
+        app: The Sphinx application building the site.
+        doctree: The page the part was written in.
+        node: The part.
+    """
+    std = cast(StandardDomain, app.env.get_domain("std"))
+    for name in node["names"]:
+        doctree.nameids.pop(name, None)
+        doctree.nametypes.pop(name, None)
+        if std.anonlabels.get(name, ("",))[0] == app.env.docname:
+            std.anonlabels.pop(name)
+            std.labels.pop(name, None)
+
+
 def open_tag(
-    translator: HTML5Translator, node: nodes.Element, tag: str, classes: str
+    translator: HTML5Translator,
+    node: nodes.Element,
+    tag: str,
+    classes: str,
+    **attributes: Any,
 ) -> None:
     """Open a component's outer element with the escape class, its attributes escaped.
 
@@ -116,9 +139,12 @@ def open_tag(
         node: The component's node.
         tag: The element to open.
         classes: The component's own classes.
+        **attributes: Further attributes, such as ``role``.
     """
     translator.body.append(
-        translator.starttag(node, tag, suffix="", CLASS=f"{ESCAPE_CLASS} {classes}")
+        translator.starttag(
+            node, tag, suffix="", CLASS=f"{ESCAPE_CLASS} {classes}", **attributes
+        )
     )
 
 

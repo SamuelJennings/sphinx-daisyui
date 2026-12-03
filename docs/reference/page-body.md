@@ -77,6 +77,11 @@ follows the daisyUI theme in use in light and dark. The directives exist wheneve
 `html_theme = "daisyui"`; nothing goes in `extensions`. The
 [kitchen sink](../kitchen-sink/component-directives.md) shows each one.
 
+The directives belong to the HTML builders (`html`, `dirhtml`, `singlehtml`), which load the
+theme. Other builders, such as `linkcheck`, `text`, `gettext`, `latex` and `epub`, do not load
+it, so they report the directives as unknown, and listing `sphinx_daisyui` in `extensions` does
+not make them work there.
+
 | daisyUI component | Written as | Options |
 |---|---|---|
 | [Timeline](https://daisyui.com/components/timeline/) | `timeline` directive holding `timeline-item` directives | timeline: `:compact:`; item: its title (the argument), `:date:`, `:place:`, `:badge:`, `:name:` |
@@ -136,8 +141,8 @@ any page and shows its title. Give the item a `:name:` rather than writing a `(l
 
 ### List
 
-Rows laid out in columns. Each top-level part of a row's content (a paragraph, a list, a code
-block) is one column. The first is as wide as its content, and the second takes the width
+Rows laid out in columns. Each top-level part of a row's content (a paragraph, a list, a
+badge) is one column. The first is as wide as its content, and the second takes the width
 that is left.
 
 ````md

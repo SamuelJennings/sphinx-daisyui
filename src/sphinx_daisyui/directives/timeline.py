@@ -117,7 +117,7 @@ def visit_timeline(translator: HTML5Translator, node: timeline) -> None:
     side = "timeline-compact" if node["compact"] else "max-md:timeline-compact"
     open_tag(translator, node, "div", "daisy-timeline")
     translator.body.append(
-        f'<ul class="timeline timeline-snap-icon timeline-vertical {side}">'
+        f'<ul class="timeline timeline-snap-icon timeline-vertical {side}" role="list">'
     )
 
 
@@ -176,9 +176,9 @@ def depart_timeline_item(translator: HTML5Translator, node: timeline_item) -> No
 def label_items(app: Sphinx) -> None:
     """Make an item's ``:name:`` a label that links show by the item's title.
 
-    Sphinx's standard domain copies the enumerable nodes it knows when it is created.
-    A site that selects the theme by ``html_theme`` alone loads the theme after that,
-    so the item is added to the domain's own list as well as to the registry.
+    Sphinx's standard domain copies the enumerable nodes it knows when it is created,
+    and a site that selects the theme by ``html_theme`` alone loads the theme after
+    that, so the item is added to the domain's own list when the builder starts.
 
     Args:
         app: The Sphinx application building the site.
@@ -195,12 +195,7 @@ def register(app: Sphinx) -> None:
     """
     part_of(timeline_item, timeline, ("timeline-item", "timeline"))
     app.add_node(timeline, html=(visit_timeline, depart_timeline))
-    app.add_enumerable_node(
-        timeline_item,
-        FIGTYPE,
-        title_of,
-        html=(visit_timeline_item, depart_timeline_item),
-    )
+    app.add_node(timeline_item, html=(visit_timeline_item, depart_timeline_item))
     app.add_directive("timeline", TimelineDirective)
     app.add_directive("timeline-item", TimelineItemDirective)
     app.connect("builder-inited", label_items)

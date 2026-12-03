@@ -83,10 +83,9 @@ Nodes `timeline` and `timeline_item` as in the prototype. `TimelineDirective` is
 the title argument and `:date:`, `:place:`, `:badge:`, `:name:`, calls `add_name`, and parses its
 body into the item. The visitors keep the prototype's position lookups and write its markup
 unchanged except `aria-hidden="true"` on each `<hr>`, `markupsafe.escape` for text, and the item's
-id through `starttag`. `timeline_item` is registered with
-`add_enumerable_node(timeline_item, "timeline-item", title_getter=...)`, and a `builder-inited`
-handler adds it to the standard domain's `enumerable_nodes` too, because the domain has copied the
-registry before the theme's `setup` runs when the theme is chosen by `html_theme` alone.
+id through `starttag`. A `builder-inited` handler adds `timeline_item`, with a title getter, to
+the standard domain's `enumerable_nodes`, because the domain has copied the registry before the
+theme's `setup` runs when the theme is chosen by `html_theme` alone.
 
 ### List
 
@@ -147,7 +146,7 @@ spacing checked by eye, and the kitchen-sink page walked with the keyboard and a
 
 - A site using the prototype's `.daisy-timeline-body` class in its own CSS loses it. Only the
   prototype ever shipped it, and samueljennings.dev does not use it.
-- `add_enumerable_node` makes items count under `numfig`; nothing shows the number, and `:numref:`
+- Enumerable items count under `numfig`; nothing shows the number, and `:numref:`
   to an item needs a `numfig_format` entry. Neither is promised.
 - A `(label)=` or `.. _label:` target written before an item inside a timeline is content the
   timeline leaves out, with a warning; the reference tells authors to use `:name:`.

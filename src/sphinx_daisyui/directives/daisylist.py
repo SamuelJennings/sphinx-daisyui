@@ -12,8 +12,8 @@ A page lists rows, each laid out in columns::
     :::
     ```
 
-Each top-level part of a row's content (a paragraph, a list, a block of code) is one
-column of the row. daisyUI sizes the first to its content and gives the second the rest.
+Each top-level part of a row's content (a paragraph, a list) is one column of the
+row. daisyUI sizes the first to its content and gives the second the rest.
 """
 
 from docutils import nodes
@@ -71,7 +71,7 @@ class ListRowDirective(SphinxDirective):
         if not row.children:
             warn(
                 "the list-row is empty, so it is left out",
-                (self.env.docname, self.lineno),
+                self.get_location(),
             )
             return []
         return [row]
@@ -84,7 +84,7 @@ def visit_list(translator: HTML5Translator, node: daisy_list) -> None:
         translator: The HTML translator writing the page.
         node: The list.
     """
-    open_tag(translator, node, "ul", "daisy-directive list")
+    open_tag(translator, node, "ul", "daisy-directive list", role="list")
 
 
 def depart_list(translator: HTML5Translator, node: daisy_list) -> None:

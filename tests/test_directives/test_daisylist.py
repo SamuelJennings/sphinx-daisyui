@@ -41,6 +41,12 @@ class TestList:
         assert "Row two" in found[1]
         assert "commented-out" not in drawn
 
+    def test_it_is_a_list_inside_the_escape_class(self, app: SphinxTestApp) -> None:
+        drawn = Page(lists(page(app, "rst.html"))[0]).tags[0]
+        assert drawn[0] == "ul"
+        assert "daisy-sphinx-escape" in (drawn[1]["class"] or "").split()
+        assert drawn[1].get("role") == "list"
+
     def test_each_part_of_a_row_is_one_of_its_columns(self, app: SphinxTestApp) -> None:
         first = items(lists(page(app, "rst.html"))[0])[0]
         inner = first[first.index(">") + 1 : first.rindex("</li>")]

@@ -79,9 +79,9 @@ lists the custom properties that set the reading width and the page's surface.
 
 **What it is not**
 
-- A collection of new directives or roles. It styles what Sphinx and common extensions such as
-  sphinx-design already write, and adds a directive only for a daisyUI component they have no
-  markup for, such as a timeline.
+- A library of directives. It styles what Sphinx and common extensions such as sphinx-design
+  already write, and adds a directive only for a daisyUI component they have no markup for, such
+  as a timeline.
 - A Bootstrap compatibility layer. Markup written for Bootstrap is not restyled.
 - Something that needs Node to use. The compiled stylesheet ships in the package. A site
   changes the look with daisyUI's CSS variables in its own static files.

@@ -19,9 +19,9 @@ The directives live in `sphinx_daisyui.directives`, one module per component, ea
 - text is escaped with `markupsafe.escape` and attributes through the translator.
 
 The directives are registered when a site selects the theme, and have HTML visitors only. A
-timeline item's node is enumerable, and is added to the standard domain's own list when the
-builder starts, so its `:name:` is a label `{ref}` can reach by the item's title however the
-theme is selected.
+timeline item's node is added to the standard domain's enumerable nodes when the builder
+starts, so its `:name:` is a label `{ref}` can reach by the item's title however the theme is
+selected. A part left out because it is outside its container takes its label with it.
 
 ## Why
 

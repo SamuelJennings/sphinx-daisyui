@@ -9,3 +9,4 @@ Warnings
    dup-a
    dup-b
    lists
+   included

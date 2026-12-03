@@ -64,6 +64,8 @@ List
 
       `A row link <https://example.org/row>`_
 
+      .. A comment in a row is not one of its columns.
+
    .. list-row::
 
       Row two

@@ -57,6 +57,15 @@ class TestTimeline:
             "Third",
         ]
 
+    def test_it_is_a_list_inside_the_escape_class(self, app: SphinxTestApp) -> None:
+        app.build()
+        text = (Path(app.outdir) / "rst.html").read_text(encoding="utf-8")
+        outer = Page(text).classed("div", "daisy-timeline")
+        assert len(outer) == 4
+        assert all("daisy-sphinx-escape" in (div["class"] or "") for div in outer)
+        for timeline in Page(text).classed("ul", "timeline"):
+            assert timeline.get("role") == "list"
+
     def test_a_comment_inside_is_left_out_without_a_warning(
         self, app: SphinxTestApp
     ) -> None:
@@ -187,6 +196,18 @@ class TestWarnings:
         )
         page = (Path(app.outdir) / "stray.html").read_text(encoding="utf-8")
         assert "Outside" not in page
+
+    def test_a_warning_in_an_included_file_names_that_file(
+        self, app: SphinxTestApp
+    ) -> None:
+        warnings = self.build(app)
+        assert any("_empty.txt:2" in line and "empty" in line for line in warnings)
+
+    def test_an_item_left_out_leaves_no_link_to_it(self, app: SphinxTestApp) -> None:
+        warnings = self.build(app)
+        page = (Path(app.outdir) / "stray.html").read_text(encoding="utf-8")
+        assert "#stray-name" not in page
+        assert any("stray-name" in line for line in warnings)
 
     def test_one_name_on_two_pages_gives_sphinxs_duplicate_label_warning(
         self, app: SphinxTestApp
