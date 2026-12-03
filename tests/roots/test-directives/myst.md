@@ -16,3 +16,17 @@ The MyST body, with [a link](https://example.org/myst).
 The second MyST body.
 :::
 ```
+
+## List
+
+```{list}
+:::{list-row}
+MyST row <b>&"
+
+[A MyST row link](https://example.org/myst-row)
+:::
+```
+
+## Badge
+
+A sentence with {badge}`MyST badge <b>&"` inside it.

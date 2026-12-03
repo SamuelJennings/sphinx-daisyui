@@ -8,3 +8,4 @@ Warnings
    twice
    dup-a
    dup-b
+   lists

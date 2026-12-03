@@ -50,3 +50,40 @@ One item
    .. timeline-item:: Alone
 
       Body.
+
+List
+----
+
+.. list::
+
+   .. list-row::
+
+      **Row one** <b>&"
+
+      A line about the row, with :badge:`Row badge`.
+
+      `A row link <https://example.org/row>`_
+
+   .. list-row::
+
+      Row two
+
+   .. A commented-out row is left out without a word.
+
+Badge
+-----
+
+A sentence with :badge:`New <b>&"` inside it.
+
+Nested
+------
+
+.. timeline::
+
+   .. timeline-item:: Holding a list
+
+      .. list::
+
+         .. list-row::
+
+            Nested row
