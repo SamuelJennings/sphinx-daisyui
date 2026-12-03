@@ -13,7 +13,7 @@ A page lists rows, each laid out in columns::
     ```
 
 Each top-level part of a row's content (a paragraph, a list, a block of code) is one
-column of the row. The first takes the width the others leave.
+column of the row. daisyUI sizes the first to its content and gives the second the rest.
 """
 
 from docutils import nodes
@@ -65,7 +65,7 @@ class ListRowDirective(SphinxDirective):
         self.set_source_info(row)
         for child in self.parse_content_to_nodes():
             if not isinstance(child, nodes.comment):
-                row += list_part("", child, grow=not row.children)
+                row += list_part("", child)
         if not row.children:
             warn(
                 "the list-row is empty, so it is left out",
@@ -116,14 +116,13 @@ def depart_row(translator: HTML5Translator, node: list_row) -> None:
 
 
 def visit_part(translator: HTML5Translator, node: list_part) -> None:
-    """Open one column of a row; the first grows to take the free width.
+    """Open one column of a row.
 
     Args:
         translator: The HTML translator writing the page.
         node: The part.
     """
-    grow = " list-col-grow" if node["grow"] else ""
-    translator.body.append(f'<div class="{BODY_CLASS}{grow}">')
+    translator.body.append(f'<div class="{BODY_CLASS}">')
 
 
 def depart_part(translator: HTML5Translator, node: list_part) -> None:

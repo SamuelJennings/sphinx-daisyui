@@ -137,7 +137,8 @@ any page and shows its title. Give the item a `:name:` rather than writing a `(l
 ### List
 
 Rows laid out in columns. Each top-level part of a row's content (a paragraph, a list, a code
-block) is one column, and the first takes the width the others leave.
+block) is one column. The first is as wide as its content, and the second takes the width
+that is left.
 
 ````md
 ```{list}

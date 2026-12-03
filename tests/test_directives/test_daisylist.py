@@ -48,8 +48,8 @@ class TestList:
         assert "Row one" in parts[0]
         assert "Row badge" in parts[1]
         assert "https://example.org/row" in parts[2]
-        assert Page(parts[0]).classed("div", "list-col-grow")
-        assert not Page(parts[1]).classed("div", "list-col-grow")
+        # Each part is one column of daisyUI's row grid, so none is nested in another.
+        assert all(Page(part).tags[0][0] == "div" for part in parts)
 
     def test_row_content_is_escaped(self, app: SphinxTestApp) -> None:
         drawn = lists(page(app, "rst.html"))[0]

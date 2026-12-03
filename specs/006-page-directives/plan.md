@@ -94,8 +94,7 @@ registry before the theme's `setup` runs when the theme is chosen by `html_theme
 `<ul class="daisy-sphinx-escape daisy-directive list">`. `list-row` takes content only; each
 top-level node of its content becomes one part of the row: `<li class="list-row">` whose children
 are the parts, each wrapped in a `<div>` with `BODY_CLASS`, so daisyUI's grid lays them out in
-columns. The first part is given `list-col-grow`, so the title takes the free width, as daisyUI's
-own examples do. An empty row warns and is left out.
+columns, the first as wide as its content and the second taking the rest (daisyUI's default). An empty row warns and is left out.
 
 ### Badge
 

@@ -43,7 +43,7 @@
 - [ ] T008 [US1] Test first, `tests/test_directives/test_daisylist.py`, then
   `directives/daisylist.py`: a `list` of `list-row` directives in reStructuredText and MyST draws
   one daisyUI list with one row per directive in order; a row's top-level parts become the row's
-  children, the first growing; hostile content escaped; warnings with file and line for an empty
+  children; hostile content escaped; warnings with file and line for an empty
   list, an empty row, a paragraph in a list and a `list-row` outside one, each drawing nothing; a
   list nested in a timeline item is drawn as a list.
 - [ ] T009 [US1] Test first, `tests/test_directives/test_badge.py`, then `directives/badge.py`:

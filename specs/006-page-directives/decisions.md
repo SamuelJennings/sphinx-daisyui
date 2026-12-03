@@ -85,3 +85,12 @@ through `starttag`.
 The stories are a few small modules ported or written against a reviewed plan, so they are built
 directly, test first, as FS-007 was. The design and code reviews are each done by a separate
 reviewer, so they stay independent of the build.
+
+## D14 A list row keeps daisyUI's own column sizes
+
+Found at the real-world check. The plan gave a row's first part `list-col-grow`. daisyUI then
+makes that column the only flexible one, and on a 390-pixel screen the title shrank to one
+letter per line. Without it, daisyUI sizes the first column to its content and gives the second
+the rest, which suits a title followed by a description.
+
+**ADR:** none — local to the list directive.
