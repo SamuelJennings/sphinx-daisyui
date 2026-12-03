@@ -1,5 +1,6 @@
 """The ``timeline`` and ``timeline-item`` directives, drawn as daisyUI's timeline."""
 
+import html
 import re
 from pathlib import Path
 
@@ -13,16 +14,32 @@ SITE = pytest.mark.sphinx("html", testroot="directives", freshenv=True)
 WARNINGS = pytest.mark.sphinx("html", testroot="directives-warnings", freshenv=True)
 
 
+def whole(text: str, tag: str, start: int) -> str:
+    """Read one element from where its start tag begins, counting nested ones of its kind."""
+    depth = 0
+    for match in re.finditer(rf"<(/?){tag}\b[^>]*>", text[start:]):
+        depth += -1 if match[1] else 1
+        if depth == 0:
+            return text[start : start + match.end()]
+    raise AssertionError(f"<{tag}> is never closed")
+
+
 def timelines(app: SphinxTestApp, name: str) -> list[str]:
     """Build the site and return each timeline on a page, as its markup."""
     app.build()
     text = (Path(app.outdir) / name).read_text(encoding="utf-8")
-    return re.findall(r'<ul class="[^"]*\btimeline\b.*?</ul>', text, flags=re.S)
+    starts = [m.start() for m in re.finditer(r'<ul class="timeline\b', text)]
+    return [whole(text, "ul", start) for start in starts]
 
 
 def items(timeline: str) -> list[str]:
-    """Split a timeline's markup into its items."""
-    return re.findall(r"<li\b.*?</li>", timeline, flags=re.S)
+    """Split a timeline's markup into its items, the list's own children."""
+    found, at = [], timeline.index(">") + 1
+    while (start := timeline.find("<li", at)) != -1:
+        item = whole(timeline, "li", start)
+        found.append(item)
+        at = start + len(item)
+    return found
 
 
 @SITE
@@ -116,9 +133,11 @@ class TestNames:
     def test_a_ref_to_an_item_takes_its_title(self, app: SphinxTestApp) -> None:
         app.build()
         page = Page.read(Path(app.outdir) / "links.html")
-        (link,) = page.find("a", href="rst.html#first-item")
-        assert link is not None
-        assert str(escape(f"First {HOSTILE}")) in page.text
+        assert page.find("a", href="rst.html#first-item")
+        shown = re.search(r'href="rst.html#first-item"><span[^>]*>(.*?)</span>', page.text)
+        assert shown is not None
+        assert HOSTILE not in shown[1]
+        assert html.unescape(shown[1]) == f"First {HOSTILE}"
 
     def test_a_ref_with_a_title_keeps_that_title(self, app: SphinxTestApp) -> None:
         app.build()
@@ -164,3 +183,12 @@ class TestWarnings:
     def test_one_name_twice_on_a_page_gives_a_duplicate_warning(self, app: SphinxTestApp) -> None:
         warnings = self.build(app)
         assert any("twice.rst" in line and "duplicate" in line.lower() for line in warnings)
+
+
+@SITE
+def test_the_shipped_stylesheet_draws_the_timeline(app: SphinxTestApp) -> None:
+    app.build()
+    stylesheet = Path(app.outdir) / "_static" / "styles" / "sphinx-daisyui.css"
+    css = stylesheet.read_text(encoding="utf-8")
+    for name in (".timeline-snap-icon", ".max-md\\:timeline-compact", ".badge-accent"):
+        assert name in css
