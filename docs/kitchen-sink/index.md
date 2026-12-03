@@ -13,5 +13,4 @@ media
 design
 api
 deeper/index
-blog/index
 ```

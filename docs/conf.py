@@ -47,9 +47,9 @@ autodoc_member_order = "bysource"
 
 # The kitchen sink's blog: a handful of ABlog posts, so the pages ABlog writes (tag, category,
 # author and archive pages, and each post's footer) can be checked against the theme.
-blog_path = "kitchen-sink/blog/archive"
-blog_post_pattern = ["kitchen-sink/blog/posts/*"]
-blog_title = "Kitchen sink blog"
+blog_path = "integrations/ablog/archive"
+blog_post_pattern = ["integrations/ablog/posts/*"]
+blog_title = "ABlog"
 blog_authors = {"Ada": ("Ada Lovelace", None), "Alan": ("Alan Turing", None)}
 blog_default_author = "Ada"
 post_date_format = "%-d %B %Y"
