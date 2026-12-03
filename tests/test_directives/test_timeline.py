@@ -204,9 +204,16 @@ class TestWarnings:
 
 
 @SITE
-def test_the_shipped_stylesheet_draws_the_timeline(app: SphinxTestApp) -> None:
-    app.build()
-    stylesheet = Path(app.outdir) / "_static" / "styles" / "sphinx-daisyui.css"
-    css = stylesheet.read_text(encoding="utf-8")
-    for name in (".timeline-snap-icon", ".max-md\\:timeline-compact", ".badge-accent"):
-        assert name in css
+class TestStylesheet:
+    def test_the_shipped_stylesheet_draws_the_timeline(
+        self, app: SphinxTestApp
+    ) -> None:
+        app.build()
+        stylesheet = Path(app.outdir) / "_static" / "styles" / "sphinx-daisyui.css"
+        css = stylesheet.read_text(encoding="utf-8")
+        for name in (
+            ".timeline-snap-icon",
+            ".max-md\\:timeline-compact",
+            ".badge-accent",
+        ):
+            assert name in css

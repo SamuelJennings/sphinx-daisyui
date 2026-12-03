@@ -36,6 +36,7 @@ class TestBadge:
         assert badges(app, "myst.html") == [f"MyST badge {HOSTILE}"]
 
 
-def test_empty_text_draws_nothing() -> None:
-    # The parser hands a role its text with each backslash escape marked by a null.
-    assert badge("badge", ":badge:`\\ `", "\x00 ", 1, None) == ([], [])
+class TestEmptyBadge:
+    def test_empty_text_draws_nothing(self) -> None:
+        # The parser hands a role its text with each backslash escape marked by a null.
+        assert badge("badge", ":badge:`\\ `", "\x00 ", 1, None) == ([], [])
