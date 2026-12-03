@@ -4,7 +4,7 @@ A page lists events in order::
 
     ```{timeline}
     :::{timeline-item} PhD, Geophysics
-    :date: 2017 – 2021
+    :date: 2017 to 2021
     :place: University of Adelaide
 
     What the thesis was about.
