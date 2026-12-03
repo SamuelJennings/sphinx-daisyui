@@ -106,7 +106,7 @@ class TestTimeline:
         assert first.order("id")[:2] == ["first-item", "second-item"]
 
     def test_items_alternate_sides_unless_compact(self, app: SphinxTestApp) -> None:
-        wide, compact, _ = timelines(app, "rst.html")
+        wide, compact = timelines(app, "rst.html")[:2]
         assert Page(wide).classed("ul", "max-md:timeline-compact")
         sides = [
             "start" if Page(item).classed("div", "timeline-start") else "end"

@@ -33,4 +33,5 @@ class TestBadge:
 
 
 def test_empty_text_draws_nothing() -> None:
-    assert badge("badge", ":badge:`\\ `", "\\ ", 1, None) == ([], [])
+    # The parser hands a role its text with each backslash escape marked by a null.
+    assert badge("badge", ":badge:`\\ `", "\x00 ", 1, None) == ([], [])

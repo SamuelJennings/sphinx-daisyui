@@ -57,6 +57,9 @@ class ContainerDirective(SphinxDirective):
 
         Returns:
             The container node.
+
+        Raises:
+            NotImplementedError: Every container directive builds its own node.
         """
         raise NotImplementedError
 
@@ -73,9 +76,15 @@ class ContainerDirective(SphinxDirective):
             if isinstance(child, self.part):
                 node += child
             elif not isinstance(child, nodes.comment):
-                warn(f"content in a {self.name} that is not a {part_name} is left out", child)
+                warn(
+                    f"content in a {self.name} that is not a {part_name} is left out",
+                    child,
+                )
         if not node.children:
-            warn(f"the {self.name} is empty, so it is left out", (self.env.docname, self.lineno))
+            warn(
+                f"the {self.name} is empty, so it is left out",
+                (self.env.docname, self.lineno),
+            )
             return []
         return [node]
 
@@ -94,7 +103,9 @@ def drop_stray_parts(app: Sphinx, doctree: nodes.document) -> None:
                 node.parent.remove(node)
 
 
-def open_tag(translator: HTML5Translator, node: nodes.Element, tag: str, classes: str) -> None:
+def open_tag(
+    translator: HTML5Translator, node: nodes.Element, tag: str, classes: str
+) -> None:
     """Open a component's outer element with the escape class, its attributes escaped.
 
     Args:

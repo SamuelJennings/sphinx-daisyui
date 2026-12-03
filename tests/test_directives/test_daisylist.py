@@ -16,7 +16,7 @@ WARNINGS = pytest.mark.sphinx("html", testroot="directives-warnings", freshenv=T
 
 def lists(text: str) -> list[str]:
     """Return each daisyUI list in some markup, as its markup."""
-    starts = [m.start() for m in re.finditer(r'<ul class="[^"]*\blist\b', text)]
+    starts = [m.start() for m in re.finditer(r'<ul class="(?:[^"]*\s)?list(?:\s[^"]*)?"', text)]
     return [whole(text, "ul", start) for start in starts]
 
 

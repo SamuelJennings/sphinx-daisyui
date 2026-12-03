@@ -38,11 +38,11 @@ LINE = '<hr aria-hidden="true">'
 FIGTYPE = "timeline-item"
 
 
-class timeline(nodes.General, nodes.Element):  # noqa: N801 - docutils names nodes in lower case
+class timeline(nodes.General, nodes.Element):
     """A list of events along a line."""
 
 
-class timeline_item(nodes.General, nodes.Element):  # noqa: N801
+class timeline_item(nodes.General, nodes.Element):
     """One event on a timeline: its date, title, place and body."""
 
 
@@ -113,7 +113,9 @@ def visit_timeline(translator: HTML5Translator, node: timeline) -> None:
     """
     side = "timeline-compact" if node["compact"] else "max-md:timeline-compact"
     open_tag(translator, node, "div", "daisy-timeline")
-    translator.body.append(f'<ul class="timeline timeline-snap-icon timeline-vertical {side}">')
+    translator.body.append(
+        f'<ul class="timeline timeline-snap-icon timeline-vertical {side}">'
+    )
 
 
 def depart_timeline(translator: HTML5Translator, node: timeline) -> None:
@@ -193,7 +195,10 @@ def register(app: Sphinx) -> None:
     part_of(timeline_item, timeline, ("timeline-item", "timeline"))
     app.add_node(timeline, html=(visit_timeline, depart_timeline))
     app.add_enumerable_node(
-        timeline_item, FIGTYPE, title_of, html=(visit_timeline_item, depart_timeline_item)
+        timeline_item,
+        FIGTYPE,
+        title_of,
+        html=(visit_timeline_item, depart_timeline_item),
     )
     app.add_directive("timeline", TimelineDirective)
     app.add_directive("timeline-item", TimelineItemDirective)
