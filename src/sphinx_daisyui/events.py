@@ -23,6 +23,7 @@ LOGGER = logging.getLogger(__name__)
 VERSION = version("sphinx-daisyui")
 NAVBAR_NAV = "navbar-nav.html"
 NAVBAR_ALIGNMENTS = ("content", "left", "right")
+HIDE_PAGE_HEADING = "html_theme.hide_page_heading"
 COMPONENT_OPTIONS = (
     "navbar_start",
     "navbar_center",
@@ -186,6 +187,9 @@ def add_page_context(
             else None
         ),
         "navbar_align": align if align in NAVBAR_ALIGNMENTS else "content",
+        "hide_page_heading": ThemeOptions(context.get("meta") or {}).flag(
+            HIDE_PAGE_HEADING
+        ),
     }
     show_toc_level = options.number("show_toc_level", 2)
     contents = PageContents(app.env, pagename, app.builder)

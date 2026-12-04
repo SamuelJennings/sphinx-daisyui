@@ -3,12 +3,17 @@
 html { scroll-padding-top: 5rem; }
 [id] { scroll-margin-top: 5rem; }
 
-/* The logo for the other mode stays hidden. The mode attributes on <html> pick the
-   logo; the system setting does until the page's script has set them. */
-html[data-mode="dark"] .daisy-logo-light,
-html[data-mode="light"] .daisy-logo-dark { display: none; }
-@media (prefers-color-scheme: dark) { html:not([data-mode]) .daisy-logo-light { display: none; } }
-@media not (prefers-color-scheme: dark) { html:not([data-mode]) .daisy-logo-dark { display: none; } }
+/* The logo for the other mode stays hidden, and so does anything in a page given
+   only-light or only-dark. The mode attributes on <html> pick the version; the
+   system setting does until the page's script has set them. */
+html[data-mode="dark"] :is(.daisy-logo-light, .only-light),
+html[data-mode="light"] :is(.daisy-logo-dark, .only-dark) { display: none; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-mode]) :is(.daisy-logo-light, .only-light) { display: none; }
+}
+@media not (prefers-color-scheme: dark) {
+  html:not([data-mode]) :is(.daisy-logo-dark, .only-dark) { display: none; }
+}
 .daisy-logo-light[src=""], .daisy-logo-dark[src=""] { display: none; }
 
 /* The theme button shows the reader's current choice. */
