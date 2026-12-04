@@ -6,6 +6,8 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [v0.3.0] - 2026-12-04
+
 ### Added
 
 - A page can hide its heading with the file-wide metadata `html_theme.hide_page_heading: true`
