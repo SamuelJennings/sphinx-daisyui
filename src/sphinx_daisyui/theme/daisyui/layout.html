@@ -104,7 +104,7 @@
             <nav class="collapse-content text-sm" aria-label="{{ _('On this page')|e }}">{{ d.page_toc }}</nav>
           </details>
         {%- endif %}
-        <article class="daisy-sphinx-content">
+        <article class="daisy-sphinx-content{% if d.hide_page_heading %} daisy-hide-page-heading{% endif %}">
           {% block body %}{% endblock %}
         </article>
         {{ components(d.article_footer_items) }}

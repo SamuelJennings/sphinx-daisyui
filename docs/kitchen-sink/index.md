@@ -12,6 +12,7 @@ lists
 media
 design
 component-directives
+hidden-heading
 api
 deeper/index
 ```
