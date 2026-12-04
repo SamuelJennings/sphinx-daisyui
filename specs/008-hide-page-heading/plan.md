@@ -53,6 +53,15 @@ In `assets/frame.css`, the four logo rules widen to `:is(.daisy-logo-light, .onl
 `:is(.daisy-logo-dark, .only-dark)`; the empty-`src` rule stays logo-only. So the classes follow the reader's mode on any page and in any
 part of it.
 
+- An image Sphinx links to its full size (it was given a width, height or scale) is wrapped in
+  `a.image-reference`, an inline element the flow rule does not know, so the block after it lost
+  its gap. The link is drawn as a block of the image's width and joins the flow rule, centred
+  where its image or figure is; a link around an image floated left or right is left inline.
+  samueljennings.dev's logos carry `:height:`, so the feature needs this (D8).
+
+The mode rules in `frame.css` carry `!important`, so no body rule giving a block a display can
+bring the other mode's version back (D9).
+
 ### Documentation
 
 - `docs/reference/page-body.md`: a "Hiding the page heading" section, with the key, its values,

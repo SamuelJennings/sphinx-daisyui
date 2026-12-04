@@ -8,6 +8,11 @@ All notable changes to this project are recorded here. The format follows
 
 ### Added
 
+- A page can hide its heading with the file-wide metadata `html_theme.hide_page_heading: true`
+  and stand a logo or anything else in its place. The heading stays for screen readers, the
+  browser tab, the navigation and links, and the first paragraph after its stand-in is drawn as
+  the page's introduction.
+- The classes `only-light` and `only-dark` show an image or any block in one mode only.
 - Component directives: a page can draw daisyUI's timeline with the `timeline` and
   `timeline-item` directives, its list with `list` and `list-row`, and its badge with the `badge`
   role, in reStructuredText or MyST. A timeline item's `:name:` is a label that `{ref}` links to by
@@ -18,6 +23,11 @@ All notable changes to this project are recorded here. The format follows
   authors, categories and tags. A site using ABlog needs no templates of its own. ABlog's
   group pages now list titles only, without each post's excerpt, and its `blog_archive_titles`
   setting has no effect.
+
+### Fixed
+
+- An image given a width, height or scale, which Sphinx links to its full size, keeps its gap
+  to the blocks around it.
 
 ## [v0.2.0] - 2026-11-22
 

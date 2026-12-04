@@ -18,6 +18,12 @@
   empty-`src` rule left logo-only); `npm run build`. No stylesheet test (testing standard §1); the
   styles are checked in T005 and the browser pass.
 
+- [x] T006 [US1] A resized image's link (`a.image-reference`) is a block in the body flow, centred
+  with its image or figure, inline when the image floats; the media page's images stay where they
+  were on main.
+- [x] T007 [US1] The mode rules for `only-light` and `only-dark` win over any body display rule
+  (`!important`).
+
 ### Group 2 — documentation and the real-world check
 
 - [ ] T004 [US1] Docs: "Hiding the page heading" and the two classes in

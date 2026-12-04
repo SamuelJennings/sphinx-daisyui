@@ -68,6 +68,75 @@ The theme does not require ABlog. It sets the `ablog_inject_templates_after_them
 ABlog reads to put its own templates after the theme's. Setting that option in
 `html_theme_options` has no effect.
 
+## A page without a visible heading
+
+A page can stand something else, such as a logo, a figure or a card, where its heading would be.
+Set `html_theme.hide_page_heading` in the page's file-wide metadata, then write what goes in its
+place under the heading. `true`, `yes`, `on` and `1` hide the heading; any other value, or none,
+leaves it shown.
+
+The heading stays in the page. Screen readers announce it, and the browser tab, the navigation,
+the breadcrumbs and links to the page still name the page by it. A link to the top of the page
+still lands. Only its `#` link is left out, so that nothing hidden takes keyboard focus. The first
+paragraph after what stands in for the heading is drawn as the page's introduction, as it is under
+a visible heading.
+
+A page with no heading is unchanged by the setting.
+
+### Light and dark versions
+
+An image, or any block, with the class `only-light` is shown only in light mode, and one with
+`only-dark` only in dark mode. They follow the reader's choice the way the navbar logo does,
+including the system setting when the reader chose neither. Put the two versions one after the
+other and they take the same place on the page.
+
+These classes come with the theme's frame, so the page-body styles used outside the theme (below)
+do not show or hide either version.
+
+A logo in place of the heading, in reStructuredText:
+
+```rst
+:html_theme.hide_page_heading: true
+
+FairDM
+======
+
+.. image:: /_static/fairdm-light.svg
+   :alt: FairDM
+   :class: only-light
+
+.. image:: /_static/fairdm-dark.svg
+   :alt: FairDM
+   :class: only-dark
+
+A framework for research data portals.
+```
+
+In MyST, the metadata is the page's front matter:
+
+````md
+---
+html_theme.hide_page_heading: true
+---
+
+# FairDM
+
+```{image} /_static/fairdm-light.svg
+:alt: FairDM
+:class: only-light
+```
+
+```{image} /_static/fairdm-dark.svg
+:alt: FairDM
+:class: only-dark
+```
+
+A framework for research data portals.
+````
+
+Leave the logo unlinked. An image given `:target:` sits inside a link, and the paragraph under it
+then loses its gap.
+
 ## Component directives
 
 Some of daisyUI's components have nothing in Sphinx that draws them. The theme gives each of

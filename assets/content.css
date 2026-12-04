@@ -144,10 +144,12 @@
 
   :scope :where(
       p, ul, ol, dl, pre, blockquote, figure, table, div, aside, section,
-      details, hr, nav, img, h1, h2, h3, h4, h5, h6
+      details, hr, nav, img, h1, h2, h3, h4, h5, h6,
+      a.image-reference:not(:has(> img:is(.align-left, .align-right)))
     ) + :where(
       p, ul, ol, dl, pre, blockquote, figure, table, div, aside, section,
-      details, hr, nav, img, h1, h2, h3, h4, h5, h6
+      details, hr, nav, img, h1, h2, h3, h4, h5, h6,
+      a.image-reference:not(:has(> img:is(.align-left, .align-right)))
     ) {
     margin-top: var(--daisy-sphinx-flow);
   }
@@ -1247,6 +1249,21 @@
   :scope :is(section, div, aside, li, dd, figure) > a > img {
     display: block;
     border-radius: var(--radius-box, 0.5rem);
+  }
+
+  /* Sphinx links an image given a width, height or scale to its full size. The
+     link is a block like the image, so the blocks around it keep their gap. An
+     image floated left or right keeps its inline link. */
+  :scope :is(section, div, aside, li, dd, figure)
+    > a.image-reference:not(:has(> img:is(.align-left, .align-right))) {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  :scope :is(section, div, aside, li, dd, figure) > a.image-reference:has(> img.align-center),
+  :scope figure:is(.align-default, .align-center) > a.image-reference {
+    margin-inline: auto;
   }
 
   :scope figure {
