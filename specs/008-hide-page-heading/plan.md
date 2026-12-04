@@ -28,10 +28,11 @@ Python 3.11+, Sphinx 7.4–9.2, Tailwind CSS 4 and daisyUI 5. Tests with pytest 
 
 ### Reading the metadata (`events.py`)
 
-`is_true(value: object) -> bool` reads text as true when, stripped and lowercased, it is one of
-`true`, `yes`, `1`, `on`. `add_page_context` sets `daisy["hide_page_heading"]` from
-`(context.get("meta") or {}).get("html_theme.hide_page_heading")`. Index pages have no `meta` and
-read false.
+`add_page_context` sets `daisy["hide_page_heading"]` to
+`ThemeOptions(context.get("meta") or {}).flag("html_theme.hide_page_heading")`. `flag` already
+reads the theme options' true and false words (`true`, `1`, `yes`, `on` in any case, and a real
+boolean) and is tested in `tests/test_options.py`, so no new reader is written. Index pages have no
+`meta` and read false.
 
 ### The page (`layout.html`)
 
@@ -49,7 +50,7 @@ In `assets/content.css`, inside the body's `@scope`:
 - `:scope :is(.only-light, .only-dark) + :is(.only-light, .only-dark)` gets `margin-top: 0`.
 
 In `assets/frame.css`, the four logo rules widen to `:is(.daisy-logo-light, .only-light)` and
-`:is(.daisy-logo-dark, .only-dark)`, so the classes follow the reader's mode on any page and in any
+`:is(.daisy-logo-dark, .only-dark)`; the empty-`src` rule stays logo-only. So the classes follow the reader's mode on any page and in any
 part of it.
 
 ### Documentation
@@ -68,17 +69,23 @@ without the key, and one with no heading at all.
 
 - The article carries `daisy-hide-page-heading` on the three true pages, not on the others or on
   the index pages. Every page keeps its `h1`, its `<title>` and its entry in the navigation.
-- The compiled stylesheet contains the hidden-heading rule, the introduction selector, and the
-  mode rules for `only-light` and `only-dark`; each test fails when its rule is removed.
-- `is_true` for each true and false spelling.
+- The styles are not tested (`docs/contributing/standards/testing.md` §1): the real-world check
+  and the browser pass look at them.
 - The site builds with warnings as errors.
+
+The documentation's example logo is not linked: a `:target:` wraps the image in a link, and the
+paragraph under it then loses its gap.
+
+The stand-alone `sphinx-daisyui-content.css` (the body styles for a site not using the theme) gets
+the hidden-heading and introduction rules with the body, but not the mode rules, which live with
+the frame. The reference says so.
 
 ## Real-world check
 
 samueljennings.dev's `site/projects/fair-dm.md` and `django-mvp.md` rewritten from `{wordmark}` to
 the metadata and two `image` directives, built against this branch, compared with their build on
 `92046eb` at 390 and 1440 px in light and dark. A screen-reader walk (the accessibility tree in
-headless Chrome) shows the heading.
+headless Chrome) shows the heading, and Tab skips the hidden heading's `#` link.
 
 ## Risks
 

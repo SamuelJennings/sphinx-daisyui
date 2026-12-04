@@ -6,7 +6,8 @@ Run before the specification gate, 2026-12-02.
 
 - **Page metadata reaches the theme.** `events.add_page_context` receives Sphinx's `context`,
   whose `meta` holds the file-wide metadata; the prototype read `html_theme.sidebar_secondary.remove`
-  from there and samueljennings.dev's pages respond to it.
+  from there and samueljennings.dev's pages respond to it. (Main reads no page metadata yet; this
+  feature is the first.)
 - **The theme already swaps images by mode, but only for the navbar logo.** `assets/frame.css`
   shows `daisy-logo-light` / `daisy-logo-dark` by mode; no rule exists for `only-light` or
   `only-dark` in a page.

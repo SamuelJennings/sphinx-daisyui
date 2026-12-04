@@ -10,14 +10,13 @@
 
 ### Group 1 — the metadata, the page and the styles
 
-- [ ] T002 [US1] Test first: `is_true` for `true`, `True`, `yes`, `1`, `on` and for `false`, `no`,
-  `0`, `""`, `None`; the article carries `daisy-hide-page-heading` on exactly the three true pages;
-  every page keeps its `h1`, `<title>` and navigation entry. Then `is_true` and the context flag in
-  `events.py`, and the class in `layout.html`.
-- [ ] T003 [US1] Test first, against the compiled stylesheet: the hidden-heading rule, the
-  hidden heading's link not displayed, the introduction selector, the pair margin, and the mode
-  rules for both classes. Then the rules in `assets/content.css` and `assets/frame.css`;
-  `npm run build`. Each test fails with its rule removed.
+- [ ] T002 [US1] Test first: the article carries `daisy-hide-page-heading` on exactly the three true pages;
+  every page keeps its `h1`, `<title>` and navigation entry. Then the context flag in `events.py`
+  (through `ThemeOptions.flag`), and the class in `layout.html`.
+- [ ] T003 [US1] The rules in `assets/content.css` (hidden heading, its link not displayed, the
+  introduction selector, the pair margin) and `assets/frame.css` (the mode rules widened, the
+  empty-`src` rule left logo-only); `npm run build`. No stylesheet test (testing standard §1); the
+  styles are checked in T005 and the browser pass.
 
 ### Group 2 — documentation and the real-world check
 
@@ -26,4 +25,4 @@
   image; `CHANGELOG.md`. The docs build with `-W`.
 - [ ] T005 [US1] Real-world check: samueljennings.dev's FairDM and django-mvp pages rewritten and
   compared with `92046eb` at 390 and 1440 px, light and dark; the accessibility tree shows the
-  heading.
+  heading, and Tab skips its `#` link.
