@@ -7,11 +7,16 @@ Sam, 2026-12-02. The prototype's `wordmark` directive is replaced by the file-wi
 image using any other directive"). It covers a logo and anything else a page wants at its head, and
 adds no directive.
 
+**ADR:** none — Article XIII already decides that the theme adds directives only for daisyUI's
+own components.
+
 ## Light and dark versions through classes
 
 Self-resolved. Without the directive's `:dark:` option, a logo needs another way to swap with the
 mode. pydata-sphinx-theme's `only-light` and `only-dark` classes do that on any image or block, and
 Article X takes its names where it has them.
+
+**ADR:** none — Article X already decides the names.
 
 ## D1 The flag is read with the theme options' own reader
 
