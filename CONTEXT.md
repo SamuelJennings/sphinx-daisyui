@@ -35,6 +35,15 @@ A template under `components/` that a site places by name in a component list su
 `navbar_end` or `footer_start`, as in pydata-sphinx-theme. The templates named in
 `html_sidebars` are components too. _Avoid_: partial, widget, snippet.
 
+**Component directive**
+A directive or role a site author writes in a page to draw one of daisyUI's own components, such
+as `timeline` or `badge`. "Component" on its own still means a template in a component list.
+_Avoid_: custom directive, widget.
+
+**Component catalogue**
+The list of daisyUI components the theme draws with a component directive, kept in the page-body
+reference. It grows one component at a time. _Avoid_: directive library.
+
 **Area**
 One of the five regions of a page: header, primary sidebar, main, secondary sidebar and footer.
 The page is one CSS grid with these named areas. _Avoid_: region, panel, column.
@@ -108,4 +117,6 @@ the reader types. Sphinx's full search page stays, restyled. _Avoid_: search mod
   on a narrow screen.
 - **Components** fill the header, sidebars and footer, in the order the site's component lists
   give.
+- A **component directive** draws one entry of the **component catalogue** in a page body, inside
+  the escape class.
 - Every colour on a page is a **token**, so changing the daisyUI theme recolours everything.

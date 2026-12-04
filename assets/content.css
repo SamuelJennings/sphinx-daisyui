@@ -2059,3 +2059,16 @@ html:root, html[data-theme], html [data-theme] {
 }
 .daisy-sphinx-content .toctree-wrapper .daisy-nav-link:not(.menu-active):hover { color: var(--daisy-sphinx-heading); }
 .daisy-sphinx-content .toctree-wrapper .daisy-nav-toggle { margin-top: 0.3rem; }
+
+/* Component directives (sphinx_daisyui.directives). A component's outer element carries
+   the escape class, so these rules fit the Sphinx content written inside one (the body of
+   a timeline item, the parts of a list row) and stop at any daisyUI component nested in it. */
+@scope (.daisy-directive-body) to (.daisy-sphinx-escape) {
+  :scope > * + * { margin-top: 0.5rem; }
+  a { text-decoration: underline; }
+  ul { list-style: disc; padding-inline-start: 1.25rem; }
+  li { display: list-item; }
+}
+.daisy-timeline li:last-child .daisy-timeline-box { margin-bottom: 0; }
+.daisy-timeline,
+.daisy-directive { margin-block: 1.5rem; }

@@ -68,6 +68,124 @@ The theme does not require ABlog. It sets the `ablog_inject_templates_after_them
 ABlog reads to put its own templates after the theme's. Setting that option in
 `html_theme_options` has no effect.
 
+## Component directives
+
+Some of daisyUI's components have nothing in Sphinx that draws them. The theme gives each of
+those a directive or role named after it, so a page can draw the component in reStructuredText or
+MyST without raw HTML. Each one is drawn with daisyUI's own classes, inside the escape class, so it
+follows the daisyUI theme in use in light and dark. The directives exist whenever a site sets
+`html_theme = "daisyui"`; nothing goes in `extensions`. The
+[kitchen sink](../kitchen-sink/component-directives.md) shows each one.
+
+The directives belong to the HTML builders (`html`, `dirhtml`, `singlehtml`), which load the
+theme. Other builders, such as `linkcheck`, `text`, `gettext`, `latex` and `epub`, do not load
+it, so they report the directives as unknown, and listing `sphinx_daisyui` in `extensions` does
+not make them work there.
+
+| daisyUI component | Written as | Options |
+|---|---|---|
+| [Timeline](https://daisyui.com/components/timeline/) | `timeline` directive holding `timeline-item` directives | timeline: `:compact:`; item: its title (the argument), `:date:`, `:place:`, `:badge:`, `:name:` |
+| [List](https://daisyui.com/components/list/) | `list` directive holding `list-row` directives | none; a row holds its content |
+| [Badge](https://daisyui.com/components/badge/) | `badge` role | its text |
+
+A timeline or list holds only its own parts. Anything else written inside one is left out with a
+warning naming its file and line, and so is a timeline or list with nothing in it, or a
+`timeline-item` or `list-row` written outside one. Comments are left out without a warning.
+
+### Timeline
+
+Events in order along a line, each with a title, an optional date, place and badge, and a body of
+ordinary content. On a wide screen the items alternate sides of the line; with `:compact:`, and
+always on a narrow screen, they sit on one side.
+
+````md
+```{timeline}
+:compact:
+
+:::{timeline-item} Postdoctoral researcher
+:name: postdoc
+:date: 2022 to now
+:place: Potsdam
+:badge: Current
+
+What the work is about, with [a link](https://example.org).
+:::
+
+:::{timeline-item} PhD, Geophysics
+:date: 2018 to 2021
+:place: Adelaide
+:::
+```
+````
+
+```rst
+.. timeline::
+   :compact:
+
+   .. timeline-item:: Postdoctoral researcher
+      :name: postdoc
+      :date: 2022 to now
+      :place: Potsdam
+      :badge: Current
+
+      What the work is about, with `a link <https://example.org>`_.
+
+   .. timeline-item:: PhD, Geophysics
+      :date: 2018 to 2021
+      :place: Adelaide
+```
+
+An item's `:name:` is a label: `` {ref}`postdoc` `` (or `` :ref:`postdoc` ``) links to the item from
+any page and shows its title. Give the item a `:name:` rather than writing a `(label)=` or
+`.. _label:` target before it, because a target inside a timeline is not an item and is left out.
+
+### List
+
+Rows laid out in columns. Each top-level part of a row's content (a paragraph, a list, a
+badge) is one column. The first is as wide as its content, and the second takes the width
+that is left.
+
+````md
+```{list}
+:::{list-row}
+**sphinx-daisyui**
+
+A Sphinx theme drawn with daisyUI.
+
+{badge}`New`
+:::
+
+:::{list-row}
+**daisyUI**
+
+Component classes for Tailwind CSS.
+:::
+```
+````
+
+```rst
+.. list::
+
+   .. list-row::
+
+      **sphinx-daisyui**
+
+      A Sphinx theme drawn with daisyUI.
+
+      :badge:`New`
+
+   .. list-row::
+
+      **daisyUI**
+
+      Component classes for Tailwind CSS.
+```
+
+### Badge
+
+A word or two drawn as a badge inside a line of text: `` {badge}`New` `` in MyST, or
+`` :badge:`New` `` in reStructuredText. A badge with no text draws nothing.
+
 ## Scroll regions
 
 A table or a display equation that is wider than the page scrolls inside its own region, so the
