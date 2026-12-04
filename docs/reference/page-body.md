@@ -35,6 +35,157 @@ The theme styles the markup these extensions write:
 The theme requires neither sphinx-design nor sphinx-copybutton. Their styles apply when a site loads
 them, and a site that does not load them is not changed.
 
+## ABlog
+
+The theme draws the pages [ABlog](https://ablog.readthedocs.io) generates with daisyUI's own
+components. Add `ablog` to `extensions` and write posts; a site adds no templates of its own.
+
+| ABlog template | What the theme draws |
+|---|---|
+| `ablog/catalog.html` | An index (tags, categories, authors, locations, languages, the archive): a row of links to each group, with the number of posts in it, then each group under a heading that links to its own page |
+| `ablog/collection.html` | One group (a tag, a category, an author, a year, every post, the drafts): its posts |
+| `ablog/postnavy.html` | The links to the previous and next post, at the foot of a published post |
+| `ablog/postcard.html` | A post's date, and its authors, locations, languages, categories and tags as badges. Place it in `html_sidebars` or a component list, such as `secondary_sidebar_items` |
+| `ablog/postcard2.html` | The rows of that information, for a template of your own to include in a list |
+
+On the index and group pages each post is one row: its title, linked, its categories under it,
+and its date in muted text beside it, or under it on a narrow screen. A draft says so in place
+of a date. A group page lists titles only, never a post's excerpt, so ABlog's
+`blog_archive_titles` setting has no effect; a site that wants excerpts there writes its own
+`ablog/collection.html`. A group page ends with links to every post and to the tag and category
+indexes.
+
+The theme writes ABlog's feed link and Font Awesome link into the page head, as ABlog does. With
+Font Awesome switched on, the previous and next links and the post information carry its icons.
+A post's Disqus thread appears when both `disqus_shortname` and `blog_baseurl` are set.
+
+To draw one of these yourself, put a template of the same name, such as
+`_templates/ablog/collection.html`, in your `templates_path`. Yours is used in place of the
+theme's. ABlog's postlist, the list its `postlist` directive writes into a page, is not drawn by
+the theme.
+
+The theme does not require ABlog. It sets the `ablog_inject_templates_after_theme` option, which
+ABlog reads to put its own templates after the theme's. Setting that option in
+`html_theme_options` has no effect.
+
+## Component directives
+
+Some of daisyUI's components have nothing in Sphinx that draws them. The theme gives each of
+those a directive or role named after it, so a page can draw the component in reStructuredText or
+MyST without raw HTML. Each one is drawn with daisyUI's own classes, inside the escape class, so it
+follows the daisyUI theme in use in light and dark. The directives exist whenever a site sets
+`html_theme = "daisyui"`; nothing goes in `extensions`. The
+[kitchen sink](../kitchen-sink/component-directives.md) shows each one.
+
+The directives belong to the HTML builders (`html`, `dirhtml`, `singlehtml`), which load the
+theme. Other builders, such as `linkcheck`, `text`, `gettext`, `latex` and `epub`, do not load
+it, so they report the directives as unknown, and listing `sphinx_daisyui` in `extensions` does
+not make them work there.
+
+| daisyUI component | Written as | Options |
+|---|---|---|
+| [Timeline](https://daisyui.com/components/timeline/) | `timeline` directive holding `timeline-item` directives | timeline: `:compact:`; item: its title (the argument), `:date:`, `:place:`, `:badge:`, `:name:` |
+| [List](https://daisyui.com/components/list/) | `list` directive holding `list-row` directives | none; a row holds its content |
+| [Badge](https://daisyui.com/components/badge/) | `badge` role | its text |
+
+A timeline or list holds only its own parts. Anything else written inside one is left out with a
+warning naming its file and line, and so is a timeline or list with nothing in it, or a
+`timeline-item` or `list-row` written outside one. Comments are left out without a warning.
+
+### Timeline
+
+Events in order along a line, each with a title, an optional date, place and badge, and a body of
+ordinary content. On a wide screen the items alternate sides of the line; with `:compact:`, and
+always on a narrow screen, they sit on one side.
+
+````md
+```{timeline}
+:compact:
+
+:::{timeline-item} Postdoctoral researcher
+:name: postdoc
+:date: 2022 to now
+:place: Potsdam
+:badge: Current
+
+What the work is about, with [a link](https://example.org).
+:::
+
+:::{timeline-item} PhD, Geophysics
+:date: 2018 to 2021
+:place: Adelaide
+:::
+```
+````
+
+```rst
+.. timeline::
+   :compact:
+
+   .. timeline-item:: Postdoctoral researcher
+      :name: postdoc
+      :date: 2022 to now
+      :place: Potsdam
+      :badge: Current
+
+      What the work is about, with `a link <https://example.org>`_.
+
+   .. timeline-item:: PhD, Geophysics
+      :date: 2018 to 2021
+      :place: Adelaide
+```
+
+An item's `:name:` is a label: `` {ref}`postdoc` `` (or `` :ref:`postdoc` ``) links to the item from
+any page and shows its title. Give the item a `:name:` rather than writing a `(label)=` or
+`.. _label:` target before it, because a target inside a timeline is not an item and is left out.
+
+### List
+
+Rows laid out in columns. Each top-level part of a row's content (a paragraph, a list, a
+badge) is one column. The first is as wide as its content, and the second takes the width
+that is left.
+
+````md
+```{list}
+:::{list-row}
+**sphinx-daisyui**
+
+A Sphinx theme drawn with daisyUI.
+
+{badge}`New`
+:::
+
+:::{list-row}
+**daisyUI**
+
+Component classes for Tailwind CSS.
+:::
+```
+````
+
+```rst
+.. list::
+
+   .. list-row::
+
+      **sphinx-daisyui**
+
+      A Sphinx theme drawn with daisyUI.
+
+      :badge:`New`
+
+   .. list-row::
+
+      **daisyUI**
+
+      Component classes for Tailwind CSS.
+```
+
+### Badge
+
+A word or two drawn as a badge inside a line of text: `` {badge}`New` `` in MyST, or
+`` :badge:`New` `` in reStructuredText. A badge with no text draws nothing.
+
 ## Scroll regions
 
 A table or a display equation that is wider than the page scrolls inside its own region, so the
