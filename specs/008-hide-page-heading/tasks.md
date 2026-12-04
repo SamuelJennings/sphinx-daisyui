@@ -32,3 +32,9 @@
 - [x] T005 [US1] Real-world check: samueljennings.dev's FairDM and django-mvp pages rewritten and
   compared with `92046eb` at 390 and 1440 px, light and dark; the accessibility tree shows the
   heading, and Tab skips its `#` link.
+
+## Review fixes
+
+- [x] T008 [US1] A light/dark pair after a paragraph keeps its gap in both modes: only a pair that
+  opens its block or follows a heading has no gap between its two versions (CSS-001).
+- [x] T009 [US1] The reference gives the real reason to leave the logo unlinked (DOC-001).

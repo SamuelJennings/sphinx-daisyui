@@ -289,8 +289,11 @@
     display: none;
   }
 
-  /* A light and a dark version side by side take the same place in either mode. */
-  :scope :is(.only-light, .only-dark) + :is(.only-light, .only-dark) {
+  /* A light and a dark version side by side take the same place in either mode.
+     The second takes the flow gap the first had, which is none when the first
+     opens its block or follows a heading. */
+  :scope :is(:is(h1, h2, h3, h4, h5, h6) + *, :first-child):is(.only-light) + .only-dark,
+  :scope :is(:is(h1, h2, h3, h4, h5, h6) + *, :first-child):is(.only-dark) + .only-light {
     margin-top: 0;
   }
 

@@ -134,8 +134,9 @@ html_theme.hide_page_heading: true
 A framework for research data portals.
 ````
 
-Leave the logo unlinked. An image given `:target:` sits inside a link, and the paragraph under it
-then loses its gap.
+Leave the logo unlinked. A link given with `:target:` does not carry the image's class, so the
+link around the version for the other mode stays in the page: the keyboard stops on it with
+nothing to see or announce, and the version shown sits lower in one mode than in the other.
 
 ## Component directives
 
