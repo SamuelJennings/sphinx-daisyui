@@ -1509,6 +1509,7 @@ dev = [
     { name = "types-pygments" },
 ]
 docs = [
+    { name = "ablog" },
     { name = "myst-parser" },
     { name = "sphinx-autobuild" },
     { name = "sphinx-copybutton" },
@@ -1539,6 +1540,7 @@ dev = [
     { name = "types-pygments", specifier = ">=2.17" },
 ]
 docs = [
+    { name = "ablog", specifier = ">=0.11,<0.12" },
     { name = "myst-parser", specifier = ">=4.0" },
     { name = "sphinx-autobuild", specifier = ">=2024.10.3" },
     { name = "sphinx-copybutton", specifier = ">=0.5.2" },
