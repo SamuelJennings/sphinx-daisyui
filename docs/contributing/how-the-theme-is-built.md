@@ -104,3 +104,26 @@ each entry whose icon is not bundled.
 `daisy.sources`: the page's edit and view addresses and the address of Sphinx's copy of its
 source. `SourceHost` holds one host's address forms, and `HOSTS` the three the theme knows.
 `daisy.top_buttons` is the part of `top_of_page_buttons` whose addresses exist.
+
+## Component directives
+
+`sphinx_daisyui.directives` holds the component directives, one module per component of the
+catalogue (`timeline`, `daisylist`, `badge`). `DIRECTIVES` lists the modules, and the package's
+`setup`, called from the theme's own, calls each module's `register`. Adding a component is one
+module with a `register` function and one entry in `DIRECTIVES`, plus its row in the catalogue in
+the page-body reference.
+
+`sphinx_daisyui.directives.base` holds what every component does the same way:
+
+- `ContainerDirective` parses its body and keeps only its parts. It warns, naming the file and
+  line, for anything else, and for an empty container. A subclass sets `part` and builds its node
+  in `container`.
+- `part_of` records which container a part belongs to, so a part written outside one warns and is
+  left out when the page is read.
+- `open_tag` opens a component's outer element with the escape class, so the page-body styles
+  leave it alone.
+- `BODY_CLASS` goes on the element around Sphinx content inside a component (an item's body, a
+  row's parts). `content.css` gives that content its spacing, links and list markers, stopping at
+  any component nested in it.
+- `warn` gives every warning the type `daisyui.directive`, so a site can silence them with
+  `suppress_warnings`.
