@@ -141,8 +141,7 @@ class TestOneStyle:
         outside = [
             line
             for line in sheet.splitlines()
-            if "{" in line
-            and not line.lstrip().startswith("@media")
+            if "{" in line and not line.lstrip().startswith("@media")
             for part in [line.split("{")[0]]
             if not all(
                 piece.strip().startswith(("html[data-mode=", "html:not([data-mode"))

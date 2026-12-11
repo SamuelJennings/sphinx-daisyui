@@ -234,6 +234,37 @@ button's presence. Check the scroll and key behaviour in a browser.
 
 ---
 
+### User Story 6 - A site author drops a page's secondary sidebar (Priority: P3)
+
+A site author who wants a page to read as a wide column sets `html_theme.sidebar_secondary.remove:
+true` in that page's file-wide metadata. The page has no secondary sidebar, and its text takes the
+sidebar's column. A page that has no secondary sidebar for any other reason is laid out the same
+way. On a screen at least 80rem wide the layout sits as one centred block, as wide as its three
+columns, so the navbar's ends line up with the sidebars' edges.
+
+**Why this priority**: landing pages and long-form pages read better without a column of page
+tools, and pydata-sphinx-theme sites already use this name.
+
+**Independent Test**: build a test site with one page that sets the metadata and one that does not,
+and check each page's secondary sidebar and the marker the layout carries. Check the widths in a
+browser at 390 and 1600 pixels.
+
+**Acceptance Scenarios**:
+
+1. **Given** a page whose metadata sets `html_theme.sidebar_secondary.remove` to `true`, `yes`,
+   `on` or `1`, **When** it is built, **Then** it has no secondary sidebar.
+2. **Given** a page without that metadata, **When** it is built, **Then** its secondary sidebar is
+   unchanged.
+3. **Given** a page with no secondary sidebar, **When** it is shown on a screen at least 80rem
+   wide, **Then** its text is as wide as the main column plus the secondary column would have
+   been, and the layout is one centred block.
+4. **Given** a screen at least 80rem wide, **When** any page is shown, **Then** the navbar's ends
+   line up with the outer edges of the sidebars.
+5. **Given** `--daisy-sphinx-max-width` set by the site, **When** a page is shown, **Then** the
+   text column is that wide.
+
+---
+
 ### Edge Cases
 
 - A layout code given as a non-string value (a number, a list) is rejected with the same message
@@ -343,6 +374,16 @@ button's presence. Check the scroll and key behaviour in a browser.
   previous and next page, except while the reader types in a field or holds a modifier key.
 - **FR-033**: The back-to-top button MUST be offered only while the reader scrolls up far from the
   top, and pressing it MUST return to the top and move focus to the main content.
+
+**A page without its secondary sidebar (US6)**
+
+- **FR-036**: A page whose file-wide metadata sets `html_theme.sidebar_secondary.remove` to a true
+  value MUST have no secondary sidebar.
+- **FR-037**: A page with no secondary sidebar MUST give its column to the text, and on a screen at
+  least 80rem wide the layout MUST sit as one centred block as wide as its three columns.
+- **FR-038**: `secondary_sidebar_items` MUST be accepted as a list, or as a dictionary of page
+  name patterns to lists, read as Sphinx reads `html_sidebars`: a pattern without a wildcard wins,
+  otherwise the first matching pattern.
 
 **Across the feature**
 

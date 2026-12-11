@@ -31,10 +31,9 @@ class TestKeyboardChoice:
         marked = page.locator(f'{OPTION}[aria-selected="true"]')
         assert marked.count() == 1
         assert marked.get_attribute("id") == options.last.get_attribute("id")
-        assert (
-            page.locator(".daisy-search-input").get_attribute("aria-activedescendant")
-            == options.last.get_attribute("id")
-        )
+        assert page.locator(".daisy-search-input").get_attribute(
+            "aria-activedescendant"
+        ) == options.last.get_attribute("id")
 
     @pytest.mark.sphinx("html", testroot="search")
     def test_arrow_down_with_nothing_chosen_picks_the_first_result(

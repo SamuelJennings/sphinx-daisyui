@@ -6,6 +6,42 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- A page can drop its secondary sidebar with the file-wide metadata
+  `html_theme.sidebar_secondary.remove: true`. Its text then takes the sidebar's column, and on a
+  screen at least 80rem wide the whole layout sits as one centred block, with the navbar's ends
+  lined up with the sidebars' edges.
+- `secondary_sidebar_items` accepts a dictionary of page name patterns to component lists, read as
+  Sphinx reads `html_sidebars`.
+- `navbar-nav` placed in `html_sidebars`, `primary_sidebar_end` or `secondary_sidebar_items` draws
+  the header links as a menu down the sidebar, with More opening in place. Sidebar names in
+  `html_sidebars` may be written without `.html`.
+- The build warns when the version switcher has a `json_url` and no `version_match`.
+
+### Changed
+
+- An upper-case letter in any position an area holds keeps it in view, so `Hhh lpr fff` has a
+  sticky header and `Lhh lpr lff` a sticky primary sidebar, as the reference says. The reference
+  describes the default layout's footer as running under the page and the secondary sidebar.
+- The sphinx-design highlight colours mix with the theme's text colour instead of black.
+- The site's menu is built only on a page whose template prints it.
+
+### Fixed
+
+- On this page lists the headings under every top-level heading, leaving out only the title.
+- `navigation_depth` of zero lists every level of the navigation, whatever a toctree's own
+  `:maxdepth:` says.
+- A horizontal list scrolls inside its own region, and its columns stack into one on a phone, so
+  it no longer makes the page scroll sideways.
+- A `layout` that is not text is quoted as written in the build's error.
+- The Pygments line-number rules stay under the selector of the mode they belong to.
+- The heading links of a page with a `contents` list are named for screen readers.
+- In the search dialog, ArrowUp with nothing chosen picks the last result, and typing forgets the
+  chosen result at once, so Enter cannot open a result from the previous words.
+- Version names in the warning banner are written as the file gives them, and a build with no
+  `version_match` shows no banner.
+
 ## [v0.3.1] - 2026-12-11
 
 ### Fixed

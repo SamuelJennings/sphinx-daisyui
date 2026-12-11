@@ -1,6 +1,7 @@
 import shutil
 import subprocess
 import sys
+from collections.abc import Callable
 from importlib.metadata import version
 from pathlib import Path
 from typing import Any
@@ -206,17 +207,21 @@ class TestPageContext:
 
 class TestSiteMenu:
     @staticmethod
-    def count_builds(monkeypatch: pytest.MonkeyPatch) -> list[str]:
+    def counting(original: Callable[..., Any], built: list[str]) -> Callable[..., Any]:
+        """Wrap a menu builder so each call is recorded, and still draws."""
+
+        def counted(site: SiteNavigation, *args: Any) -> Any:
+            built.append(original.__name__)
+            return original(site, *args)
+
+        return counted
+
+    def count_builds(self, monkeypatch: pytest.MonkeyPatch) -> list[str]:
         """Record each time the site's menu is drawn, and still draw it."""
         built: list[str] = []
         for name in ("menu", "section_menu"):
             original = getattr(SiteNavigation, name)
-
-            def counted(self: SiteNavigation, *args: Any, _o: Any = original, _n: str = name) -> Any:
-                built.append(_n)
-                return _o(self, *args)
-
-            monkeypatch.setattr(SiteNavigation, name, counted)
+            monkeypatch.setattr(SiteNavigation, name, self.counting(original, built))
         return built
 
     @pytest.mark.sphinx(
@@ -266,7 +271,9 @@ class TestSecondarySidebar:
             app = SphinxTestApp(
                 "html",
                 srcdir=tmp_path / "source",
-                confoverrides={"html_theme_options": {"secondary_sidebar_items": items}},
+                confoverrides={
+                    "html_theme_options": {"secondary_sidebar_items": items}
+                },
             )
             seen: dict[str, list[str]] = {}
             app.connect(

@@ -13,7 +13,7 @@ Open = Callable[[SphinxTestApp, str], Page]
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
-    def log_message(self, format: str, *args: object) -> None:
+    def log_message(self, message_format: str, *args: object) -> None:
         """Keep the test output free of one line for each request."""
 
 

@@ -72,7 +72,9 @@ class TestScrollRegions:
     ) -> None:
         text, _ = built(app)
 
-        assert re.search(rf'<div[^>]*class="{REGION}"[^>]*>\s*<table class="hlist"', text)
+        assert re.search(
+            rf'<div[^>]*class="{REGION}"[^>]*>\s*<table class="hlist"', text
+        )
 
     @pytest.mark.sphinx("html", testroot="body")
     def test_a_table_is_named_by_its_caption_without_the_permalink(

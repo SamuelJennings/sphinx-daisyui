@@ -24,7 +24,9 @@ def component_names(value: object) -> list[str]:
     if not isinstance(value, list | tuple):
         return []
     names = [str(item).strip() for item in value]
-    return [item if item.endswith(".html") else f"{item}.html" for item in names if item]
+    return [
+        item if item.endswith(".html") else f"{item}.html" for item in names if item
+    ]
 
 
 class ThemeOptions:
