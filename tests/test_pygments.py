@@ -132,6 +132,28 @@ class TestOneStyle:
     @pytest.mark.sphinx(
         "html", testroot="pygments", confoverrides=options(dark="monokai")
     )
+    def test_no_rule_applies_outside_the_modes_selectors(
+        self, app: SphinxTestApp
+    ) -> None:
+        _, sheet = built(app)
+
+        assert sheet is not None
+        outside = [
+            line
+            for line in sheet.splitlines()
+            if "{" in line
+            and not line.lstrip().startswith("@media")
+            for part in [line.split("{")[0]]
+            if not all(
+                piece.strip().startswith(("html[data-mode=", "html:not([data-mode"))
+                for piece in part.split(",")
+            )
+        ]
+        assert outside == []
+
+    @pytest.mark.sphinx(
+        "html", testroot="pygments", confoverrides=options(dark="monokai")
+    )
     def test_only_the_set_mode_has_rules(self, app: SphinxTestApp) -> None:
         page, sheet = built(app)
 
