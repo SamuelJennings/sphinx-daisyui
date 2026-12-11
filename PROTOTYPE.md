@@ -13,7 +13,7 @@ in one pull request.
 | 56 | sphinx-design's highlight colours mix with `--color-base-content` instead of `black` | `/kitchen-sink/design.html`, light and dark |
 | 49 | On this page lists the headings under every top-level heading, leaving out only the title | `/kitchen-sink/two-top-headings.html` |
 | 41 | An upper-case letter in any position keeps its area in place, as the reference says | `/layouts/Hhh-lpr-fff/`, `/layouts/Lhh-lpr-lff/` |
-| 52 | `navbar-nav` placed in `html_sidebars` draws the header links, running down the sidebar | `/header-links-in-sidebar/` |
+| 52 | `navbar-nav` placed in `html_sidebars` draws the header links as the narrow-screen drawer's menu, with More opening in place rather than as a dropdown | `/header-links-in-sidebar/` |
 | 43 | `secondary_sidebar_items` given as a dictionary picks components by page pattern, as `html_sidebars` does | `/secondary-by-page/kitchen-sink/lists.html` (none) and `/secondary-by-page/kitchen-sink/tables.html` (page-toc and source link) |
 | 58 | ArrowUp with nothing chosen picks the last search result | the search dialog |
 | 61 | Typing clears the chosen search result at once | the search dialog |
@@ -27,7 +27,8 @@ site: no toctree on it sets a `:maxdepth:` smaller than its depth. A test covers
 
 | File | What it carries | Lands in `main` at |
 |---|---|---|
-| `assets/frame.css` | the centred wide layout, the wider text column without a secondary sidebar, header links in a sidebar | same path |
+| `assets/frame.css` | the centred wide layout, the wider text column without a secondary sidebar |
+| `src/sphinx_daisyui/theme/daisyui/components/sections-menu.html` | the header links as a menu down a sidebar, shared by the drawer and by `navbar-nav` placed in a sidebar | same path | same path |
 | `assets/content.css` | the text column's width variable, the stacking horizontal list, the highlight colours | same path |
 | `src/sphinx_daisyui/theme/daisyui/layout.html` | `data-no-secondary`, the navbar without its own max width, the text column's width | same path |
 
@@ -43,10 +44,14 @@ becomes tests.
 ## Decided on my own
 
 - A horizontal list stacks into one column on a phone rather than scrolling sideways in its box.
-- Header links drawn in a sidebar run down it as a menu.
+- Header links drawn in a sidebar use the drawer's menu, so More opens in place.
 - The highlight colours mix with `--color-base-content`, so in dark mode a highlight is lighter.
 - Layout case: any position, as the reference and Quasar read it.
 - `navigation_depth = 0` lists every level, as the reference already promises.
 - A dictionary of `secondary_sidebar_items` follows Sphinx's `html_sidebars` rule: a pattern
   without a wildcard wins, otherwise the first matching pattern.
 - The version banner stays hidden without `version_match`.
+
+## Decisions
+
+- 2026-12-11, Sam: More in a sidebar opens and closes in place like the site navigation, never as a dropdown.
