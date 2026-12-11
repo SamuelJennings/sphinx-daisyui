@@ -113,6 +113,20 @@ class PageBodyTranslator(HTML5Translator):
         if self.table_depth == 0:
             self.body.append("</div>\n")
 
+    def visit_hlist(self, node: nodes.Element) -> None:
+        """Put a horizontal list in a scroll region, as an outermost table is."""
+        if self.table_depth == 0:
+            self.body.append(self.region(translate("List")))
+        self.table_depth += 1
+        super().visit_hlist(node)
+
+    def depart_hlist(self, node: nodes.Element) -> None:
+        """Close the horizontal list, and its region when it is outermost."""
+        super().depart_hlist(node)
+        self.table_depth -= 1
+        if self.table_depth == 0:
+            self.body.append("</div>\n")
+
     def visit_math_block(self, node: nodes.math_block, math_env: str = "") -> None:
         """Put a display equation's notation in a scroll region.
 

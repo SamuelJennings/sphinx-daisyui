@@ -2066,12 +2066,12 @@ html:root, html[data-theme], html [data-theme] {
   --sd-color-dark: var(--color-neutral);
   --sd-color-black: var(--color-neutral);
   --sd-color-white: var(--color-base-100);
-  --sd-color-primary-highlight: color-mix(in oklab, var(--color-primary) 85%, black);
-  --sd-color-secondary-highlight: color-mix(in oklab, var(--color-secondary) 85%, black);
-  --sd-color-success-highlight: color-mix(in oklab, var(--color-success) 85%, black);
-  --sd-color-info-highlight: color-mix(in oklab, var(--color-info) 85%, black);
-  --sd-color-warning-highlight: color-mix(in oklab, var(--color-warning) 85%, black);
-  --sd-color-danger-highlight: color-mix(in oklab, var(--color-error) 85%, black);
+  --sd-color-primary-highlight: color-mix(in oklab, var(--color-primary) 85%, var(--color-base-content));
+  --sd-color-secondary-highlight: color-mix(in oklab, var(--color-secondary) 85%, var(--color-base-content));
+  --sd-color-success-highlight: color-mix(in oklab, var(--color-success) 85%, var(--color-base-content));
+  --sd-color-info-highlight: color-mix(in oklab, var(--color-info) 85%, var(--color-base-content));
+  --sd-color-warning-highlight: color-mix(in oklab, var(--color-warning) 85%, var(--color-base-content));
+  --sd-color-danger-highlight: color-mix(in oklab, var(--color-error) 85%, var(--color-base-content));
   --sd-color-primary-text: var(--color-primary-content);
   --sd-color-secondary-text: var(--color-secondary-content);
   --sd-color-success-text: var(--color-success-content);
