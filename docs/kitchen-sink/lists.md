@@ -48,8 +48,8 @@ Dark theme
 
 ## A horizontal list
 
-A horizontal list of long items. On a phone it scrolls inside its own box rather than making the
-whole page scroll sideways.
+A horizontal list of long items. On a phone its columns stack into one, so the page never scrolls
+sideways.
 
 ```{hlist}
 :columns: 3
