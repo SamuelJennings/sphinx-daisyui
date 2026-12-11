@@ -11,6 +11,11 @@ All notable changes to this project are recorded here. The format follows
 - With `navbar-nav` in `navbar_center`, the sidebar keeps the captions of the current section's
   toctrees and shows each toctree's pages under its caption. It used to draw them all as one
   list with no captions.
+- On a narrow screen the navigation drawer scrolls as one list. The Sections list scrolls with the
+  page menu below it, and only the drawer's head, with the close button and the items from
+  `navbar_end`, stays in view.
+- The drawer's Sections list matches the header: the links in the header's menu sit in a
+  collapsible group with the menu's name, open when it holds the current section.
 
 ## [v0.3.0] - 2026-12-04
 

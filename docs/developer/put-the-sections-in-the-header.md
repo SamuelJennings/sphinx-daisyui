@@ -19,7 +19,9 @@ The header now holds a link to each top-level page of the site's table of conten
 to the section being read is marked. The primary sidebar lists only the pages of that section,
 with the same toggles and marks as before, and nothing on a page that is in no section, such as
 the front page. When the section's own page splits its pages over toctrees with a `:caption:`,
-the sidebar shows each caption above that toctree's pages. On a narrow window, the drawer lists every header link above the sidebar's pages.
+the sidebar shows each caption above that toctree's pages. On a narrow window, the drawer lists
+the header links above the sidebar's pages. The links that go in the header's menu are in a
+collapsible group with the same name, which starts open when it holds the current section.
 
 Named in another list, such as `navbar_end`, `navbar-nav` draws the links there and the sidebar
 keeps the whole site.
