@@ -488,7 +488,10 @@ class PageContents:
         top = next(toc.findall(nodes.bullet_list), None)
         if top is None:
             return None
-        title, *others = (c for c in top.children if isinstance(c, nodes.list_item))
+        entries = [c for c in top.children if isinstance(c, nodes.list_item)]
+        if not entries:
+            return None
+        title, *others = entries
         under = next(
             (c for c in title.children if isinstance(c, nodes.bullet_list)), None
         )

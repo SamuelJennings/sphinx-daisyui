@@ -25,7 +25,8 @@ All notable changes to this project are recorded here. The format follows
   sticky header and `Lhh lpr lff` a sticky primary sidebar, as the reference says. The reference
   describes the default layout's footer as running under the page and the secondary sidebar.
 - The sphinx-design highlight colours mix with the theme's text colour instead of black.
-- The site's menu is built only on a page whose template prints it.
+- The site's menu is built only on a page whose template prints it. In a site's own
+  `sidebar-nav.html`, `daisy.navigation` is now a function to call, `daisy.navigation()`.
 
 ### Fixed
 

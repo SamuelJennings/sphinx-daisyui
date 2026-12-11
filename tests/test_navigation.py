@@ -437,6 +437,13 @@ class TestPageContents:
         assert page.count == 3
 
     @TOC
+    def test_a_page_with_only_text_has_none(self, app: SphinxTestApp) -> None:
+        page = contents(app, "bare")
+
+        assert page.count == 0
+        assert page.markup(2) == ""
+
+    @TOC
     def test_a_page_with_no_headings_has_none(self, app: SphinxTestApp) -> None:
         page = contents(app, "flat")
 

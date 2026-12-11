@@ -6,7 +6,7 @@ from sphinx.testing.util import SphinxTestApp
 CONTENT_STYLESHEET = "sphinx-daisyui-content.css"
 # The custom properties a page that loads daisyUI 5 already has: daisyUI's theme
 # tokens, Tailwind's fonts, and sphinx-design's own.
-HOST_PROPERTIES = ("--color-", "--radius-", "--border", "--size-", "--font-", "--sd-")
+HOST_PROPERTIES = ("--color-", "--radius-", "--border", "--size-", "--font-", "--sd-", "--daisy-content-width")
 
 
 class TestSetup:
