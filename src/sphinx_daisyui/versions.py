@@ -118,7 +118,17 @@ def check_switcher(app: Sphinx, exception: Exception | None) -> None:
         return
     options = ThemeOptions(builder.theme.get_options(app.config.html_theme_options))
     switcher = VersionSwitcher.from_options(options)
-    if not switcher.shown or not switcher.check:
+    if not switcher.shown:
+        return
+    if not switcher.version_match:
+        LOGGER.warning(
+            "The version switcher reads %s but sets no version_match, so no entry "
+            "is current and the version warning banner stays hidden.",
+            switcher.json_url,
+            type="daisyui",
+            subtype="switcher",
+        )
+    if not switcher.check:
         return
     try:
         fault = VersionSwitcher.problem(switcher.read(Path(app.outdir)))

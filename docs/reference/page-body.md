@@ -68,6 +68,23 @@ The theme does not require ABlog. It sets the `ablog_inject_templates_after_them
 ABlog reads to put its own templates after the theme's. Setting that option in
 `html_theme_options` has no effect.
 
+## A page without a secondary sidebar
+
+Set `html_theme.sidebar_secondary.remove` to `true` in the page's file-wide metadata. The page has
+no secondary sidebar, and its text takes the sidebar's column. On a screen at least 80rem wide
+the layout sits as one centred block, as wide as its three columns.
+
+```markdown
+---
+html_theme.sidebar_secondary.remove: true
+---
+
+# A wide page
+```
+
+`true`, `yes`, `on` and `1` remove it; any other value, or none, leaves it. A site can set the
+width of the text column with the custom property `--daisy-sphinx-max-width`.
+
 ## A page without a visible heading
 
 A page can stand something else, such as a logo, a figure or a card, where its heading would be.
@@ -263,6 +280,8 @@ page never scrolls sideways.
 
 - A table sits in a region named by its caption, or named "Table" when it has none. A table inside
   another table is part of the outer table's region.
+- A horizontal list (`hlist`) sits in a region named "List", like an outermost table. On a screen
+  narrower than 40rem its columns stack into one.
 - A display equation's notation sits in a region named by its number, or named "Equation" when it
   has none. The number stays outside the region, so it does not scroll away from the equation.
 

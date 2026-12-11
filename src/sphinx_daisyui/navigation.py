@@ -2,7 +2,7 @@
 
 import copy
 import inspect
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from functools import cached_property
 from typing import Any
@@ -31,6 +31,36 @@ TOGGLE_HTML = (
     '<button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" '
     'aria-expanded="{expanded}" aria-label="{label}">{icon}</button>'
 )
+
+
+class LazyMenu:
+    """A menu that is drawn the first time a template prints or tests it.
+
+    A page whose templates never print the menu never pays for building it.
+
+    Args:
+        draw: Builds the menu's markup.
+    """
+
+    def __init__(self, draw: Callable[[], Markup]) -> None:
+        self.draw = draw
+
+    @cached_property
+    def markup(self) -> Markup:
+        """The menu's markup, drawn once."""
+        return self.draw()
+
+    def __html__(self) -> str:
+        """Give the markup, so templates print it unescaped."""
+        return str(self.markup)
+
+    def __str__(self) -> str:
+        """Give the markup as text."""
+        return str(self.markup)
+
+    def __bool__(self) -> bool:
+        """Tell whether the menu has anything to draw."""
+        return bool(self.markup)
 
 
 @dataclass(frozen=True)
@@ -478,16 +508,27 @@ class PageContents:
     def headings(self) -> nodes.bullet_list | None:
         """The list of the page's headings, without the page's own title.
 
+        The first top-level heading is the page's title. Every other top-level
+        heading, which a page may have, is listed beside the headings under it.
+
         Returns:
-            The list under the title, or ``None`` when the page has none.
+            The headings in one list, or ``None`` when the page has none.
         """
         toc = document_toc(self.env, self.docname, self.builder.tags)
-        title = next(toc.findall(nodes.list_item), None)
-        if title is None:
+        top = next(toc.findall(nodes.bullet_list), None)
+        if top is None:
             return None
-        return next(
+        entries = [c for c in top.children if isinstance(c, nodes.list_item)]
+        if not entries:
+            return None
+        title, *others = entries
+        under = next(
             (c for c in title.children if isinstance(c, nodes.bullet_list)), None
         )
+        items = [*(under.children if under is not None else []), *others]
+        if not items:
+            return None
+        return nodes.bullet_list("", *(item.deepcopy() for item in items))
 
     @property
     def count(self) -> int:

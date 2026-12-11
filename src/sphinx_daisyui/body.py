@@ -113,6 +113,28 @@ class PageBodyTranslator(HTML5Translator):
         if self.table_depth == 0:
             self.body.append("</div>\n")
 
+    def visit_hlist(self, node: nodes.Element) -> None:
+        """Put a horizontal list in a scroll region, as an outermost table is.
+
+        Args:
+            node: The horizontal list.
+        """
+        if self.table_depth == 0:
+            self.body.append(self.region(translate("List")))
+        self.table_depth += 1
+        super().visit_hlist(node)
+
+    def depart_hlist(self, node: nodes.Element) -> None:
+        """Close the horizontal list, and its region when it is outermost.
+
+        Args:
+            node: The horizontal list.
+        """
+        super().depart_hlist(node)
+        self.table_depth -= 1
+        if self.table_depth == 0:
+            self.body.append("</div>\n")
+
     def visit_math_block(self, node: nodes.math_block, math_env: str = "") -> None:
         """Put a display equation's notation in a scroll region.
 
@@ -177,6 +199,22 @@ class PageBodyTranslator(HTML5Translator):
                 return str(child.astext()).strip()
         return str(node.astext()).strip()
 
+    def name_permalink(self, link: str, title: str, node: nodes.Element) -> str:
+        """Give a permalink the name of what it belongs to.
+
+        Args:
+            link: The link as Sphinx wrote it.
+            title: The link's title, such as "Link to this heading".
+            node: The node the permalink is written for.
+
+        Returns:
+            The link with an ``aria-label`` holding the title and the node's text.
+        """
+        label = escape(f"{title}: {self.permalink_text(node)}")
+        return link.replace(
+            'class="headerlink"', f'class="headerlink" aria-label="{label}"', 1
+        )
+
     def add_permalink_ref(self, node: nodes.Element, title: str) -> None:
         """Write Sphinx's permalink, named by the text it belongs to.
 
@@ -186,13 +224,25 @@ class PageBodyTranslator(HTML5Translator):
         """
         written = len(self.body)
         super().add_permalink_ref(node, title)
-        if len(self.body) == written:
-            return
-        label = escape(f"{title}: {self.permalink_text(node)}")
-        link = self.body[-1].replace(
-            'class="headerlink"', f'class="headerlink" aria-label="{label}"', 1
-        )
-        self.body[-1] = link
+        if len(self.body) != written:
+            self.body[-1] = self.name_permalink(self.body[-1], title, node)
+
+    def depart_title(self, node: nodes.title) -> None:
+        """Name the heading link that Sphinx writes itself under a contents list.
+
+        A heading that links back to a contents list closes its back-link and
+        writes its own permalink without calling ``add_permalink_ref``.
+
+        Args:
+            node: The title.
+        """
+        written = len(self.body)
+        super().depart_title(node)
+        for index in range(written, len(self.body)):
+            link = self.body[index]
+            if 'class="headerlink"' in link and "aria-label" not in link:
+                title = _("Link to this heading")
+                self.body[index] = self.name_permalink(link, title, node.parent)
 
     def visit_title(self, node: nodes.title) -> None:
         """Start an admonition's title with the icon for its kind.

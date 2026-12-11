@@ -192,7 +192,9 @@ output, where a path from the server's root is read as from the site's root.
 - **Type:** boolean
 - **Default:** `False`
 - **Meaning:** When `True` and `json_url` is set, every page carries a banner before the header
-  that appears on any version other than the preferred one and links to the preferred one.
+  that appears on any version other than the preferred one and links to the preferred one. A
+  build with no `version_match` cannot tell which version it is, so it shows no banner and the
+  build warns.
 
 ## Site navigation
 
@@ -404,10 +406,15 @@ The `page-toc` component lists the headings of the page being read.
 
 ### `secondary_sidebar_items`
 
-- **Type:** list of component names
+- **Type:** list of component names, or a dictionary of page name patterns to lists
 - **Default:** `"page-toc"`
 - **Meaning:** The components in the secondary sidebar. The sidebar is left out when the list is
-  empty, and on the search page and every index page.
+  empty, and on the search page and every index page. A page can also drop it with the
+  file-wide metadata `html_theme.sidebar_secondary.remove: true`; its text then takes the
+  sidebar's column. Given a dictionary, each page takes the list of the pattern that matches its
+  name, as Sphinx picks a page's `html_sidebars`: a pattern without a wildcard wins, and
+  otherwise the first matching pattern. A page that matches no pattern has no secondary sidebar.
+  `{"**": ["page-toc"], "index": []}` draws the page's contents everywhere except the front page.
 
 ### `footer_start`
 

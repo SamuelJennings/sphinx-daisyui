@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 from typing import Any
 
@@ -7,6 +8,7 @@ from sphinx.testing.util import SphinxTestApp
 from .page import Page
 
 DEEP = "a/b/c/page.html"
+NAMED_LISTS = re.compile(r"<ul\b[^>]*\baria-label=.*?</ul>", re.DOTALL)
 GITHUB = {"name": "Code", "url": "https://example.org/code", "icon": "github"}
 
 
@@ -19,18 +21,20 @@ def built(app: SphinxTestApp, name: str = "index.html") -> Page:
     return Page.read(Path(app.outdir) / name)
 
 
+def icon_lists(page: Page) -> list[Page]:
+    """Find the named lists of links, each read as a page of its own."""
+    found = (Page(text) for text in NAMED_LISTS.findall(page.text))
+    return [each for each in found if each.find("a")]
+
+
 def lists(page: Page) -> list[dict[str, str | None]]:
-    return [
-        tag
-        for name, tag in page.tags
-        if name == "ul" and "aria-label" in tag and "flex" in (tag["class"] or "")
-    ]
+    """Read the start tag of each named list of links."""
+    return [each.find("ul")[0] for each in icon_lists(page)]
 
 
 def holding(page: Page) -> Page:
-    """Read what the first icon links list holds."""
-    start = page.text.index('<ul class="flex items-center" aria-label=')
-    return Page(page.text[start : page.text.index("</ul>", start)])
+    """Read what the first named list of links holds."""
+    return icon_lists(page)[0]
 
 
 def link(page: Page, url: str) -> dict[str, str | None]:

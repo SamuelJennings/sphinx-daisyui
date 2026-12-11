@@ -90,6 +90,20 @@ class TestCheckSwitcher:
         "html",
         testroot="versions",
         freshenv=True,
+        confoverrides=options(switcher={"json_url": "_static/switcher.json"}),
+    )
+    def test_a_file_without_a_version_match_warns_once_and_builds(
+        self, app: SphinxTestApp
+    ) -> None:
+        app.build()
+
+        assert warnings_of(app).count("version_match") == 1
+        assert (Path(app.outdir) / "index.html").exists()
+
+    @pytest.mark.sphinx(
+        "html",
+        testroot="versions",
+        freshenv=True,
         confoverrides=options(
             switcher={"json_url": "/_static/switcher.json", "version_match": "dev"}
         ),

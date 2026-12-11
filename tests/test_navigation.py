@@ -423,6 +423,27 @@ class TestPageContents:
         assert contents(app, "levels").count == 4
 
     @TOC
+    def test_every_top_level_heading_is_listed_below_the_title(
+        self, app: SphinxTestApp
+    ) -> None:
+        page = contents(app, "tops")
+        reader = ListReader(str(page.markup(2)))
+
+        assert [link["href"] for link in reader.links] == [
+            "#under-one",
+            "#two",
+            "#under-two",
+        ]
+        assert page.count == 3
+
+    @TOC
+    def test_a_page_with_only_text_has_none(self, app: SphinxTestApp) -> None:
+        page = contents(app, "bare")
+
+        assert page.count == 0
+        assert page.markup(2) == ""
+
+    @TOC
     def test_a_page_with_no_headings_has_none(self, app: SphinxTestApp) -> None:
         page = contents(app, "flat")
 
@@ -616,23 +637,17 @@ class TestCaptionedSection:
         assert not Page(str(menu)).having("aria-current")
 
     @CAPTIONS
-    def test_the_current_page_and_its_path_are_marked(
-        self, app: SphinxTestApp
-    ) -> None:
+    def test_the_current_page_and_its_path_are_marked(self, app: SphinxTestApp) -> None:
         page = Page(str(navigation(app, "guide/howto/deep").section_menu(1)))
 
         current = page.find("a", **{"aria-current": "page"})
         assert [a["href"] for a in current] == ["#"]
         assert len(page.having("aria-current")) == 1
-        assert [a["href"] for a in page.classed("a", "daisy-on-path")] == [
-            "index.html"
-        ]
+        assert [a["href"] for a in page.classed("a", "daisy-on-path")] == ["index.html"]
         assert page.find("button", **{"aria-expanded": "true"})
 
     @CAPTIONS
-    def test_collapse_drops_the_children_off_the_path(
-        self, app: SphinxTestApp
-    ) -> None:
+    def test_collapse_drops_the_children_off_the_path(self, app: SphinxTestApp) -> None:
         menu = navigation(app, "guide/first", collapse=True).section_menu(1)
 
         assert hrefs(menu) == ["#", "second.html", "howto/index.html", "extra.html"]

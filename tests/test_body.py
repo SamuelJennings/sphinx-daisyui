@@ -14,7 +14,7 @@ from sphinx_daisyui.icons import ICONS
 
 REGION = "daisy-sphinx-scroll"
 TABLE_REGION = re.compile(rf'<div[^>]*class="{REGION}"[^>]*>\s*<table')
-OUTER_TABLES = 4
+OUTER_TABLES = 5
 DISPLAY_EQUATIONS = 2
 ATTRIBUTION = re.compile(r'<p class="attribution">(.*?)</p>', re.DOTALL)
 NAMES = ["Ada", "Grace", "Alan"]
@@ -65,6 +65,16 @@ class TestScrollRegions:
 
         assert text.count("<table") == OUTER_TABLES + 1
         assert len(TABLE_REGION.findall(text)) == OUTER_TABLES
+
+    @pytest.mark.sphinx("html", testroot="body")
+    def test_a_horizontal_list_is_a_scroll_region_like_a_table(
+        self, app: SphinxTestApp
+    ) -> None:
+        text, _ = built(app)
+
+        assert re.search(
+            rf'<div[^>]*class="{REGION}"[^>]*>\s*<table class="hlist"', text
+        )
 
     @pytest.mark.sphinx("html", testroot="body")
     def test_a_table_is_named_by_its_caption_without_the_permalink(
@@ -164,6 +174,22 @@ class TestNamedPermalinks:
         _, page = built(app)
 
         assert any(name.endswith("Salt & <pepper>") for name in link_names(page))
+
+    @pytest.mark.sphinx("html", testroot="body")
+    def test_a_heading_that_links_back_to_a_contents_list_is_named_too(
+        self, app: SphinxTestApp
+    ) -> None:
+        app.build()
+
+        page = Page.read(Path(app.outdir) / "contents.html")
+        links = page.classed("a", "headerlink")
+        assert len(links) == 3
+        assert all((link.get("aria-label") or "").strip() for link in links)
+        assert [name.split(": ")[1] for name in link_names(page)] == [
+            "Contents",
+            "First part",
+            "Second part",
+        ]
 
     @pytest.mark.sphinx("html", testroot="body")
     def test_an_api_link_is_named_by_the_signature(self, app: SphinxTestApp) -> None:

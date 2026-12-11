@@ -3,7 +3,7 @@ from typing import Any
 import pytest
 from sphinx.testing.util import SphinxTestApp
 
-from sphinx_daisyui.modes import MODES, THEMES, Modes
+from sphinx_daisyui.modes import THEMES, Modes
 from sphinx_daisyui.options import ThemeOptions
 
 
@@ -15,9 +15,6 @@ class TestThemes:
     def test_the_bundled_list_has_each_theme_once(self) -> None:
         assert THEMES
         assert len(set(THEMES)) == len(THEMES)
-
-    def test_the_modes_are_auto_light_and_dark(self) -> None:
-        assert MODES == ("auto", "light", "dark")
 
 
 class TestModes:

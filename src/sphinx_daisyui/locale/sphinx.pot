@@ -115,6 +115,9 @@ msgstr ""
 msgid "Link to this equation"
 msgstr ""
 
+msgid "List"
+msgstr ""
+
 msgid "Location"
 msgstr ""
 
