@@ -1240,6 +1240,19 @@
     background: none;
   }
 
+  /* On a narrow screen a horizontal list's columns stack into one. */
+  @media (width < 40rem) {
+    :scope table.hlist,
+    :scope table.hlist tbody,
+    :scope table.hlist tr,
+    :scope table.hlist td {
+      display: block;
+    }
+    :scope table.hlist td {
+      padding-inline-end: 0;
+    }
+  }
+
   /* ------------------------------------------------------------------ */
   /* Pictures and maths                                                  */
   /* ------------------------------------------------------------------ */

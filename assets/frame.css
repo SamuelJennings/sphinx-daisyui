@@ -313,3 +313,16 @@ a:has(> .sr-only) { position: relative; }
   background: color-mix(in oklab, var(--color-warning) 35%, transparent);
   border-radius: 2px;
 }
+
+/* The header links placed in a sidebar run down it, as a menu does. */
+.daisy-area-primary nav[aria-label] > ul.flex,
+.daisy-area-secondary nav[aria-label] > ul.flex {
+  flex-direction: column;
+  align-items: stretch;
+  margin-bottom: 1rem;
+}
+.daisy-area-primary nav[aria-label] > ul.flex .btn,
+.daisy-area-secondary nav[aria-label] > ul.flex .btn {
+  justify-content: flex-start;
+  width: 100%;
+}
