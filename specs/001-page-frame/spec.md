@@ -256,8 +256,8 @@ button's presence. Check the scroll and key behaviour in a browser.
 - **FR-001**: The theme MUST accept a `layout` option holding a layout code: three groups of three
   letters, the top row `h` or `l`, then `h`, then `h` or `r`; the middle row `l`, `p`, `r`; the
   bottom row `f` or `l`, then `f`, then `f` or `r`. The default MUST be `hHh LpR lff`.
-- **FR-002**: An upper-case header, sidebar or footer letter MUST mark that area to stay in place
-  as the page scrolls. Case MUST make no other difference.
+- **FR-002**: An upper-case letter in any position a header, sidebar or footer holds MUST mark that
+  area to stay in place as the page scrolls. Case MUST make no other difference.
 - **FR-003**: The build MUST write, from the code, the arrangement of the five areas for wide
   screens and for medium screens without room for the secondary sidebar.
 - **FR-004**: A layout code of the wrong shape MUST stop the build before any page is written,

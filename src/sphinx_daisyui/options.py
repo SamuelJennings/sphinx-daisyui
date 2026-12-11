@@ -192,4 +192,5 @@ class ThemeOptions:
             The layout code, or the default when the option is empty. A value
             that is not a layout code raises ``LayoutCodeError``.
         """
-        return LayoutCode.parse(self.text("layout") or None)
+        value = self.values.get("layout")
+        return LayoutCode.parse(None if value == "" else value)

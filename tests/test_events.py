@@ -34,7 +34,7 @@ def contexts(app: SphinxTestApp) -> dict[str, dict[str, Any]]:
 
 
 class TestCheckLayout:
-    @pytest.mark.sphinx("html", testroot="basic")
+    @pytest.mark.sphinx("html", testroot="basic", srcdir="layout-stopped")
     def test_a_wrong_code_stops_the_build_with_one_error(
         self, app: SphinxTestApp
     ) -> None:
@@ -53,6 +53,18 @@ class TestCheckLayout:
         assert "layout" in errors[0]
         assert repr(BAD_CODE) in errors[0]
         assert not (app.outdir / "index.html").exists()
+
+    @pytest.mark.parametrize("value", [5, ["hHh", "LpR", "lff"]])
+    @pytest.mark.sphinx("html", testroot="basic", srcdir="layout-not-text")
+    def test_a_value_that_is_not_text_is_quoted_as_written(
+        self, app: SphinxTestApp, value: object
+    ) -> None:
+        app.config.html_theme_options = {"layout": value}
+
+        with pytest.raises(SystemExit):
+            app.events.emit("builder-inited")
+
+        assert f"'layout' is {value!r}," in app.warning.getvalue()
 
     @pytest.mark.sphinx(
         "html",

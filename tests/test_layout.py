@@ -59,6 +59,35 @@ class TestLayoutCode:
         assert layout.secondary_sticky
         assert layout.footer_sticky
 
+    @pytest.mark.parametrize(
+        ("code", "header", "primary", "secondary", "footer"),
+        [
+            ("Hhh lpr fff", True, False, False, False),
+            ("hhH lpr fff", True, False, False, False),
+            ("Lhh lpr lff", False, True, False, False),
+            ("hhh lpr Lff", False, True, False, False),
+            ("hhh Lpr fff", False, True, False, False),
+            ("hhr lpR fff", False, False, True, False),
+            ("hhh lpr ffR", False, False, True, False),
+            ("hhh lpr Fff", False, False, False, True),
+            ("hhh lpr ffF", False, False, False, True),
+        ],
+    )
+    def test_an_upper_case_letter_in_any_position_keeps_its_area_in_view(
+        self,
+        code: str,
+        header: bool,
+        primary: bool,
+        secondary: bool,
+        footer: bool,
+    ) -> None:
+        layout = LayoutCode.parse(code)
+
+        assert layout.header_sticky is header
+        assert layout.primary_sticky is primary
+        assert layout.secondary_sticky is secondary
+        assert layout.footer_sticky is footer
+
     def test_the_medium_arrangement_gives_the_secondary_cells_to_the_left(
         self,
     ) -> None:
