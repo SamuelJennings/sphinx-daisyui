@@ -1,0 +1,7 @@
+Plain
+=====
+
+.. toctree::
+
+   a
+   b

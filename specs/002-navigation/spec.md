@@ -120,7 +120,8 @@ section and on the home page, and the sections at the head of the drawer.
    **Then** the menu's control and that link are both marked as current.
 5. **Given** `navbar-nav` in `navbar_center`, **When** a page inside a top-level section is built,
    **Then** the primary sidebar's site navigation holds only the pages of that section, with the
-   same toggles, marks and options as US1.
+   same toggles, marks and options as US1, and each of the section page's toctrees that has a
+   caption is drawn as its own group, labelled by that caption.
 6. **Given** `navbar-nav` in `navbar_center`, **When** a page that belongs to no top-level section
    is built, such as the home page, **Then** the primary sidebar holds no site navigation, and no
    empty menu.
@@ -241,7 +242,8 @@ closing, in a browser.
   `right` at its end.
 - **FR-012**: When `navbar-nav` is in `navbar_center`, the primary sidebar's site navigation MUST
   hold only the pages of the current top-level section, and nothing on a page in no section.
-  Placed anywhere else, `navbar-nav` MUST leave the site navigation whole.
+  When the section page's toctrees carry captions, each MUST label its own group of pages, as on
+  the whole-site navigation. Placed anywhere else, `navbar-nav` MUST leave the site navigation whole.
 - **FR-013**: When `navbar-nav` is in `navbar_center`, the drawer MUST list every header link at
   its head on narrow screens, above the site navigation, with the current section marked.
 

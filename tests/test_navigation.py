@@ -533,6 +533,154 @@ class TestSectionMenu:
         assert navigation(app).section_menu(1) == Markup()
 
 
+CAPTIONS = pytest.mark.sphinx("html", testroot="section-captions", freshenv=True)
+SINGLE_CAPTIONS = pytest.mark.sphinx(
+    "singlehtml", testroot="section-captions", freshenv=True
+)
+
+
+class Groups(HTMLParser):
+    """Read a menu as its groups: each caption, or none, and the links under it."""
+
+    def __init__(self, text: str) -> None:
+        super().__init__()
+        self.groups: list[tuple[str | None, list[str | None]]] = []
+        self.caption: str | None = None
+        self.in_caption = False
+        self.depth = 0
+        self.feed(text)
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        values = dict(attrs)
+        if tag == "p" and "caption" in classes(values):
+            self.in_caption = True
+            self.caption = ""
+        elif tag == "ul":
+            if self.depth == 0:
+                self.groups.append((self.caption, []))
+                self.caption = None
+            self.depth += 1
+        elif tag == "a" and self.groups:
+            self.groups[-1][1].append(values.get("href"))
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "p":
+            self.in_caption = False
+        elif tag == "ul":
+            self.depth -= 1
+
+    def handle_data(self, data: str) -> None:
+        if self.in_caption:
+            self.caption = (self.caption or "") + data
+
+
+def groups(menu: Markup) -> list[tuple[str | None, list[str | None]]]:
+    return Groups(str(menu)).groups
+
+
+class TestCaptionedSection:
+    @CAPTIONS
+    def test_each_caption_labels_the_pages_of_its_toctree(
+        self, app: SphinxTestApp
+    ) -> None:
+        menu = navigation(app, "guide/first").section_menu(1)
+
+        assert groups(menu) == [
+            ("Tutorials", ["#", "second.html"]),
+            ("How-to guides", ["howto/index.html", "howto/deep.html"]),
+            (None, ["extra.html"]),
+        ]
+
+    @CAPTIONS
+    def test_the_captions_are_marked_as_section_labels(
+        self, app: SphinxTestApp
+    ) -> None:
+        page = Page(str(navigation(app, "guide/first").section_menu(1)))
+
+        captions = [a for t, a in page.tags if t == "p" and "caption" in classes(a)]
+        assert len(captions) == 2
+        assert all("daisy-section-label" in classes(c) for c in captions)
+        assert all("daisy-nav-caption" in classes(c) for c in captions)
+
+    @CAPTIONS
+    def test_the_section_page_itself_draws_the_same_groups(
+        self, app: SphinxTestApp
+    ) -> None:
+        menu = navigation(app, "guide/index").section_menu(1)
+
+        assert [caption for caption, _ in groups(menu)] == [
+            "Tutorials",
+            "How-to guides",
+            None,
+        ]
+        assert not Page(str(menu)).having("aria-current")
+
+    @CAPTIONS
+    def test_the_current_page_and_its_path_are_marked(
+        self, app: SphinxTestApp
+    ) -> None:
+        page = Page(str(navigation(app, "guide/howto/deep").section_menu(1)))
+
+        current = page.find("a", **{"aria-current": "page"})
+        assert [a["href"] for a in current] == ["#"]
+        assert len(page.having("aria-current")) == 1
+        assert [a["href"] for a in page.classed("a", "daisy-on-path")] == [
+            "index.html"
+        ]
+        assert page.find("button", **{"aria-expanded": "true"})
+
+    @CAPTIONS
+    def test_collapse_drops_the_children_off_the_path(
+        self, app: SphinxTestApp
+    ) -> None:
+        menu = navigation(app, "guide/first", collapse=True).section_menu(1)
+
+        assert hrefs(menu) == ["#", "second.html", "howto/index.html", "extra.html"]
+
+    @CAPTIONS
+    def test_collapse_keeps_the_children_on_the_path(self, app: SphinxTestApp) -> None:
+        menu = navigation(app, "guide/howto/deep", collapse=True).section_menu(1)
+
+        assert "#" in hrefs(menu)
+
+    @CAPTIONS
+    def test_the_depth_limit_counts_from_the_top_of_the_site(
+        self, app: SphinxTestApp
+    ) -> None:
+        menu = navigation(app, "guide/first", maxdepth=2).section_menu(1)
+
+        assert hrefs(menu) == ["#", "second.html", "howto/index.html", "extra.html"]
+
+    @CAPTIONS
+    def test_includehidden_false_drops_the_hidden_toctree(
+        self, app: SphinxTestApp
+    ) -> None:
+        menu = navigation(app, "guide/first", includehidden=False).section_menu(1)
+
+        assert "extra.html" not in hrefs(menu)
+        assert [caption for caption, _ in groups(menu)] == [
+            "Tutorials",
+            "How-to guides",
+        ]
+
+    @CAPTIONS
+    def test_a_section_without_captions_draws_one_unlabelled_list(
+        self, app: SphinxTestApp
+    ) -> None:
+        menu = navigation(app, "plain/a").section_menu(1)
+
+        assert groups(menu) == [(None, ["#", "b.html"])]
+        assert not Page(str(menu)).classed("div", "daisy-nav-groups")
+
+    @CAPTIONS
+    def test_the_home_page_has_no_menu(self, app: SphinxTestApp) -> None:
+        assert navigation(app, "index").section_menu(1) == Markup()
+
+    @SINGLE_CAPTIONS
+    def test_the_single_page_builder_has_no_menu(self, app: SphinxTestApp) -> None:
+        assert navigation(app, "guide/first").section_menu(1) == Markup()
+
+
 def link(title: str, current: bool = False) -> HeaderLink:
     return HeaderLink(title, f"{title}.html", current, False)
 

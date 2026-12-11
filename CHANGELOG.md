@@ -6,6 +6,12 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- With `navbar-nav` in `navbar_center`, the sidebar keeps the captions of the current section's
+  toctrees and shows each toctree's pages under its caption. It used to draw them all as one
+  list with no captions.
+
 ## [v0.3.0] - 2026-12-04
 
 ### Added
