@@ -53,6 +53,12 @@ the templates the result as `daisy.page_toc`, with `daisy.page_toc_count` and
 `aria-current="location"` and its entries with `daisy-toc-on-path`, which shows the deeper
 headings of that section.
 
+`secondary_items` in `sphinx_daisyui.events` picks a page's secondary sidebar components. Given a
+dictionary, it reads the page patterns as Sphinx reads `html_sidebars`, and it turns each list into
+template names with `component_names` in `sphinx_daisyui.options`. `in_a_sidebar` swaps
+`navbar-nav.html` for `sections-menu.html` in a sidebar's list, so one template draws the header
+links down the drawer and any sidebar.
+
 `is_index_page` in `sphinx_daisyui.events` tells the search page, the domain indexes and the
 general indexes from other pages by the template Sphinx renders them with. They have no headings
 of their own, so `add_page_context` gives them an empty secondary sidebar and no contents.
