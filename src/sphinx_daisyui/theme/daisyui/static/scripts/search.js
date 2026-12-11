@@ -216,6 +216,13 @@
 
   input.addEventListener("input", () => {
     typed = input.value;
+    /* A choice belongs to the results it was made in. */
+    chosen = -1;
+    input.removeAttribute("aria-activedescendant");
+    results.querySelectorAll("[role=option]").forEach((option) => {
+      option.classList.remove("menu-active");
+      option.setAttribute("aria-selected", "false");
+    });
     if (!asYouType) return;
     clearTimeout(timer);
     timer = setTimeout(() => load().then(run), TYPING_DELAY);
@@ -224,7 +231,9 @@
   input.addEventListener("keydown", (event) => {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
-      choose(chosen + (event.key === "ArrowDown" ? 1 : -1));
+      const step = event.key === "ArrowDown" ? 1 : -1;
+      /* With nothing chosen, Down picks the first result and Up the last. */
+      choose(chosen < 0 ? (step > 0 ? 0 : -1) : chosen + step);
     } else if (event.key === "Enter" && chosen >= 0) {
       event.preventDefault();
       const target = results.querySelectorAll("[role=option]")[chosen].href;
