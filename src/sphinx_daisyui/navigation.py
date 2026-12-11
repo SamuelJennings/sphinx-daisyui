@@ -478,16 +478,24 @@ class PageContents:
     def headings(self) -> nodes.bullet_list | None:
         """The list of the page's headings, without the page's own title.
 
+        The first top-level heading is the page's title. Every other top-level
+        heading, which a page may have, is listed beside the headings under it.
+
         Returns:
-            The list under the title, or ``None`` when the page has none.
+            The headings in one list, or ``None`` when the page has none.
         """
         toc = document_toc(self.env, self.docname, self.builder.tags)
-        title = next(toc.findall(nodes.list_item), None)
-        if title is None:
+        top = next(toc.findall(nodes.bullet_list), None)
+        if top is None:
             return None
-        return next(
+        title, *others = (c for c in top.children if isinstance(c, nodes.list_item))
+        under = next(
             (c for c in title.children if isinstance(c, nodes.bullet_list)), None
         )
+        items = [*(under.children if under is not None else []), *others]
+        if not items:
+            return None
+        return nodes.bullet_list("", *(item.deepcopy() for item in items))
 
     @property
     def count(self) -> int:

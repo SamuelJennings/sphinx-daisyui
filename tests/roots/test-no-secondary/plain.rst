@@ -1,0 +1,7 @@
+Plain
+=====
+
+A heading
+---------
+
+Text.

@@ -344,6 +344,82 @@ class TestSidebar:
         assert len(menu_links(page)) == 2 * SECTION_COUNT
 
 
+def sidebar(*names: str, **options: Any) -> pytest.MarkDecorator:
+    """Build the sections root with the header links in no header, only in sidebars."""
+    values = {
+        "navbar_center": [],
+        "navbar_end": [],
+        "external_links": EXTERNALS,
+        **options,
+    }
+    return pytest.mark.sphinx(
+        "html",
+        testroot="sections",
+        freshenv=True,
+        confoverrides={
+            "html_theme_options": values,
+            "html_sidebars": {"**": list(names)},
+        },
+    )
+
+
+class TestInSidebars:
+    @sidebar("navbar-nav.html")
+    def test_the_links_are_drawn_as_a_menu_down_the_sidebar(
+        self, app: SphinxTestApp
+    ) -> None:
+        shown, more = drawer_sections(built(app, "one/page.html"))
+
+        assert [a["href"] for a in anchors(shown)] == ["index.html"] + [
+            "../" + h for h in SECTION_HREFS[1:5]
+        ]
+        assert [a["href"] for a in anchors(more)] == [
+            "../six/index.html",
+            "https://example.com/?a=1&b=2",
+            "https://example.org/",
+        ]
+
+    @sidebar("navbar-nav")
+    def test_a_name_written_without_its_extension_is_read_the_same(
+        self, app: SphinxTestApp
+    ) -> None:
+        shown, more = drawer_sections(built(app, "one/page.html"))
+
+        assert len(anchors(shown)) == 5
+        assert len(anchors(more)) == 3
+
+    @sidebar("navbar-nav.html")
+    def test_there_is_one_landmark_named_sections(self, app: SphinxTestApp) -> None:
+        aside = built(app, "one/page.html").inside("aside")
+
+        assert len(aside.find("nav", **{"aria-label": translate("Sections")})) == 1
+
+    @sidebar("navbar-nav.html")
+    def test_more_opens_in_place_and_is_never_a_dropdown(
+        self, app: SphinxTestApp
+    ) -> None:
+        page = built(app, "six/page.html")
+
+        _, more = drawer_sections(page)
+        assert more.find("details") == [{"open": None}]
+        assert not page.classed("div", "dropdown")
+
+    @sidebar("sidebar-nav.html", primary_sidebar_end=["navbar-nav"])
+    def test_the_end_of_the_primary_sidebar_draws_it_too(
+        self, app: SphinxTestApp
+    ) -> None:
+        aside = built(app, "one/page.html").inside("aside")
+
+        assert len(aside.find("nav", **{"aria-label": translate("Sections")})) == 1
+
+    @sidebar("sidebar-nav.html", secondary_sidebar_items=["navbar-nav"])
+    def test_the_secondary_sidebar_draws_it_too(self, app: SphinxTestApp) -> None:
+        page = built(app, "one/page.html")
+
+        secondary = Page(page.text[page.text.index("daisy-area-secondary") :])
+        assert secondary.find("nav", **{"aria-label": translate("Sections")})
+
+
 class TestAlignment:
     @header()
     def test_the_centre_slot_carries_the_default_alignment(

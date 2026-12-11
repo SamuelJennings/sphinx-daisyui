@@ -1,5 +1,6 @@
 """The theme's event handlers: the layout check and the page context."""
 
+from functools import partial
 from importlib.metadata import metadata, version
 from typing import Any
 
@@ -7,6 +8,7 @@ from markupsafe import Markup
 from sphinx.application import Sphinx
 from sphinx.builders.html import StandaloneHTMLBuilder
 from sphinx.util import logging
+from sphinx.util.matching import patmatch
 from sphinxcontrib.serializinghtml import SerializingHTMLBuilder
 
 from .brand import Brand
@@ -15,13 +17,16 @@ from .layout import LayoutCodeError
 from .links import IconLinks, SourceLinks
 from .modes import Modes
 from .navigation import HeaderLinks, PageContents, SiteNavigation
-from .options import ThemeOptions
+from .options import ThemeOptions, component_names
 from .search import SearchSettings
 from .versions import VersionSwitcher
 
 LOGGER = logging.getLogger(__name__)
 VERSION = version("sphinx-daisyui")
 NAVBAR_NAV = "navbar-nav.html"
+SECTIONS_MENU = "sections-menu.html"
+EVERY_LEVEL = 1000
+REMOVE_SECONDARY = "html_theme.sidebar_secondary.remove"
 NAVBAR_ALIGNMENTS = ("content", "left", "right")
 HIDE_PAGE_HEADING = "html_theme.hide_page_heading"
 COMPONENT_OPTIONS = (
@@ -86,6 +91,47 @@ def check_layout(app: Sphinx) -> None:
         raise SystemExit(2) from None
 
 
+def secondary_items(options: ThemeOptions, pagename: str) -> list[str]:
+    """Pick the secondary sidebar's components for a page.
+
+    The option is a list, or a dictionary of page name patterns to lists, read
+    as Sphinx reads ``html_sidebars``: a pattern without a wildcard wins over
+    one with, and otherwise the first matching pattern wins.
+
+    Args:
+        options: The theme options.
+        pagename: The page being rendered.
+
+    Returns:
+        The template names, empty when no pattern matches.
+    """
+    value = options.values.get("secondary_sidebar_items")
+    if not isinstance(value, dict):
+        return options.components("secondary_sidebar_items")
+    matched: str | None = None
+    chosen: object = []
+    for pattern, items in value.items():
+        if not patmatch(pagename, pattern):
+            continue
+        if matched is not None and any(c in pattern for c in "*?["):
+            continue
+        matched, chosen = pattern, items
+    return component_names(chosen)
+
+
+def in_a_sidebar(names: list[str]) -> list[str]:
+    """Swap the header's links for their menu form where a sidebar draws them.
+
+    Args:
+        names: The template names of a sidebar's components.
+
+    Returns:
+        The names, with ``navbar-nav.html`` replaced by the menu that runs down
+        a sidebar.
+    """
+    return [SECTIONS_MENU if name == NAVBAR_NAV else name for name in names]
+
+
 def is_index_page(templatename: str) -> bool:
     """Tell whether Sphinx renders a page with one of its index templates.
 
@@ -145,13 +191,19 @@ def add_page_context(
         app.env,
         pagename,
         app.builder,
-        maxdepth=options.number("navigation_depth", 4),
+        maxdepth=options.number("navigation_depth", 4) or EVERY_LEVEL,
         collapse=options.flag("collapse_navigation"),
         includehidden=options.flag("sidebar_includehidden", True),
     )
     show_nav_level = options.number("show_nav_level", 1)
     sectioned = NAVBAR_NAV in options.components("navbar_center")
-    placed = any(NAVBAR_NAV in options.components(n) for n in COMPONENT_OPTIONS)
+    sidebars = component_names(context.get("sidebars"))
+    secondary = secondary_items(options, pagename)
+    placed = (
+        NAVBAR_NAV in sidebars
+        or NAVBAR_NAV in secondary
+        or any(NAVBAR_NAV in options.components(n) for n in COMPONENT_OPTIONS)
+    )
     align = options.text("navbar_align", "content")
     context["daisy"] = {
         "layout": options.layout(),
@@ -165,16 +217,17 @@ def add_page_context(
         "version": VERSION,
         "repository": REPOSITORY,
         **{name: options.components(name) for name in COMPONENT_OPTIONS},
+        "sidebars": in_a_sidebar(sidebars),
+        "primary_sidebar_end": in_a_sidebar(options.components("primary_sidebar_end")),
+        "secondary_sidebar_items": in_a_sidebar(secondary),
         "show_prev_next": options.flag("show_prev_next", True),
         "back_to_top": options.flag("back_to_top_button", True),
         "sticky_banners": options.flag("sticky_banners"),
         "announcement": "" if is_url else Markup(announcement),  # noqa: S704
         "announcement_url": announcement if is_url else "",
         "sectioned": sectioned,
-        "navigation": (
-            site.section_menu(show_nav_level)
-            if sectioned
-            else site.menu(show_nav_level)
+        "navigation": partial(
+            site.section_menu if sectioned else site.menu, show_nav_level
         ),
         "header": (
             HeaderLinks(
@@ -207,5 +260,5 @@ def add_page_context(
         sources=sources,
         top_buttons=sources.buttons(options.names("top_of_page_buttons")),
     )
-    if index_page:
+    if index_page or ThemeOptions(context.get("meta") or {}).flag(REMOVE_SECONDARY):
         context["daisy"]["secondary_sidebar_items"] = []

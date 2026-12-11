@@ -423,6 +423,20 @@ class TestPageContents:
         assert contents(app, "levels").count == 4
 
     @TOC
+    def test_every_top_level_heading_is_listed_below_the_title(
+        self, app: SphinxTestApp
+    ) -> None:
+        page = contents(app, "tops")
+        reader = ListReader(str(page.markup(2)))
+
+        assert [link["href"] for link in reader.links] == [
+            "#under-one",
+            "#two",
+            "#under-two",
+        ]
+        assert page.count == 3
+
+    @TOC
     def test_a_page_with_no_headings_has_none(self, app: SphinxTestApp) -> None:
         page = contents(app, "flat")
 
