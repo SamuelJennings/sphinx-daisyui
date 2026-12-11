@@ -47,7 +47,8 @@ in it. It draws nothing when the site has no table of contents and no external l
 
 Named in `navbar_center`, it also changes the primary sidebar: `sidebar-nav` then lists only the
 pages of the current section, and nothing on a page that is in no section, such as the front
-page. On a narrow window the drawer lists every header link above it. Named in any other
+page. On a narrow window the drawer lists the header links above it, with the ones past
+`header_links_before_dropdown` in a collapsible group named by `header_dropdown_text`. Named in any other
 component list, it draws the links there and leaves the sidebar's navigation whole.
 [Put the sections in the header](../developer/put-the-sections-in-the-header.md) shows the steps.
 

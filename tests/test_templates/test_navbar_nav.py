@@ -61,6 +61,14 @@ def header_nav(page: Page) -> tuple[Page, Page]:
     return Page(shown), Page(menu)
 
 
+def drawer_sections(page: Page) -> tuple[Page, Page]:
+    """Split the drawer's Sections landmark into the links listed and the More group."""
+    aside = page.inside("aside")
+    nav = Page(aside.text[aside.text.index("<nav") :]).inside("nav")
+    shown, found, more = nav.text.partition("<details")
+    return Page(shown), Page(found + more)
+
+
 def anchors(page: Page) -> list[dict[str, str | None]]:
     return [attrs for tag, attrs in page.tags if tag == "a"]
 
@@ -248,6 +256,48 @@ class TestDrawer:
         ] + ["index.html"]
         assert len(listed) >= LINK_COUNT
         assert [a["aria-current"] for a in listed if a.get("aria-current")] == ["true"]
+
+    @header()
+    def test_the_links_past_the_limit_are_grouped_under_more(
+        self, app: SphinxTestApp
+    ) -> None:
+        shown, more = drawer_sections(built(app, "one/page.html"))
+
+        assert [a["href"] for a in anchors(shown)] == ["index.html"] + [
+            "../" + h for h in SECTION_HREFS[1:5]
+        ]
+        assert [a["href"] for a in anchors(more)] == [
+            "../six/index.html",
+            "https://example.com/?a=1&b=2",
+            "https://example.org/",
+        ]
+        assert f"<summary>{translate('More')}</summary>" in more.text
+
+    @header()
+    def test_more_is_closed_while_the_current_section_is_shown(
+        self, app: SphinxTestApp
+    ) -> None:
+        _, more = drawer_sections(built(app, "one/page.html"))
+
+        assert more.find("details") == [{}]
+
+    @header()
+    def test_more_starts_open_when_it_holds_the_current_section(
+        self, app: SphinxTestApp
+    ) -> None:
+        _, more = drawer_sections(built(app, "six/page.html"))
+
+        assert more.find("details") == [{"open": None}]
+        assert [a["href"] for a in anchors(more) if a.get("aria-current")] == [
+            "index.html"
+        ]
+
+    @header(header_links_before_dropdown=10)
+    def test_no_more_group_when_every_link_fits(self, app: SphinxTestApp) -> None:
+        shown, more = drawer_sections(built(app, "one/page.html"))
+
+        assert len(anchors(shown)) == LINK_COUNT
+        assert not more.tags
 
     @header(navbar_center=[], navbar_end=["navbar-nav"])
     def test_a_header_elsewhere_leaves_the_drawer_without_sections(

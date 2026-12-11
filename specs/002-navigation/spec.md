@@ -129,8 +129,9 @@ section and on the home page, and the sections at the head of the drawer.
    built on a wide screen, **Then** the header links line up with the start of the page column,
    sit at the start of the navbar's free space, or sit at its end.
 8. **Given** `navbar-nav` in `navbar_center` and a narrow screen, **When** the reader opens the
-   drawer, **Then** every header link, those in the menu included, is listed at the head of the
-   drawer, above the site navigation, with the current section marked.
+   drawer, **Then** the header links are listed at the head of the drawer, above the site
+   navigation, with the current section marked. The links in the header's menu are in a
+   collapsible group with the menu's name, which starts open when it holds the current section.
 9. **Given** `navbar-nav` placed in a component list other than `navbar_center`, **When** a page is
    built, **Then** the header links are drawn there and the primary sidebar keeps the whole site.
 10. **Given** no `navbar-nav` in any component list, **When** a page is built, **Then** no header
@@ -245,7 +246,10 @@ closing, in a browser.
   When the section page's toctrees carry captions, each MUST label its own group of pages, as on
   the whole-site navigation. Placed anywhere else, `navbar-nav` MUST leave the site navigation whole.
 - **FR-013**: When `navbar-nav` is in `navbar_center`, the drawer MUST list every header link at
-  its head on narrow screens, above the site navigation, with the current section marked.
+  its head on narrow screens, above the site navigation, with the current section marked. The
+  links in the header's menu MUST be in a collapsible group named as the menu is, open when it
+  holds the current section. The drawer's head, with the close button and the items moved in from
+  `navbar_end`, MUST stay in view while the rest of the drawer scrolls as one list.
 
 **On this page (US3)**
 
