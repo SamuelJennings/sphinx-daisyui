@@ -63,6 +63,7 @@ dev = [
     "deptry>=0.25.1",
     "mypy>=2.3.1",
     "myst-parser>=4.0",
+    "playwright>=1.66.0",
     "pre-commit>=4.6.2",
     "pydoclint>=0.10.1",
     "pytest>=9.1.1",
@@ -124,9 +125,13 @@ include = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = ["--strict-markers", "--strict-config", "-ra"]
+markers = [
+    "e2e: drives the theme's scripts in a browser, and is skipped where none can start",
+    "slow: takes over a second",
+]
 
 [tool.forge.conformance]
-non-mirror-paths = ["tests/test_templates/", "tests/test_docs/"]
+non-mirror-paths = ["tests/test_templates/", "tests/test_docs/", "tests/test_scripts/"]
 
 [tool.coverage.run]
 branch = true
