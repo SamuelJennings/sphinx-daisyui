@@ -10,6 +10,7 @@ from markupsafe import Markup
 from sphinx.testing.util import SphinxTestApp
 from sphinx.util.docutils import docutils_namespace
 
+from sphinx_daisyui.events import is_index_page
 from sphinx_daisyui.links import SourceLinks
 from sphinx_daisyui.navigation import SiteNavigation
 
@@ -327,3 +328,35 @@ class TestSourceContext:
         daisy = contexts["search"]["daisy"]
         assert daisy["sources"] == SourceLinks("", "", "")
         assert daisy["top_buttons"] == []
+
+    @pytest.mark.sphinx(
+        "html",
+        testroot="indexes",
+        freshenv=True,
+        confoverrides={"html_theme_options": OPTIONS},
+    )
+    def test_every_index_page_has_no_source_suffix_and_so_no_addresses(
+        self, app: SphinxTestApp
+    ) -> None:
+        index_pages: dict[str, tuple[object, SourceLinks]] = {}
+
+        def collect(
+            app: SphinxTestApp,
+            pagename: str,
+            templatename: str,
+            context: dict[str, Any],
+            doctree: object,
+        ) -> None:
+            if is_index_page(templatename):
+                index_pages[pagename] = (
+                    context.get("page_source_suffix"),
+                    context["daisy"]["sources"],
+                )
+
+        app.connect("html-page-context", collect, priority=LATE)
+        app.build()
+
+        assert {"search", "genindex", "py-modindex", "genindex-F"} <= set(index_pages)
+        for name, (suffix, sources) in index_pages.items():
+            assert not suffix, name
+            assert sources == SourceLinks("", "", ""), name

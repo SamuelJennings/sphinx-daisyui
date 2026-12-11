@@ -251,11 +251,7 @@ def add_page_context(
         page_toc_count=0 if index_page else contents.count,
         show_toc_level=show_toc_level,
     )
-    sources = (
-        SourceLinks("", "", "")
-        if index_page
-        else SourceLinks.from_options(options, context)
-    )
+    sources = SourceLinks.from_options(options, context)
     context["daisy"].update(
         sources=sources,
         top_buttons=sources.buttons(options.names("top_of_page_buttons")),

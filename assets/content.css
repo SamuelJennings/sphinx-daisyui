@@ -116,9 +116,10 @@
     --daisy-sphinx-code-inserted-bg: color-mix(in oklab, var(--color-success) 12%, var(--color-neutral));
     --daisy-sphinx-code-deleted-bg: color-mix(in oklab, var(--color-error) 12%, var(--color-neutral));
 
-    /* The text: about 75 characters a line however wide the page is.
-       Where the column sits is the layout's job. */
-    max-width: var(--daisy-sphinx-max-width, 46rem);
+    /* The text: about 75 characters a line however wide the page is, wider on
+       a page without the secondary sidebar. Where the column sits is the
+       layout's job. */
+    max-width: var(--daisy-sphinx-max-width, var(--daisy-content-width, 46rem));
     font-size: 1rem;
     line-height: 1.7;
     color: var(--daisy-sphinx-text);
@@ -1239,6 +1240,19 @@
     background: none;
   }
 
+  /* On a narrow screen a horizontal list's columns stack into one. */
+  @media (width < 40rem) {
+    :scope table.hlist,
+    :scope table.hlist tbody,
+    :scope table.hlist tr,
+    :scope table.hlist td {
+      display: block;
+    }
+    :scope table.hlist td {
+      padding-inline-end: 0;
+    }
+  }
+
   /* ------------------------------------------------------------------ */
   /* Pictures and maths                                                  */
   /* ------------------------------------------------------------------ */
@@ -2065,12 +2079,12 @@ html:root, html[data-theme], html [data-theme] {
   --sd-color-dark: var(--color-neutral);
   --sd-color-black: var(--color-neutral);
   --sd-color-white: var(--color-base-100);
-  --sd-color-primary-highlight: color-mix(in oklab, var(--color-primary) 85%, black);
-  --sd-color-secondary-highlight: color-mix(in oklab, var(--color-secondary) 85%, black);
-  --sd-color-success-highlight: color-mix(in oklab, var(--color-success) 85%, black);
-  --sd-color-info-highlight: color-mix(in oklab, var(--color-info) 85%, black);
-  --sd-color-warning-highlight: color-mix(in oklab, var(--color-warning) 85%, black);
-  --sd-color-danger-highlight: color-mix(in oklab, var(--color-error) 85%, black);
+  --sd-color-primary-highlight: color-mix(in oklab, var(--color-primary) 85%, var(--color-base-content));
+  --sd-color-secondary-highlight: color-mix(in oklab, var(--color-secondary) 85%, var(--color-base-content));
+  --sd-color-success-highlight: color-mix(in oklab, var(--color-success) 85%, var(--color-base-content));
+  --sd-color-info-highlight: color-mix(in oklab, var(--color-info) 85%, var(--color-base-content));
+  --sd-color-warning-highlight: color-mix(in oklab, var(--color-warning) 85%, var(--color-base-content));
+  --sd-color-danger-highlight: color-mix(in oklab, var(--color-error) 85%, var(--color-base-content));
   --sd-color-primary-text: var(--color-primary-content);
   --sd-color-secondary-text: var(--color-secondary-content);
   --sd-color-success-text: var(--color-success-content);

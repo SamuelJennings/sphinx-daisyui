@@ -14,7 +14,7 @@ from sphinx_daisyui.icons import ICONS
 
 REGION = "daisy-sphinx-scroll"
 TABLE_REGION = re.compile(rf'<div[^>]*class="{REGION}"[^>]*>\s*<table')
-OUTER_TABLES = 4
+OUTER_TABLES = 5
 DISPLAY_EQUATIONS = 2
 ATTRIBUTION = re.compile(r'<p class="attribution">(.*?)</p>', re.DOTALL)
 NAMES = ["Ada", "Grace", "Alan"]
@@ -65,6 +65,14 @@ class TestScrollRegions:
 
         assert text.count("<table") == OUTER_TABLES + 1
         assert len(TABLE_REGION.findall(text)) == OUTER_TABLES
+
+    @pytest.mark.sphinx("html", testroot="body")
+    def test_a_horizontal_list_is_a_scroll_region_like_a_table(
+        self, app: SphinxTestApp
+    ) -> None:
+        text, _ = built(app)
+
+        assert re.search(rf'<div[^>]*class="{REGION}"[^>]*>\s*<table class="hlist"', text)
 
     @pytest.mark.sphinx("html", testroot="body")
     def test_a_table_is_named_by_its_caption_without_the_permalink(
