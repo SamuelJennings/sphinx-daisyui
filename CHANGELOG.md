@@ -6,6 +6,8 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [v0.3.1] - 2026-12-11
+
 ### Fixed
 
 - With `navbar-nav` in `navbar_center`, the sidebar keeps the captions of the current section's
