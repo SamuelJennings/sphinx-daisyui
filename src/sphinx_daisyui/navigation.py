@@ -482,12 +482,23 @@ class PageContents:
             The list under the title, or ``None`` when the page has none.
         """
         toc = document_toc(self.env, self.docname, self.builder.tags)
-        title = next(toc.findall(nodes.list_item), None)
-        if title is None:
+        top = next(toc.findall(nodes.bullet_list), None)
+        items = (
+            [c for c in top.children if isinstance(c, nodes.list_item)] if top else []
+        )
+        if not items:
             return None
-        return next(
+        title, *others = items
+        under = next(
             (c for c in title.children if isinstance(c, nodes.bullet_list)), None
         )
+        if not others:
+            return under
+        headings = nodes.bullet_list()
+        if under is not None:
+            headings.extend(c.deepcopy() for c in under.children)
+        headings.extend(c.deepcopy() for c in others)
+        return headings
 
     @property
     def count(self) -> int:

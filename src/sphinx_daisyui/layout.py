@@ -83,9 +83,8 @@ class LayoutCode:
         if not SHAPE.match(code.lower()):
             raise LayoutCodeError(cls.refusal(value))
 
-        rows = code.split(" ")
-        lower = [row.lower() for row in rows]
-        header_sticky = rows[0][1] == "H"
+        lower = [row.lower() for row in code.split(" ")]
+        header_sticky = "H" in code
         return cls(
             code=code,
             areas_wide=cls.areas(lower),
@@ -99,9 +98,9 @@ class LayoutCode:
                 ]
             ),
             header_sticky=header_sticky,
-            primary_sticky=rows[1][0] == "L",
-            secondary_sticky=rows[1][2] == "R",
-            footer_sticky=rows[2][1] == "F",
+            primary_sticky="L" in code,
+            secondary_sticky="R" in code,
+            footer_sticky="F" in code,
             primary_top=HEADER_HEIGHT
             if header_sticky and lower[0][0] == "h"
             else "0px",
