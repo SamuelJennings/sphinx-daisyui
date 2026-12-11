@@ -6,6 +6,8 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [v0.4.0] - 2026-12-11
+
 ### Added
 
 - A page can drop its secondary sidebar with the file-wide metadata
