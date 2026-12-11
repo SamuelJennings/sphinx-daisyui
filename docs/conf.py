@@ -114,5 +114,23 @@ if os.environ.get("DAISY_SOURCE_SIDEBAR"):
         "sourcelink",
     ]
 
+if os.environ.get("DAISY_NAVBAR_IN_SIDEBAR"):
+    html_sidebars = {"**": ["navbar-nav.html", "sidebar-nav.html"]}
+
+if os.environ.get("DAISY_SECONDARY_BY_PAGE"):
+    html_theme_options["secondary_sidebar_items"] = {
+        "**": ["page-toc", "sourcelink"],
+        "kitchen-sink/lists": [],
+    }
+
+if os.environ.get("DAISY_VERSION_BANNER"):
+    html_theme_options["show_version_warning_banner"] = True
+    html_theme_options["switcher"] = {
+        "json_url": "/_static/switcher-banner.json",
+        "version_match": os.environ["DAISY_VERSION_BANNER"],
+    }
+    if os.environ["DAISY_VERSION_BANNER"] == "none":
+        del html_theme_options["switcher"]["version_match"]
+
 # docs/agents/ and the brainstorm are notes for maintainers, not part of the site.
 exclude_patterns = ["_build", "adr", "agents", "brainstorm.md"]

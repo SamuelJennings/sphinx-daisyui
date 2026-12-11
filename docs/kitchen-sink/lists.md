@@ -45,3 +45,19 @@ Dark theme
 :Author: Sam Jennings
 :Version: 0.1.0
 :Licence: MIT
+
+## A horizontal list
+
+A horizontal list of long items. On a phone it scrolls inside its own box rather than making the
+whole page scroll sideways.
+
+```{hlist}
+:columns: 3
+
+* A rather long first item that takes up room
+* A second item, also longer than a word or two
+* A third item with a good many words in it
+* A fourth item that is longer than it needs to be
+* A fifth item, written out at length
+* A sixth and final item of some considerable length
+```

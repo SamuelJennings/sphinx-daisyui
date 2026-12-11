@@ -1,0 +1,4 @@
+[
+  {"name": "2.0 $' latest", "version": "stable", "url": "/", "preferred": true},
+  {"name": "dev", "version": "dev", "url": "/versions/banner/"}
+]
