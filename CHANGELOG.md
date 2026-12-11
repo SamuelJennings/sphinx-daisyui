@@ -21,12 +21,12 @@ All notable changes to this project are recorded here. The format follows
 
 ### Changed
 
+- On screens at least 80rem wide every page now sits as one centred block.
 - An upper-case letter in any position an area holds keeps it in view, so `Hhh lpr fff` has a
   sticky header and `Lhh lpr lff` a sticky primary sidebar, as the reference says. The reference
   describes the default layout's footer as running under the page and the secondary sidebar.
 - The sphinx-design highlight colours mix with the theme's text colour instead of black.
-- The site's menu is built only on a page whose template prints it. In a site's own
-  `sidebar-nav.html`, `daisy.navigation` is now a function to call, `daisy.navigation()`.
+- The site's menu is built only on a page whose template prints it.
 
 ### Fixed
 

@@ -249,6 +249,16 @@ class TestSiteMenu:
 
         assert built
 
+    @pytest.mark.sphinx("html", testroot="basic", freshenv=True)
+    def test_printing_the_menu_draws_it_once(
+        self, app: SphinxTestApp, contexts: dict[str, dict[str, Any]]
+    ) -> None:
+        app.build()
+
+        menu = contexts["index"]["daisy"]["navigation"]
+        assert str(menu) == menu.__html__()
+        assert menu.markup is menu.markup
+
 
 class TestSecondarySidebar:
     @pytest.mark.parametrize(

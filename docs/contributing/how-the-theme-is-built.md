@@ -53,6 +53,10 @@ the templates the result as `daisy.page_toc`, with `daisy.page_toc_count` and
 `aria-current="location"` and its entries with `daisy-toc-on-path`, which shows the deeper
 headings of that section.
 
+`LazyMenu` in `sphinx_daisyui.navigation` wraps the site menu as `daisy.navigation`: it is drawn the
+first time a template prints or tests it, once, so a page whose sidebars leave `sidebar-nav` out
+never builds it.
+
 `secondary_items` in `sphinx_daisyui.events` picks a page's secondary sidebar components. Given a
 dictionary, it reads the page patterns as Sphinx reads `html_sidebars`, and it turns each list into
 template names with `component_names` in `sphinx_daisyui.options`. `in_a_sidebar` swaps

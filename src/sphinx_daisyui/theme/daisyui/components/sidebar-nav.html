@@ -1,4 +1,3 @@
-{%- set menu = daisy.navigation() %}
-{%- if menu %}
-<nav class="daisy-nav" aria-label="{{ _('Documentation')|e }}">{{ menu }}</nav>
+{%- if daisy.navigation %}
+<nav class="daisy-nav" aria-label="{{ _('Documentation')|e }}">{{ daisy.navigation }}</nav>
 {%- endif %}

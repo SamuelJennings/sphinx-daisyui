@@ -1,6 +1,8 @@
 import functools
 import http.server
 import os
+import subprocess
+import sys
 import threading
 from collections.abc import Callable, Iterator
 from pathlib import Path
@@ -17,15 +19,34 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         """Keep the test output free of one line for each request."""
 
 
+def install_chromium() -> None:
+    """Install the headless Chromium Playwright drives, once for the session."""
+    subprocess.run(
+        [sys.executable, "-m", "playwright", "install", "chromium-headless-shell"],
+        check=True,
+    )
+
+
 @pytest.fixture(scope="session")
 def browser() -> Iterator[Browser]:
-    """Start Chromium once, or skip the tests that need it where none starts."""
+    """Start Chromium once.
+
+    Under ``CI`` a browser that cannot start is installed once and started
+    again, and one that still cannot start fails the session. Elsewhere the
+    tests that need a browser are skipped.
+    """
+    in_ci = bool(os.environ.get("CI"))
+    executable = os.environ.get("CHROMIUM_EXECUTABLE") or None
     with sync_playwright() as playwright:
-        executable = os.environ.get("CHROMIUM_EXECUTABLE") or None
         try:
             started = playwright.chromium.launch(executable_path=executable)
         except Error as error:
-            pytest.skip(f"No browser can start here: {error.message.splitlines()[0]}")
+            if not in_ci:
+                pytest.skip(
+                    f"No browser can start here: {error.message.splitlines()[0]}"
+                )
+            install_chromium()
+            started = playwright.chromium.launch(executable_path=executable)
         yield started
         started.close()
 

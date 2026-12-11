@@ -16,7 +16,7 @@ from .icons import ICONS
 from .layout import LayoutCodeError
 from .links import IconLinks, SourceLinks
 from .modes import Modes
-from .navigation import HeaderLinks, PageContents, SiteNavigation
+from .navigation import HeaderLinks, LazyMenu, PageContents, SiteNavigation
 from .options import ThemeOptions, component_names
 from .search import SearchSettings
 from .versions import VersionSwitcher
@@ -226,8 +226,8 @@ def add_page_context(
         "announcement": "" if is_url else Markup(announcement),  # noqa: S704
         "announcement_url": announcement if is_url else "",
         "sectioned": sectioned,
-        "navigation": partial(
-            site.section_menu if sectioned else site.menu, show_nav_level
+        "navigation": LazyMenu(
+            partial(site.section_menu if sectioned else site.menu, show_nav_level)
         ),
         "header": (
             HeaderLinks(

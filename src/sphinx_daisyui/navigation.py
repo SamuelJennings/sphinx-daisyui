@@ -2,7 +2,7 @@
 
 import copy
 import inspect
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from functools import cached_property
 from typing import Any
@@ -31,6 +31,36 @@ TOGGLE_HTML = (
     '<button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" '
     'aria-expanded="{expanded}" aria-label="{label}">{icon}</button>'
 )
+
+
+class LazyMenu:
+    """A menu that is drawn the first time a template prints or tests it.
+
+    A page whose templates never print the menu never pays for building it.
+
+    Args:
+        draw: Builds the menu's markup.
+    """
+
+    def __init__(self, draw: Callable[[], Markup]) -> None:
+        self.draw = draw
+
+    @cached_property
+    def markup(self) -> Markup:
+        """The menu's markup, drawn once."""
+        return self.draw()
+
+    def __html__(self) -> str:
+        """Give the markup, so templates print it unescaped."""
+        return str(self.markup)
+
+    def __str__(self) -> str:
+        """Give the markup as text."""
+        return str(self.markup)
+
+    def __bool__(self) -> bool:
+        """Tell whether the menu has anything to draw."""
+        return bool(self.markup)
 
 
 @dataclass(frozen=True)
