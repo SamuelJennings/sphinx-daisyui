@@ -53,6 +53,16 @@ the templates the result as `daisy.page_toc`, with `daisy.page_toc_count` and
 `aria-current="location"` and its entries with `daisy-toc-on-path`, which shows the deeper
 headings of that section.
 
+`LazyMenu` in `sphinx_daisyui.navigation` wraps the site menu as `daisy.navigation`: it is drawn the
+first time a template prints or tests it, once, so a page whose sidebars leave `sidebar-nav` out
+never builds it.
+
+`secondary_items` in `sphinx_daisyui.events` picks a page's secondary sidebar components. Given a
+dictionary, it reads the page patterns as Sphinx reads `html_sidebars`, and it turns each list into
+template names with `component_names` in `sphinx_daisyui.options`. `in_a_sidebar` swaps
+`navbar-nav.html` for `sections-menu.html` in a sidebar's list, so one template draws the header
+links down the drawer and any sidebar.
+
 `is_index_page` in `sphinx_daisyui.events` tells the search page, the domain indexes and the
 general indexes from other pages by the template Sphinx renders them with. They have no headings
 of their own, so `add_page_context` gives them an empty secondary sidebar and no contents.
@@ -104,3 +114,26 @@ each entry whose icon is not bundled.
 `daisy.sources`: the page's edit and view addresses and the address of Sphinx's copy of its
 source. `SourceHost` holds one host's address forms, and `HOSTS` the three the theme knows.
 `daisy.top_buttons` is the part of `top_of_page_buttons` whose addresses exist.
+
+## Component directives
+
+`sphinx_daisyui.directives` holds the component directives, one module per component of the
+catalogue (`timeline`, `daisylist`, `badge`). `DIRECTIVES` lists the modules, and the package's
+`setup`, called from the theme's own, calls each module's `register`. Adding a component is one
+module with a `register` function and one entry in `DIRECTIVES`, plus its row in the catalogue in
+the page-body reference.
+
+`sphinx_daisyui.directives.base` holds what every component does the same way:
+
+- `ContainerDirective` parses its body and keeps only its parts. It warns, naming the file and
+  line, for anything else, and for an empty container. A subclass sets `part` and builds its node
+  in `container`.
+- `part_of` records which container a part belongs to, so a part written outside one warns and is
+  left out when the page is read.
+- `open_tag` opens a component's outer element with the escape class, so the page-body styles
+  leave it alone.
+- `BODY_CLASS` goes on the element around Sphinx content inside a component (an item's body, a
+  row's parts). `content.css` gives that content its spacing, links and list markers, stopping at
+  any component nested in it.
+- `warn` gives every warning the type `daisyui.directive`, so a site can silence them with
+  `suppress_warnings`.

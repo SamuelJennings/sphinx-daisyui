@@ -76,7 +76,12 @@ class PygmentsStyles:
 
         def block(selector: str) -> str:
             reset = RESET.format(selector=selector)
-            return reset + str(formatter.get_style_defs(selector)) + "\n"
+            # Pygments leaves its line-number rules without the selector.
+            rules = "\n".join(
+                line if line.startswith(selector) else f"{selector} {line}"
+                for line in str(formatter.get_style_defs(selector)).splitlines()
+            )
+            return reset + rules + "\n"
 
         scheme = block(UNSTYLED)
         indented = "".join(f"  {line}\n" for line in scheme.splitlines())

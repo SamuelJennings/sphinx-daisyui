@@ -33,9 +33,10 @@ of the page on that side.
 
 ## Upper case
 
-An upper-case header, sidebar or footer letter keeps that area in place while the page scrolls.
-`hHh` keeps the header in view. The same holds for `L`, which keeps the
-primary sidebar, and `R`, which keeps the secondary sidebar.
+An upper-case letter in any position an area holds keeps that area in place while the page
+scrolls. `hHh` and `Hhh` both keep the header in view. The same holds for `L`, which keeps the
+primary sidebar wherever it is written, including the corners, and `R`, which keeps the secondary
+sidebar. In the bottom row, `F` keeps the footer.
 
 ## The medium arrangement
 
@@ -100,7 +101,8 @@ any other. The line under the window is the setting to copy into `conf.py`.
 ## Examples
 
 - `hHh LpR lff`: the default. A header above everything that stays in view, both sidebars in
-  place, and a footer under the page and the primary sidebar.
+  place, and a footer under the page and the secondary sidebar, with the primary sidebar running
+  to the bottom of the page.
 - `lHh LpR lff`: the primary sidebar reaches the top-left corner and holds the site's brand.
 - `hHh LpR fff`: the footer runs the full width under both sidebars.
 - `hhh lpr fff`: nothing stays in place while the page scrolls.

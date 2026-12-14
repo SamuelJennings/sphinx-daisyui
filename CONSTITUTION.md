@@ -99,10 +99,13 @@ The compiled stylesheet ships in the wheel and the sdist. Installing or using th
 runs npm, and a site changes the look through daisyUI's CSS variables in its own static files.
 The theme loads nothing from another host: its stylesheet, script and icons are in the package.
 
-### Article XIII — Styles, never new markup to write
-The theme styles the HTML that Sphinx and the extensions it supports already write. It adds no
-directive or role. Raw HTML inside an element with the escape class keeps daisyUI's own look and
-is never restyled by the page-body styles.
+### Article XIII — Styles, and directives only for daisyUI's own components
+The theme styles the HTML that Sphinx and the extensions it supports already write. It adds a
+directive or role only when it draws one of daisyUI's own components that Sphinx and those
+extensions write no markup for, or when the package's maintainers approve it. Such a directive
+draws the component with daisyUI's class names and puts it in an element with the escape class.
+Raw HTML inside an element with the escape class keeps daisyUI's own look and is never restyled
+by the page-body styles.
 
 ### Article XIV — Accessible by default
 Everything the theme adds to a page can be reached and used with the keyboard, carries a visible
@@ -142,4 +145,4 @@ Read at plan and review. Applies to every change.
 
 ---
 
-**Version**: 1.2.0 | **Ratified**: 2026-11-17 | **Last Amended**: 2026-11-17
+**Version**: 1.3.0 | **Ratified**: 2026-11-17 | **Last Amended**: 2026-12-03

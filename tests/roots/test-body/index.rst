@@ -34,6 +34,13 @@ Salt & <pepper>
    * - markup
      - only
 
+.. hlist::
+   :columns: 3
+
+   * one
+   * two
+   * three
+
 Equations
 ---------
 

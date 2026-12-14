@@ -10,6 +10,25 @@ TRUE_WORDS = {"true", "1", "yes", "on"}
 FALSE_WORDS = {"false", "0", "no", "off"}
 
 
+def component_names(value: object) -> list[str]:
+    """Read a list of component names as template names.
+
+    Args:
+        value: The list or tuple a site wrote, with or without ``.html`` on
+            each name.
+
+    Returns:
+        The template file for each name. Anything that is not a list or tuple
+        gives an empty list.
+    """
+    if not isinstance(value, list | tuple):
+        return []
+    names = [str(item).strip() for item in value]
+    return [
+        item if item.endswith(".html") else f"{item}.html" for item in names if item
+    ]
+
+
 class ThemeOptions:
     """The values of a theme's options, with a reader for each form they take.
 
@@ -177,13 +196,7 @@ class ThemeOptions:
             The template file for each name in a list or tuple. A string, or
             anything else that is not a list or tuple, gives an empty list.
         """
-        value = self.values.get(name)
-        if not isinstance(value, list | tuple):
-            return []
-        names = [str(item).strip() for item in value]
-        return [
-            item if item.endswith(".html") else f"{item}.html" for item in names if item
-        ]
+        return component_names(self.values.get(name))
 
     def layout(self) -> LayoutCode:
         """Read the ``layout`` option.
@@ -192,4 +205,5 @@ class ThemeOptions:
             The layout code, or the default when the option is empty. A value
             that is not a layout code raises ``LayoutCodeError``.
         """
-        return LayoutCode.parse(self.text("layout") or None)
+        value = self.values.get("layout")
+        return LayoutCode.parse(None if value == "" else value)

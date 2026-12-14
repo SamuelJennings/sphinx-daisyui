@@ -11,6 +11,10 @@ tables
 lists
 media
 design
+component-directives
+hidden-heading
+wide-page
+two-top-headings
 api
 deeper/index
 ```

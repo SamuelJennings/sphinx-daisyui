@@ -9,6 +9,7 @@ from pathlib import Path
 from sphinx.application import Sphinx
 from sphinx.util.typing import ExtensionMetadata
 
+from . import directives
 from .body import install_translator
 from .events import add_page_context, check_layout
 from .links import check_icon_links
@@ -34,6 +35,7 @@ def setup(app: Sphinx) -> ExtensionMetadata:
     # The theme's text joins Sphinx's own domain, which is the one templates read.
     app.add_message_catalog("sphinx", str(LOCALE_DIR))
     app.add_node(CurrentLink, html=(visit_current_link, depart_current_link))
+    directives.setup(app)
     app.connect("builder-inited", check_layout)
     app.connect("builder-inited", check_modes)
     app.connect("builder-inited", check_icon_links)

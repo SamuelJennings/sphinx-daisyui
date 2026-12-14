@@ -141,3 +141,12 @@ template, and the translation tests share the one test catalogue, because Sphinx
 catalogue it loads in a process.
 
 **ADR:** none — local to how this repository's tests are written.
+
+## D17. A toctree in a page keeps three rules of its own
+
+A toctree in a page is drawn with the site navigation's menu rules. `assets/content.css` still sets
+the line height and colour of its links and the top margin of its toggles, so that a toctree in a
+page reads as body text, as the accepted design draws it. The page-body styles stop at the
+toctree's children rather than at the toctree itself for the same reason.
+
+**ADR:** none — a styling detail of this feature.

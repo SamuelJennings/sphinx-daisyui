@@ -1,0 +1,28 @@
+{#- One of ABlog's collections (a tag, a category, an author, a year, every post, the drafts):
+    its posts as rows, then links to every post and to the tag and category indexes. #}
+{%- extends "page.html" %}
+{%- from "ablog/rows.html" import rows with context %}
+{%- block body %}
+  {%- if header %}
+<p class="daisy-muted mb-1 text-sm">{{ header|e }}</p>
+<h1>{% if collection.href %}<a href="{{ collection.href|e }}">{{ collection|e }}</a>{% else %}{{ collection|e }}{% endif %}</h1>
+  {%- else %}
+<h1>{{ title|e }}</h1>
+  {%- endif %}
+  {%- if collection|length %}
+  {{ rows(collection) }}
+  {%- else %}
+<p>{{ _("No posts yet.") }}</p>
+  {%- endif %}
+  {%- set browse %}
+    {%- for target, label in [(ablog.posts, _("All posts")), (ablog.tags, _("Tags")), (ablog.category, _("Categories"))] %}
+      {%- if target and target.docname != pagename %}
+  <a class="btn btn-sm btn-ghost font-normal" href="{{ pathto(target.docname)|e }}">{{ label }}</a>
+      {%- endif %}
+    {%- endfor %}
+  {%- endset %}
+  {%- if browse|trim %}
+<nav class="daisy-sphinx-escape mt-8 flex flex-wrap gap-2" aria-label="{{ _('Browse the posts')|e }}">{{ browse }}
+</nav>
+  {%- endif %}
+{%- endblock %}

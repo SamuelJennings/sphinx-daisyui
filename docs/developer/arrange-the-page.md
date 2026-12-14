@@ -138,7 +138,9 @@ Both options are described in [Options](../reference/options.md).
 The browser changes the page as the window changes:
 
 - Below 64rem wide, the primary sidebar becomes a drawer. A button in the header opens it, and a
-  link in it, the close button, a press outside it or the Escape key closes it.
+  link in it, the close button, a press outside it or the Escape key closes it. The drawer's head,
+  with the close button and the items moved in from `navbar_end`, stays in view while the rest of
+  the drawer scrolls.
 - From 80rem wide, the secondary sidebar appears beside the page.
 - An area marked with an upper-case letter in the layout code stays in view while the page scrolls,
   and the sticky areas sit below the header, whatever height it has.

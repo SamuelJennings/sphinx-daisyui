@@ -2,7 +2,7 @@
 name = "sphinx-daisyui"
 description = "A Sphinx documentation theme drawn with daisyUI 5 and Tailwind CSS 4, with 35 colour themes in light and dark"
 license = "MIT"
-version = "0.2.0"
+version = "0.4.0"
 readme = "README.md"
 authors = [{ name = "Sam Jennings", email = "samuel.scott.jennings@gmail.com" }]
 requires-python = ">=3.11"
@@ -59,8 +59,11 @@ Changelog = "https://github.com/SamuelJennings/sphinx-daisyui/blob/main/CHANGELO
 
 [dependency-groups]
 dev = [
+    "ablog>=0.11,<0.12",
     "deptry>=0.25.1",
     "mypy>=2.3.1",
+    "myst-parser>=4.0",
+    "playwright>=1.66.0",
     "pre-commit>=4.6.2",
     "pydoclint>=0.10.1",
     "pytest>=9.1.1",
@@ -70,6 +73,7 @@ dev = [
     "types-pygments>=2.17",
 ]
 docs = [
+    "ablog>=0.11,<0.12",
     "myst-parser>=4.0",
     "sphinx-autobuild>=2024.10.3",
     "sphinx-copybutton>=0.5.2",
@@ -121,9 +125,13 @@ include = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = ["--strict-markers", "--strict-config", "-ra"]
+markers = [
+    "e2e: drives the theme's scripts in a browser, and is skipped where none can start",
+    "slow: takes over a second",
+]
 
 [tool.forge.conformance]
-non-mirror-paths = ["tests/test_templates/", "tests/test_docs/"]
+non-mirror-paths = ["tests/test_templates/", "tests/test_docs/", "tests/test_scripts/"]
 
 [tool.coverage.run]
 branch = true

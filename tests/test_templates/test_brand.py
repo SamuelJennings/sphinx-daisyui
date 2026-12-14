@@ -31,7 +31,11 @@ def navbar_wrapper_hidden_on_wide_screens(page: Page) -> bool:
 
 
 def sidebar_head_hidden_on_wide_screens(page: Page) -> bool:
-    head = page.inside("aside").find("div")[1]
+    divs = page.inside("aside").tags
+    start = next(
+        i for i, (_, a) in enumerate(divs) if a.get("class") == "daisy-drawer-head"
+    )
+    head = divs[start + 1][1]
     return WIDE_HIDDEN in (head["class"] or "").split()
 
 

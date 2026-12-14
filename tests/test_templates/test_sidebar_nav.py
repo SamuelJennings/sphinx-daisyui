@@ -164,6 +164,28 @@ class TestNavigationDepth:
         assert "guide/one/two/index.html" not in menu(app).order("href")
 
 
+def maxdepth(depth: int) -> pytest.MarkDecorator:
+    """Build the root whose only toctree asks for one level, with a depth option."""
+    return pytest.mark.sphinx(
+        "html",
+        testroot="maxdepth",
+        freshenv=True,
+        confoverrides={"html_theme_options": {"navigation_depth": depth}},
+    )
+
+
+class TestEveryLevel:
+    @maxdepth(0)
+    def test_zero_lists_every_level_whatever_a_toctree_asks(
+        self, app: SphinxTestApp
+    ) -> None:
+        assert "guide/deep.html" in menu(app).order("href")
+
+    @maxdepth(1)
+    def test_a_depth_of_one_lists_one_level(self, app: SphinxTestApp) -> None:
+        assert "guide/deep.html" not in menu(app).order("href")
+
+
 class TestCollapseNavigation:
     @nav(collapse_navigation=True)
     def test_no_child_lists_are_drawn_off_the_path(self, app: SphinxTestApp) -> None:

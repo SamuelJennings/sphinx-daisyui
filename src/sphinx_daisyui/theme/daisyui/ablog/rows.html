@@ -1,0 +1,33 @@
+{#- The theme's macros for ABlog's lists of posts: one row per post, its title linked with its
+    categories under it, and its date beside it, or under it on a narrow screen. #}
+{%- macro postlink(post) -%}
+  {%- if post.external_link %}{{ post.external_link|e }}{% else %}{{ pathto(post.docname)|e }}{{ anchor(post)|e }}{% endif -%}
+{%- endmacro %}
+
+{%- macro rows(posts) %}
+<ul class="daisy-sphinx-escape list mt-4">
+  {%- for post in posts %}
+  <li class="list-row items-baseline gap-y-1 px-1 py-3">
+    <div class="list-col-grow">
+      <a class="link link-primary link-hover font-semibold" href="{{ postlink(post) }}">{{ post.title|e }}</a>
+      {%- if post.category %}
+      <div class="mt-1 flex flex-wrap gap-1">
+        {%- for coll in post.category %}
+          {%- if coll|length %}
+        <a class="badge badge-ghost badge-sm" href="{{ pathto(coll.docname)|e }}">{{ coll|e }}</a>
+          {%- else %}
+        <span class="badge badge-ghost badge-sm">{{ coll|e }}</span>
+          {%- endif %}
+        {%- endfor %}
+      </div>
+      {%- endif %}
+    </div>
+    {%- if post.published %}
+    <time class="daisy-muted text-sm whitespace-nowrap max-sm:list-col-wrap" datetime="{{ post.date.strftime('%Y-%m-%d') }}">{{ post.date.strftime(ablog.post_date_format)|e }}</time>
+    {%- else %}
+    <span class="daisy-muted text-sm max-sm:list-col-wrap">{{ _("Draft") }}</span>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ul>
+{%- endmacro %}

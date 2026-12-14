@@ -6,6 +6,83 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [v0.4.0] - 2026-12-11
+
+### Added
+
+- A page can drop its secondary sidebar with the file-wide metadata
+  `html_theme.sidebar_secondary.remove: true`. Its text then takes the sidebar's column, and on a
+  screen at least 80rem wide the whole layout sits as one centred block, with the navbar's ends
+  lined up with the sidebars' edges.
+- `secondary_sidebar_items` accepts a dictionary of page name patterns to component lists, read as
+  Sphinx reads `html_sidebars`.
+- `navbar-nav` placed in `html_sidebars`, `primary_sidebar_end` or `secondary_sidebar_items` draws
+  the header links as a menu down the sidebar, with More opening in place. Sidebar names in
+  `html_sidebars` may be written without `.html`.
+- The build warns when the version switcher has a `json_url` and no `version_match`.
+
+### Changed
+
+- On screens at least 80rem wide every page now sits as one centred block.
+- An upper-case letter in any position an area holds keeps it in view, so `Hhh lpr fff` has a
+  sticky header and `Lhh lpr lff` a sticky primary sidebar, as the reference says. The reference
+  describes the default layout's footer as running under the page and the secondary sidebar.
+- The sphinx-design highlight colours mix with the theme's text colour instead of black.
+- The site's menu is built only on a page whose template prints it.
+
+### Fixed
+
+- On this page lists the headings under every top-level heading, leaving out only the title.
+- `navigation_depth` of zero lists every level of the navigation, whatever a toctree's own
+  `:maxdepth:` says.
+- A horizontal list scrolls inside its own region, and its columns stack into one on a phone, so
+  it no longer makes the page scroll sideways.
+- A `layout` that is not text is quoted as written in the build's error.
+- The Pygments line-number rules stay under the selector of the mode they belong to.
+- The heading links of a page with a `contents` list are named for screen readers.
+- In the search dialog, ArrowUp with nothing chosen picks the last result, and typing forgets the
+  chosen result at once, so Enter cannot open a result from the previous words.
+- Version names in the warning banner are written as the file gives them, and a build with no
+  `version_match` shows no banner.
+
+## [v0.3.1] - 2026-12-11
+
+### Fixed
+
+- With `navbar-nav` in `navbar_center`, the sidebar keeps the captions of the current section's
+  toctrees and shows each toctree's pages under its caption. It used to draw them all as one
+  list with no captions.
+- On a narrow screen the navigation drawer scrolls as one list. The Sections list scrolls with the
+  page menu below it, and only the drawer's head, with the close button and the items from
+  `navbar_end`, stays in view.
+- The drawer's Sections list matches the header: the links in the header's menu sit in a
+  collapsible group with the menu's name, open when it holds the current section.
+
+## [v0.3.0] - 2026-12-04
+
+### Added
+
+- A page can hide its heading with the file-wide metadata `html_theme.hide_page_heading: true`
+  and stand a logo or anything else in its place. The heading stays for screen readers, the
+  browser tab, the navigation and links, and the first paragraph after its stand-in is drawn as
+  the page's introduction.
+- The classes `only-light` and `only-dark` show an image or any block in one mode only.
+- Component directives: a page can draw daisyUI's timeline with the `timeline` and
+  `timeline-item` directives, its list with `list` and `list-row`, and its badge with the `badge`
+  role, in reStructuredText or MyST. A timeline item's `:name:` is a label that `{ref}` links to by
+  the item's title. Anything a timeline or list does not hold is left out with a warning.
+- ABlog's generated pages are drawn by the theme with daisyUI's own components: each index
+  opens with links to its groups and each post is a row with its title and date, a post ends
+  with links to the previous and next post, and `ablog/postcard.html` draws a post's date,
+  authors, categories and tags. A site using ABlog needs no templates of its own. ABlog's
+  group pages now list titles only, without each post's excerpt, and its `blog_archive_titles`
+  setting has no effect.
+
+### Fixed
+
+- An image given a width, height or scale, which Sphinx links to its full size, keeps its gap
+  to the blocks around it.
+
 ## [v0.2.0] - 2026-11-22
 
 ### Added

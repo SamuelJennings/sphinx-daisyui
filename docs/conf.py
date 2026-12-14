@@ -29,6 +29,7 @@ extensions = [
     "sphinx.ext.mathjax",
     "sphinx.ext.todo",
     "sphinx.ext.viewcode",
+    "ablog",
 ]
 myst_heading_anchors = 3
 # The kitchen sink links one name into the Python documentation.
@@ -43,6 +44,17 @@ myst_enable_extensions = [
 ]
 todo_include_todos = True
 autodoc_member_order = "bysource"
+
+# The kitchen sink's blog: a handful of ABlog posts, so the pages ABlog writes (tag, category,
+# author and archive pages, and each post's footer) can be checked against the theme.
+blog_path = "integrations/ablog/archive"
+blog_post_pattern = ["integrations/ablog/posts/*"]
+blog_title = "ABlog"
+blog_authors = {"Ada": ("Ada Lovelace", None), "Alan": ("Alan Turing", None)}
+blog_default_author = "Ada"
+post_date_format = "%-d %B %Y"
+post_auto_excerpt = 1
+fontawesome_included = False
 
 html_theme = "daisyui"
 html_title = "sphinx-daisyui"

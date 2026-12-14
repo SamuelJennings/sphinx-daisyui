@@ -35,6 +35,244 @@ The theme styles the markup these extensions write:
 The theme requires neither sphinx-design nor sphinx-copybutton. Their styles apply when a site loads
 them, and a site that does not load them is not changed.
 
+## ABlog
+
+The theme draws the pages [ABlog](https://ablog.readthedocs.io) generates with daisyUI's own
+components. Add `ablog` to `extensions` and write posts; a site adds no templates of its own.
+
+| ABlog template | What the theme draws |
+|---|---|
+| `ablog/catalog.html` | An index (tags, categories, authors, locations, languages, the archive): a row of links to each group, with the number of posts in it, then each group under a heading that links to its own page |
+| `ablog/collection.html` | One group (a tag, a category, an author, a year, every post, the drafts): its posts |
+| `ablog/postnavy.html` | The links to the previous and next post, at the foot of a published post |
+| `ablog/postcard.html` | A post's date, and its authors, locations, languages, categories and tags as badges. Place it in `html_sidebars` or a component list, such as `secondary_sidebar_items` |
+| `ablog/postcard2.html` | The rows of that information, for a template of your own to include in a list |
+
+On the index and group pages each post is one row: its title, linked, its categories under it,
+and its date in muted text beside it, or under it on a narrow screen. A draft says so in place
+of a date. A group page lists titles only, never a post's excerpt, so ABlog's
+`blog_archive_titles` setting has no effect; a site that wants excerpts there writes its own
+`ablog/collection.html`. A group page ends with links to every post and to the tag and category
+indexes.
+
+The theme writes ABlog's feed link and Font Awesome link into the page head, as ABlog does. With
+Font Awesome switched on, the previous and next links and the post information carry its icons.
+A post's Disqus thread appears when both `disqus_shortname` and `blog_baseurl` are set.
+
+To draw one of these yourself, put a template of the same name, such as
+`_templates/ablog/collection.html`, in your `templates_path`. Yours is used in place of the
+theme's. ABlog's postlist, the list its `postlist` directive writes into a page, is not drawn by
+the theme.
+
+The theme does not require ABlog. It sets the `ablog_inject_templates_after_theme` option, which
+ABlog reads to put its own templates after the theme's. Setting that option in
+`html_theme_options` has no effect.
+
+## A page without a secondary sidebar
+
+Set `html_theme.sidebar_secondary.remove` to `true` in the page's file-wide metadata. The page has
+no secondary sidebar, and its text takes the sidebar's column. On a screen at least 80rem wide
+the layout sits as one centred block, as wide as its three columns.
+
+```markdown
+---
+html_theme.sidebar_secondary.remove: true
+---
+
+# A wide page
+```
+
+`true`, `yes`, `on` and `1` remove it; any other value, or none, leaves it. A site can set the
+width of the text column with the custom property `--daisy-sphinx-max-width`.
+
+## A page without a visible heading
+
+A page can stand something else, such as a logo, a figure or a card, where its heading would be.
+Set `html_theme.hide_page_heading` in the page's file-wide metadata, then write what goes in its
+place under the heading. `true`, `yes`, `on` and `1` hide the heading; any other value, or none,
+leaves it shown.
+
+The heading stays in the page. Screen readers announce it, and the browser tab, the navigation,
+the breadcrumbs and links to the page still name the page by it. A link to the top of the page
+still lands. Only its `#` link is left out, so that nothing hidden takes keyboard focus. The first
+paragraph after what stands in for the heading is drawn as the page's introduction, as it is under
+a visible heading.
+
+A page with no heading is unchanged by the setting.
+
+### Light and dark versions
+
+An image, or any block, with the class `only-light` is shown only in light mode, and one with
+`only-dark` only in dark mode. They follow the reader's choice the way the navbar logo does,
+including the system setting when the reader chose neither. Put the two versions one after the
+other and they take the same place on the page.
+
+These classes come with the theme's frame, so the page-body styles used outside the theme (below)
+do not show or hide either version.
+
+A logo in place of the heading, in reStructuredText:
+
+```rst
+:html_theme.hide_page_heading: true
+
+FairDM
+======
+
+.. image:: /_static/fairdm-light.svg
+   :alt: FairDM
+   :class: only-light
+
+.. image:: /_static/fairdm-dark.svg
+   :alt: FairDM
+   :class: only-dark
+
+A framework for research data portals.
+```
+
+In MyST, the metadata is the page's front matter:
+
+````md
+---
+html_theme.hide_page_heading: true
+---
+
+# FairDM
+
+```{image} /_static/fairdm-light.svg
+:alt: FairDM
+:class: only-light
+```
+
+```{image} /_static/fairdm-dark.svg
+:alt: FairDM
+:class: only-dark
+```
+
+A framework for research data portals.
+````
+
+Leave the logo unlinked. A link given with `:target:` does not carry the image's class, so the
+link around the version for the other mode stays in the page: the keyboard stops on it with
+nothing to see or announce, and the version shown sits lower in one mode than in the other.
+
+## Component directives
+
+Some of daisyUI's components have nothing in Sphinx that draws them. The theme gives each of
+those a directive or role named after it, so a page can draw the component in reStructuredText or
+MyST without raw HTML. Each one is drawn with daisyUI's own classes, inside the escape class, so it
+follows the daisyUI theme in use in light and dark. The directives exist whenever a site sets
+`html_theme = "daisyui"`; nothing goes in `extensions`. The
+[kitchen sink](../kitchen-sink/component-directives.md) shows each one.
+
+The directives belong to the HTML builders (`html`, `dirhtml`, `singlehtml`), which load the
+theme. Other builders, such as `linkcheck`, `text`, `gettext`, `latex` and `epub`, do not load
+it, so they report the directives as unknown, and listing `sphinx_daisyui` in `extensions` does
+not make them work there.
+
+| daisyUI component | Written as | Options |
+|---|---|---|
+| [Timeline](https://daisyui.com/components/timeline/) | `timeline` directive holding `timeline-item` directives | timeline: `:compact:`; item: its title (the argument), `:date:`, `:place:`, `:badge:`, `:name:` |
+| [List](https://daisyui.com/components/list/) | `list` directive holding `list-row` directives | none; a row holds its content |
+| [Badge](https://daisyui.com/components/badge/) | `badge` role | its text |
+
+A timeline or list holds only its own parts. Anything else written inside one is left out with a
+warning naming its file and line, and so is a timeline or list with nothing in it, or a
+`timeline-item` or `list-row` written outside one. Comments are left out without a warning.
+
+### Timeline
+
+Events in order along a line, each with a title, an optional date, place and badge, and a body of
+ordinary content. On a wide screen the items alternate sides of the line; with `:compact:`, and
+always on a narrow screen, they sit on one side.
+
+````md
+```{timeline}
+:compact:
+
+:::{timeline-item} Postdoctoral researcher
+:name: postdoc
+:date: 2022 to now
+:place: Potsdam
+:badge: Current
+
+What the work is about, with [a link](https://example.org).
+:::
+
+:::{timeline-item} PhD, Geophysics
+:date: 2018 to 2021
+:place: Adelaide
+:::
+```
+````
+
+```rst
+.. timeline::
+   :compact:
+
+   .. timeline-item:: Postdoctoral researcher
+      :name: postdoc
+      :date: 2022 to now
+      :place: Potsdam
+      :badge: Current
+
+      What the work is about, with `a link <https://example.org>`_.
+
+   .. timeline-item:: PhD, Geophysics
+      :date: 2018 to 2021
+      :place: Adelaide
+```
+
+An item's `:name:` is a label: `` {ref}`postdoc` `` (or `` :ref:`postdoc` ``) links to the item from
+any page and shows its title. Give the item a `:name:` rather than writing a `(label)=` or
+`.. _label:` target before it, because a target inside a timeline is not an item and is left out.
+
+### List
+
+Rows laid out in columns. Each top-level part of a row's content (a paragraph, a list, a
+badge) is one column. The first is as wide as its content, and the second takes the width
+that is left.
+
+````md
+```{list}
+:::{list-row}
+**sphinx-daisyui**
+
+A Sphinx theme drawn with daisyUI.
+
+{badge}`New`
+:::
+
+:::{list-row}
+**daisyUI**
+
+Component classes for Tailwind CSS.
+:::
+```
+````
+
+```rst
+.. list::
+
+   .. list-row::
+
+      **sphinx-daisyui**
+
+      A Sphinx theme drawn with daisyUI.
+
+      :badge:`New`
+
+   .. list-row::
+
+      **daisyUI**
+
+      Component classes for Tailwind CSS.
+```
+
+### Badge
+
+A word or two drawn as a badge inside a line of text: `` {badge}`New` `` in MyST, or
+`` :badge:`New` `` in reStructuredText. A badge with no text draws nothing.
+
 ## Scroll regions
 
 A table or a display equation that is wider than the page scrolls inside its own region, so the
@@ -42,6 +280,8 @@ page never scrolls sideways.
 
 - A table sits in a region named by its caption, or named "Table" when it has none. A table inside
   another table is part of the outer table's region.
+- A horizontal list (`hlist`) sits in a region named "List", like an outermost table. On a screen
+  narrower than 40rem its columns stack into one.
 - A display equation's notation sits in a region named by its number, or named "Equation" when it
   has none. The number stays outside the region, so it does not scroll away from the equation.
 

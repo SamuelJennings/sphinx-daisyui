@@ -2,15 +2,17 @@
 
 import copy
 import inspect
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from functools import cached_property
 from typing import Any
 
 from docutils import nodes
 from markupsafe import Markup
+from sphinx import addnodes
 from sphinx.builders import Builder
 from sphinx.environment import BuildEnvironment
+from sphinx.environment.adapters import toctree as sphinx_toctree
 from sphinx.environment.adapters.toctree import document_toc, global_toctree_for_doc
 from sphinx.locale import get_translation
 from sphinx.writers.html5 import HTML5Translator
@@ -21,11 +23,44 @@ translate = get_translation("sphinx")
 
 # Sphinx 7.4 takes no ``tags``; later versions warn when they are left out.
 TAGS_ACCEPTED = "tags" in inspect.signature(global_toctree_for_doc).parameters
+RESOLVE_TAGS_ACCEPTED = (
+    "tags" in inspect.signature(sphinx_toctree._resolve_toctree).parameters
+)
 EXTERNAL_SCHEMES = ("http://", "https://")
 TOGGLE_HTML = (
     '<button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" '
     'aria-expanded="{expanded}" aria-label="{label}">{icon}</button>'
 )
+
+
+class LazyMenu:
+    """A menu that is drawn the first time a template prints or tests it.
+
+    A page whose templates never print the menu never pays for building it.
+
+    Args:
+        draw: Builds the menu's markup.
+    """
+
+    def __init__(self, draw: Callable[[], Markup]) -> None:
+        self.draw = draw
+
+    @cached_property
+    def markup(self) -> Markup:
+        """The menu's markup, drawn once."""
+        return self.draw()
+
+    def __html__(self) -> str:
+        """Give the markup, so templates print it unescaped."""
+        return str(self.markup)
+
+    def __str__(self) -> str:
+        """Give the markup as text."""
+        return str(self.markup)
+
+    def __bool__(self) -> bool:
+        """Tell whether the menu has anything to draw."""
+        return bool(self.markup)
 
 
 @dataclass(frozen=True)
@@ -356,6 +391,9 @@ class SiteNavigation:
             The menu's markup, empty when the page is in no section or the
             section has no pages below it.
         """
+        captioned = self.captioned_section_menu(show_nav_level)
+        if captioned is not None:
+            return captioned
         for item in self.top_items():
             if "current" not in item["classes"]:
                 continue
@@ -369,6 +407,71 @@ class SiteNavigation:
             # Sphinx wrote the titles and Docutils escaped them when rendering.
             return Markup(self.builder.render_partial(bullets)["fragment"])  # type: ignore[attr-defined]  # noqa: S704
         return Markup()
+
+    def section_doc(self) -> str | None:
+        """Name the top-level page whose section holds the current page.
+
+        Returns:
+            The section page's name, or ``None`` on the root page or a page
+            outside every toctree.
+        """
+        ancestors = list(
+            sphinx_toctree._get_toctree_ancestors(
+                self.env.toctree_includes, self.docname
+            )
+        )
+        if not ancestors:
+            return None
+        top = ancestors[-1]
+        root = self.env.config.root_doc
+        return top if top in self.env.toctree_includes.get(root, []) else None
+
+    def captioned_section_menu(self, show_nav_level: int) -> Markup | None:
+        """Draw the section's own toctrees, each under its caption.
+
+        Sphinx merges the toctrees of a page below the root into one list and
+        drops their captions. A section page whose toctrees carry captions is
+        drawn from those toctrees instead, one labelled group to each.
+
+        Args:
+            show_nav_level: How many levels of entries are open on a page off
+                the current path.
+
+        Returns:
+            The menu's markup, or ``None`` when the section page has no
+            captioned toctree and the merged list is drawn instead.
+        """
+        section = self.section_doc()
+        if section is None or self.builder.name == "singlehtml":
+            return None
+        toctrees = list(self.env.get_doctree(section).findall(addnodes.toctree))
+        if not any(toctree.get("caption") for toctree in toctrees):
+            return None
+        extra = {"tags": self.builder.tags} if RESOLVE_TAGS_ACCEPTED else {}
+        maxdepth = max(self.maxdepth - 1, 0) if self.maxdepth else 0
+        wrapper = nodes.container(classes=["daisy-nav-groups"])
+        for toctree in toctrees:
+            resolved = sphinx_toctree._resolve_toctree(
+                self.env,
+                self.docname,
+                self.builder,
+                toctree,
+                prune=True,
+                maxdepth=maxdepth,
+                titles_only=True,
+                collapse=self.collapse,
+                includehidden=self.includehidden,
+                **extra,
+            )
+            if resolved is not None:
+                wrapper += resolved
+        menu = NavigationMenu(show_nav_level)
+        for bullets in wrapper.findall(nodes.bullet_list):
+            if not menu.decorated(bullets):
+                menu.decorate(bullets)
+        menu.mark_captions(wrapper)
+        # Sphinx wrote the titles and Docutils escaped them when rendering.
+        return Markup(self.builder.render_partial(wrapper)["fragment"])  # type: ignore[attr-defined]  # noqa: S704
 
     def top_items(self) -> list[nodes.list_item]:
         """List the entries at the first level of the toctrees.
@@ -405,16 +508,27 @@ class PageContents:
     def headings(self) -> nodes.bullet_list | None:
         """The list of the page's headings, without the page's own title.
 
+        The first top-level heading is the page's title. Every other top-level
+        heading, which a page may have, is listed beside the headings under it.
+
         Returns:
-            The list under the title, or ``None`` when the page has none.
+            The headings in one list, or ``None`` when the page has none.
         """
         toc = document_toc(self.env, self.docname, self.builder.tags)
-        title = next(toc.findall(nodes.list_item), None)
-        if title is None:
+        top = next(toc.findall(nodes.bullet_list), None)
+        if top is None:
             return None
-        return next(
+        entries = [c for c in top.children if isinstance(c, nodes.list_item)]
+        if not entries:
+            return None
+        title, *others = entries
+        under = next(
             (c for c in title.children if isinstance(c, nodes.bullet_list)), None
         )
+        items = [*(under.children if under is not None else []), *others]
+        if not items:
+            return None
+        return nodes.bullet_list("", *(item.deepcopy() for item in items))
 
     @property
     def count(self) -> int:

@@ -116,9 +116,10 @@
     --daisy-sphinx-code-inserted-bg: color-mix(in oklab, var(--color-success) 12%, var(--color-neutral));
     --daisy-sphinx-code-deleted-bg: color-mix(in oklab, var(--color-error) 12%, var(--color-neutral));
 
-    /* The text: about 75 characters a line however wide the page is.
-       Where the column sits is the layout's job. */
-    max-width: var(--daisy-sphinx-max-width, 46rem);
+    /* The text: about 75 characters a line however wide the page is, wider on
+       a page without the secondary sidebar. Where the column sits is the
+       layout's job. */
+    max-width: var(--daisy-sphinx-max-width, var(--daisy-content-width, 46rem));
     font-size: 1rem;
     line-height: 1.7;
     color: var(--daisy-sphinx-text);
@@ -144,10 +145,12 @@
 
   :scope :where(
       p, ul, ol, dl, pre, blockquote, figure, table, div, aside, section,
-      details, hr, nav, img, h1, h2, h3, h4, h5, h6
+      details, hr, nav, img, h1, h2, h3, h4, h5, h6,
+      a.image-reference:not(:has(> img:is(.align-left, .align-right)))
     ) + :where(
       p, ul, ol, dl, pre, blockquote, figure, table, div, aside, section,
-      details, hr, nav, img, h1, h2, h3, h4, h5, h6
+      details, hr, nav, img, h1, h2, h3, h4, h5, h6,
+      a.image-reference:not(:has(> img:is(.align-left, .align-right)))
     ) {
     margin-top: var(--daisy-sphinx-flow);
   }
@@ -269,8 +272,36 @@
     margin-top: 0.75rem;
   }
 
-  /* The first paragraph under the page title introduces the page. */
-  :scope > section > h1 + p {
+  /* A page that hides its heading (html_theme.hide_page_heading) keeps it for
+     screen readers, the tab and the navigation. Its # link is not displayed, so
+     nothing invisible takes keyboard focus. */
+  :scope.daisy-hide-page-heading > section > h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  :scope.daisy-hide-page-heading > section > h1 .headerlink {
+    display: none;
+  }
+
+  /* A light and a dark version side by side take the same place in either mode.
+     The second takes the flow gap the first had, which is none when the first
+     opens its block or follows a heading. */
+  :scope :is(:is(h1, h2, h3, h4, h5, h6) + *, :first-child):is(.only-light) + .only-dark,
+  :scope :is(:is(h1, h2, h3, h4, h5, h6) + *, :first-child):is(.only-dark) + .only-light {
+    margin-top: 0;
+  }
+
+  /* The first paragraph under the page title introduces the page, and so does
+     the first paragraph under whatever stands in for a hidden title. */
+  :scope > section > h1 + p,
+  :scope.daisy-hide-page-heading > section > h1 ~ p:first-of-type {
     font-size: 1.125rem;
     line-height: 1.65;
     color: var(--daisy-text-muted);
@@ -291,7 +322,8 @@
       font-size: 1.1875rem;
     }
 
-    :scope > section > h1 + p {
+    :scope > section > h1 + p,
+    :scope.daisy-hide-page-heading > section > h1 ~ p:first-of-type {
       font-size: 1.0625rem;
     }
   }
@@ -1208,6 +1240,19 @@
     background: none;
   }
 
+  /* On a narrow screen a horizontal list's columns stack into one. */
+  @media (width < 40rem) {
+    :scope table.hlist,
+    :scope table.hlist tbody,
+    :scope table.hlist tr,
+    :scope table.hlist td {
+      display: block;
+    }
+    :scope table.hlist td {
+      padding-inline-end: 0;
+    }
+  }
+
   /* ------------------------------------------------------------------ */
   /* Pictures and maths                                                  */
   /* ------------------------------------------------------------------ */
@@ -1221,6 +1266,21 @@
   :scope :is(section, div, aside, li, dd, figure) > a > img {
     display: block;
     border-radius: var(--radius-box, 0.5rem);
+  }
+
+  /* Sphinx links an image given a width, height or scale to its full size. The
+     link is a block like the image, so the blocks around it keep their gap. An
+     image floated left or right keeps its inline link. */
+  :scope :is(section, div, aside, li, dd, figure)
+    > a.image-reference:not(:has(> img:is(.align-left, .align-right))) {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  :scope :is(section, div, aside, li, dd, figure) > a.image-reference:has(> img.align-center),
+  :scope figure:is(.align-default, .align-center) > a.image-reference {
+    margin-inline: auto;
   }
 
   :scope figure {
@@ -2019,12 +2079,12 @@ html:root, html[data-theme], html [data-theme] {
   --sd-color-dark: var(--color-neutral);
   --sd-color-black: var(--color-neutral);
   --sd-color-white: var(--color-base-100);
-  --sd-color-primary-highlight: color-mix(in oklab, var(--color-primary) 85%, black);
-  --sd-color-secondary-highlight: color-mix(in oklab, var(--color-secondary) 85%, black);
-  --sd-color-success-highlight: color-mix(in oklab, var(--color-success) 85%, black);
-  --sd-color-info-highlight: color-mix(in oklab, var(--color-info) 85%, black);
-  --sd-color-warning-highlight: color-mix(in oklab, var(--color-warning) 85%, black);
-  --sd-color-danger-highlight: color-mix(in oklab, var(--color-error) 85%, black);
+  --sd-color-primary-highlight: color-mix(in oklab, var(--color-primary) 85%, var(--color-base-content));
+  --sd-color-secondary-highlight: color-mix(in oklab, var(--color-secondary) 85%, var(--color-base-content));
+  --sd-color-success-highlight: color-mix(in oklab, var(--color-success) 85%, var(--color-base-content));
+  --sd-color-info-highlight: color-mix(in oklab, var(--color-info) 85%, var(--color-base-content));
+  --sd-color-warning-highlight: color-mix(in oklab, var(--color-warning) 85%, var(--color-base-content));
+  --sd-color-danger-highlight: color-mix(in oklab, var(--color-error) 85%, var(--color-base-content));
   --sd-color-primary-text: var(--color-primary-content);
   --sd-color-secondary-text: var(--color-secondary-content);
   --sd-color-success-text: var(--color-success-content);
@@ -2059,3 +2119,16 @@ html:root, html[data-theme], html [data-theme] {
 }
 .daisy-sphinx-content .toctree-wrapper .daisy-nav-link:not(.menu-active):hover { color: var(--daisy-sphinx-heading); }
 .daisy-sphinx-content .toctree-wrapper .daisy-nav-toggle { margin-top: 0.3rem; }
+
+/* Component directives (sphinx_daisyui.directives). A component's outer element carries
+   the escape class, so these rules fit the Sphinx content written inside one (the body of
+   a timeline item, the parts of a list row) and stop at any daisyUI component nested in it. */
+@scope (.daisy-directive-body) to (.daisy-sphinx-escape) {
+  :scope > * + * { margin-top: 0.5rem; }
+  a { text-decoration: underline; }
+  ul { list-style: disc; padding-inline-start: 1.25rem; }
+  li { display: list-item; }
+}
+.daisy-timeline li:last-child .daisy-timeline-box { margin-bottom: 0; }
+.daisy-timeline,
+.daisy-directive { margin-block: 1.5rem; }
