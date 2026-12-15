@@ -1,0 +1,43 @@
+# Decisions
+
+## Two levels: a theme option and page front matter
+
+Sam, 2026-12-15, on the prototype. Every page through `page_eyebrow` in `html_theme_options`, one
+page through `eyebrow` in its front matter, which wins.
+
+**ADR:** none. Article X already decides that the theme's options are its own.
+
+## ABlog is not part of this feature
+
+Sam, 2026-12-15. ABlog is an add-on the theme styles, not part of the theme options. The category
+eyebrow follows as a story added to the ABlog pages' specification (#104). Nothing here reads ABlog.
+
+## Front-matter text has no link
+
+Sam, 2026-12-15: "front matter text needs no link for now."
+
+## Self-resolved
+
+Each of these was left open by the issue and the prototype, and was decided while writing the
+specification.
+
+- **The off switch in front matter is `false` or empty, nothing else.** The prototype also read
+  "no", "none" and "off" as off, which would stop a page from naming a series "None". `false` is
+  the word Sam's design uses.
+- **An unknown `page_eyebrow` value warns once and draws none.** Article X: no option value is
+  accepted and ignored. `default_mode` already warns this way. `False` and `"false"` mean none, as
+  the theme's flags read them.
+- **The section is named as the site navigation names it.** The prototype used the section page's
+  title. They differ only where a toctree gives the entry an explicit title, and then the eyebrow
+  should match the sidebar and header links the reader sees beside it.
+- **A page in two sections' toctrees shows the one the navigation places it in**, so the eyebrow
+  and the sidebar agree.
+- **On a hidden heading, the eyebrow's link takes no keyboard focus.** The prototype hides the
+  eyebrow with the title but leaves its link focusable inside the
+  clipped group. FS-008 already takes the heading's own link out so nothing invisible takes focus.
+- **No rule of the README or constitution changes.** The eyebrow is page metadata and a theme
+  option, not a directive; its text is the site's own, so nothing is translated.
+- **The front-matter key stays `eyebrow`**, as agreed on the prototype, rather than moving under
+  the `html_theme.` prefix FS-008 used for `hide_page_heading`.
+- **The success criteria are measured on the documentation site this feature changes**:
+  `docs/conf.py` sets `page_eyebrow = "section"` and the kitchen-sink pages are ported here.
