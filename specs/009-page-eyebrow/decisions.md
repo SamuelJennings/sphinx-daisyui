@@ -41,3 +41,19 @@ specification.
   the `html_theme.` prefix FS-008 used for `hide_page_heading`.
 - **The success criteria are measured on the documentation site this feature changes**:
   `docs/conf.py` sets `page_eyebrow = "section"` and the kitchen-sink pages are ported here.
+
+## The hidden heading's eyebrow is written without its link
+
+A style rule that hid the link would hide its text from screen readers too, so the translator
+writes the section's name as plain text inside the heading group when the page hides its heading.
+The text stays for assistive technology, and nothing invisible takes keyboard focus (FR-009).
+
+**ADR:** none — local to this feature, nothing downstream inherits it.
+
+## The section comes from the navigation code
+
+`SiteNavigation.section` pairs the existing section lookup with the header link of the current
+entry, so the eyebrow names the section as the header and sidebar do and the private Sphinx call
+stays in one place (FR-002, FR-003).
+
+**ADR:** none — local to this feature, nothing downstream inherits it.
