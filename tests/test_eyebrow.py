@@ -92,6 +92,18 @@ class TestMetadata:
         assert found == Eyebrow(text='Fish & <Chips> "quoted"', href="")
 
     @pytest.mark.sphinx("html", testroot="eyebrow", freshenv=True)
+    def test_its_language_is_eyebrow_lang(self, app: SphinxTestApp) -> None:
+        found = eyebrows(
+            app, eyebrow="Fahrkarten", **{"eyebrow-lang": " de "}
+        ).eyebrow()
+
+        assert found == Eyebrow(text="Fahrkarten", href="", lang="de")
+
+    @pytest.mark.sphinx("html", testroot="eyebrow", freshenv=True)
+    def test_without_eyebrow_lang_it_has_no_language(self, app: SphinxTestApp) -> None:
+        assert eyebrows(app, eyebrow="Series").eyebrow().lang == ""
+
+    @pytest.mark.sphinx("html", testroot="eyebrow", freshenv=True)
     @pytest.mark.parametrize(
         "value",
         ["false", "False", "FALSE", "null", "NULL", "", "  ", None, False],

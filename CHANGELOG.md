@@ -6,6 +6,11 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `eyebrow-lang` in a page's front matter names the language of its eyebrow, which then carries
+  that `lang` attribute, so a screen reader pronounces it in that language.
+
 ## [v0.5.0] - 2026-12-15
 
 ### Added

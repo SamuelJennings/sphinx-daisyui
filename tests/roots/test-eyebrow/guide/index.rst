@@ -15,5 +15,6 @@ Guide
    off
    empty
    quoted
+   other-language
    hidden-heading
    two-headings

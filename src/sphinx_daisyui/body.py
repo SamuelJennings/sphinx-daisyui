@@ -286,9 +286,10 @@ class PageBodyTranslator(HTML5Translator):
         if eyebrow.href and not metadata.flag(HIDE_PAGE_HEADING):
             link = self.starttag(nodes.Element(), "a", "", href=eyebrow.href)
             text = f"{link.strip()}{text}</a>"
+        lang = f' lang="{escape(eyebrow.lang)}"' if eyebrow.lang else ""
         self.body.append(
-            f'<hgroup class="daisy-sphinx-title-group"><p class="daisy-sphinx-eyebrow">'
-            f"{text}</p>"
+            f'<hgroup class="daisy-sphinx-title-group"><p class="daisy-sphinx-eyebrow"'
+            f"{lang}>{text}</p>"
         )
 
     def visit_title(self, node: nodes.title) -> None:

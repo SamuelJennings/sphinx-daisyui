@@ -57,6 +57,18 @@ Ten days on the glacier
 
 The text is plain: it is not parsed as Markdown or reStructuredText and it has no link.
 
+When the line is in another language than the page, name it with `eyebrow-lang`, so a screen
+reader pronounces it in that language and the browser hyphenates it by that language's rules:
+
+```md
+---
+eyebrow: Eine Fahrkarte kaufen
+eyebrow-lang: de
+---
+```
+
+The eyebrow's paragraph then carries `lang="de"`.
+
 When a page sets none, `page_eyebrow = "section"` fills it in with the page's section of the
 site, the top-level entry of the site navigation the page sits under, as a link to that entry.
 The front page, the top-level pages and a page in no toctree get none. With ABlog loaded, a

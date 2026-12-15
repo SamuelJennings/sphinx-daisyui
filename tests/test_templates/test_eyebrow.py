@@ -15,7 +15,7 @@ EYEBROW = "daisy-sphinx-eyebrow"
 GROUP = "daisy-sphinx-title-group"
 PARAGRAPH = re.compile(rf'<p class="{EYEBROW}">(.*?)</p>', re.DOTALL)
 GROUPS = re.compile(rf'<hgroup class="{GROUP}">(.*?)</hgroup>', re.DOTALL)
-TEXT_PAGES = {"markdown-text", "rst-text", "quoted"}
+TEXT_PAGES = {"markdown-text", "rst-text", "quoted", "other-language"}
 
 
 def section(value: str) -> pytest.MarkDecorator:
@@ -185,6 +185,12 @@ class TestText:
         assert "Fish &amp; &lt;Chips&gt;" in found
         assert "<a" not in found
         assert "<Chips>" not in found
+
+    @UNSET
+    def test_eyebrow_lang_is_the_paragraph_s_language(self, app: SphinxTestApp) -> None:
+        text = read(app, "guide/other-language")
+
+        assert f'<p class="{EYEBROW}" lang="de">Eine Fahrkarte kaufen</p>' in text
 
     @UNSET
     def test_text_draws_without_the_option(self, app: SphinxTestApp) -> None:

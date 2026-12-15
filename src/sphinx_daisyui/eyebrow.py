@@ -26,10 +26,12 @@ class Eyebrow:
     Attributes:
         text: The words above the title.
         href: The address the words link to, empty for no link.
+        lang: The language of the words, empty for the page's own.
     """
 
     text: str
     href: str
+    lang: str = ""
 
 
 class Eyebrows:
@@ -70,9 +72,9 @@ class Eyebrows:
     def eyebrow(self) -> Eyebrow | None:
         """Give the eyebrow of the page.
 
-        The page's own ``eyebrow`` metadata comes first. Both parsers hand it
-        over as text, so ``false``, ``null`` and an empty value turn the eyebrow
-        off. Next comes the first category of an ABlog post, unless
+        The page's own ``eyebrow`` metadata comes first, in the language
+        ``eyebrow-lang`` names when it is set. Both parsers hand it over as text,
+        so ``false``, ``null`` and an empty value turn the eyebrow off. Next comes the first category of an ABlog post, unless
         ``daisyui_ablog_eyebrow`` is off. Otherwise the section is named when the
         option says so.
 
@@ -85,7 +87,8 @@ class Eyebrows:
             text = "" if value is None else str(value).strip()
             if text.lower() in METADATA_OFF_WORDS or text == "":
                 return None
-            return Eyebrow(text=text, href="")
+            lang = str(metadata.get("eyebrow-lang") or "").strip()
+            return Eyebrow(text=text, href="", lang=lang)
         category = self.category()
         if category is not None:
             return category
