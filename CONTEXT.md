@@ -81,6 +81,15 @@ screen. _Avoid_: local TOC, page TOC, outline.
 Top-level sections of the site shown across the navbar, as in pydata-sphinx-theme, when a site
 places `navbar-nav`. _Avoid_: tabs, top nav.
 
+**Eyebrow**
+The short line above a page's title naming what the page belongs to, written with the title as
+one `hgroup`. A page sets it with `eyebrow` in its front matter, or a site sets it for every page
+with `page_eyebrow`. _Avoid_: kicker, overline, subtitle, breadcrumb.
+
+**Section**
+The top-level entry of the site navigation that a page sits under, which `page_eyebrow = "section"`
+shows as the eyebrow. _Avoid_: category, chapter.
+
 **Page body**
 The HTML Sphinx writes for a page's content. The page-body styles draw it: headings, admonitions,
 code, tables, lists and the markup of the extensions the theme supports. _Avoid_: article content,

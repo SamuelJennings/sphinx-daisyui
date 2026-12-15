@@ -1,4 +1,5 @@
 ---
+eyebrow: false
 html_theme.sidebar_secondary.remove: true
 ---
 

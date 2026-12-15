@@ -85,6 +85,18 @@ one daisyUI theme. The [theme-switcher](components.md) component lets a reader c
   commas, lists those in the order given, each once. An empty value, `False` or `"false"` lists
   none. A name is accepted as given, so a site's own theme can be named.
 
+## Above the page title
+
+### `page_eyebrow`
+
+- **Type:** string
+- **Default:** `""` (none)
+- **Meaning:** What every page shows in its eyebrow, the short line above its title, when its
+  front matter sets none. `"section"` shows the top-level entry of the site navigation the page
+  sits under, linked to it. The front page and the top-level pages show none, as it would repeat
+  their title. `""` and `false` show none. Any other word warns once and shows none. A page's
+  own `eyebrow` front matter wins. See [The eyebrow](page.md#the-eyebrow).
+
 ## Moving between pages
 
 ### `show_prev_next`

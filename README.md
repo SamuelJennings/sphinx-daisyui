@@ -32,6 +32,7 @@ Beta. v0.1.0 is the first release, and options may still change before 1.0. It h
 
 - the page layout, rearranged with the `layout` option and filled from component lists
 - site navigation, breadcrumbs, header links and the On this page list
+- an eyebrow above a page title, set for the whole site or for one page
 - a search dialog, a version switcher, and a light, dark and named-theme picker
 - icon links, and edit and view buttons for GitHub, GitLab and Bitbucket
 - styles for Sphinx's page body and the sphinx-design and sphinx-copybutton markup

@@ -6,6 +6,13 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- A page can show an eyebrow, a short line above its title. Set `eyebrow` in a page's front
+  matter, or in a reStructuredText field at the top of the file, or set the `page_eyebrow` theme
+  option to `section` to show the top-level section of the site navigation the page sits under.
+  `eyebrow: false` turns it off on one page. `--daisy-sphinx-eyebrow` sets its colour.
+
 ## [v0.4.0] - 2026-12-11
 
 ### Added
