@@ -12,9 +12,13 @@ page through `eyebrow` in its front matter, which wins.
 Sam, 2026-12-15. ABlog is an add-on the theme styles, not part of the theme options. The category
 eyebrow follows as a story added to the ABlog pages' specification (#104). Nothing here reads ABlog.
 
+**ADR:** none — scope of this feature only.
+
 ## D3 Front-matter text has no link
 
 Sam, 2026-12-15: "front matter text needs no link for now."
+
+**ADR:** none — local to this feature, and a link can be added later.
 
 ## D4 Self-resolved choices
 
