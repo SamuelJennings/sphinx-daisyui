@@ -13,7 +13,7 @@ from .options import FALSE_WORDS, ThemeOptions
 LOGGER = logging.getLogger(__name__)
 SECTION = "section"
 # MyST hands an empty front-matter value over as the text "null".
-OFF_WORDS = {*FALSE_WORDS, "null", "none"}
+METADATA_OFF_WORDS = {"false", "null"}
 
 
 @dataclass(frozen=True)
@@ -52,7 +52,7 @@ class Eyebrows:
             return ""
         values = theme.get_options(self.builder.config.html_theme_options)
         word = ThemeOptions(values).text("page_eyebrow").strip().lower()
-        return "" if word in OFF_WORDS else word
+        return "" if word in FALSE_WORDS else word
 
     def eyebrow(self) -> Eyebrow | None:
         """Give the eyebrow of the page.
@@ -66,8 +66,9 @@ class Eyebrows:
         """
         metadata = self.builder.env.metadata.get(self.docname, {})
         if "eyebrow" in metadata:
-            text = str(metadata["eyebrow"]).strip()
-            if text.lower() in OFF_WORDS or text == "":
+            value = metadata["eyebrow"]
+            text = "" if value is None else str(value).strip()
+            if text.lower() in METADATA_OFF_WORDS or text == "":
                 return None
             return Eyebrow(text=text, href="")
         if self.mode() == SECTION:

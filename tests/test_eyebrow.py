@@ -92,7 +92,7 @@ class TestMetadata:
     @pytest.mark.sphinx("html", testroot="eyebrow", freshenv=True)
     @pytest.mark.parametrize(
         "value",
-        ["false", "False", "FALSE", "null", "NULL", "None", "", "  ", None, False],
+        ["false", "False", "FALSE", "null", "NULL", "", "  ", None, False],
     )
     def test_an_off_word_or_an_empty_value_is_none(
         self, app: SphinxTestApp, value: Any
@@ -111,3 +111,10 @@ class TestMetadata:
         found = eyebrows(app, eyebrow="Series").eyebrow()
 
         assert found == Eyebrow(text="Series", href="")
+
+    @pytest.mark.sphinx("html", testroot="eyebrow", freshenv=True)
+    @pytest.mark.parametrize("word", ["No", "None", "off", "0"])
+    def test_a_word_that_only_looks_like_off_is_the_text(
+        self, app: SphinxTestApp, word: str
+    ) -> None:
+        assert eyebrows(app, eyebrow=word).eyebrow() == Eyebrow(text=word, href="")
