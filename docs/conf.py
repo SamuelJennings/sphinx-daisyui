@@ -88,6 +88,7 @@ html_theme_options = {
     "secondary_sidebar_items": ["page-toc", "sourcelink"],
     "navigation_with_keys": True,
     "theme_picker": True,
+    "page_eyebrow": "category, section",
     "switcher": {"json_url": "_static/switcher.json", "version_match": "dev"},
 }
 

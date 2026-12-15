@@ -85,6 +85,18 @@ one daisyUI theme. The [theme-switcher](components.md) component lets a reader c
   commas, lists those in the order given, each once. An empty value, `False` or `"false"` lists
   none. A name is accepted as given, so a site's own theme can be named.
 
+## Above the page title
+
+### `page_eyebrow`
+
+- **Type:** string, or a list of strings
+- **Default:** `""` (none)
+- **Meaning:** Where the eyebrow, the short line above a page's title, comes from when the page
+  sets none in its front matter. `"category"` uses an ABlog post's first category and links to
+  its page. `"section"` uses the top-level entry of the site navigation the page sits under and
+  links to it. `"category, section"` tries them in that order, so a blog post shows its
+  category and every other page its section. See [The eyebrow](page.md#the-eyebrow).
+
 ## Moving between pages
 
 ### `show_prev_next`

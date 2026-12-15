@@ -27,6 +27,52 @@ For example, `_static/custom.css` can set the primary sidebar to 16rem:
 html_css_files = ["custom.css"]
 ```
 
+## The eyebrow
+
+A short line above a page's title naming what the page belongs to: its category, its section,
+a series. The page sets it in its front matter:
+
+```md
+---
+eyebrow: Field notes
+---
+
+# Ten days on the glacier
+```
+
+A reStructuredText page sets it in a field at the very top:
+
+```rst
+:eyebrow: Field notes
+
+Ten days on the glacier
+=======================
+```
+
+When a page sets none, the [`page_eyebrow`](options.md#page-eyebrow) option can fill it in
+from the page's ABlog category or its section of the site, as a link. `eyebrow: false` turns it
+off on one page.
+
+The eyebrow and the title are written as one `hgroup`, so a screen reader reads the line as part
+of the heading rather than as a paragraph of the page:
+
+```html
+<hgroup class="daisy-sphinx-title-group">
+  <p class="daisy-sphinx-eyebrow" data-eyebrow-source="section"><a href="index.html">Reference</a></p>
+  <h1>The page</h1>
+</hgroup>
+```
+
+`data-eyebrow-source` is `page`, `category` or `section`. It is drawn small, in capitals, in
+the muted text colour. `--daisy-sphinx-eyebrow` sets its colour, for example the primary
+colour:
+
+```css
+.daisy-sphinx-eyebrow {
+  --daisy-sphinx-eyebrow: var(--color-primary);
+}
+```
+
 ## Attributes on the body
 
 The `<body>` element carries five attributes that the theme's scripts read and a site's scripts
