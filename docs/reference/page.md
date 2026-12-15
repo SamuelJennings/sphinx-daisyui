@@ -59,7 +59,8 @@ The text is plain: it is not parsed as Markdown or reStructuredText and it has n
 
 When a page sets none, `page_eyebrow = "section"` fills it in with the page's section of the
 site, the top-level entry of the site navigation the page sits under, as a link to that entry.
-The front page, the top-level pages and a page in no toctree get none. `eyebrow: false` turns it
+The front page, the top-level pages and a page in no toctree get none. With ABlog loaded, a
+post shows its first category instead, as [its integration describes](../integrations/ablog/index.md#the-category-above-a-posts-title). `eyebrow: false` turns it
 off on one page, whatever the option says, and so does an empty `eyebrow` or the word `null`:
 
 ```md

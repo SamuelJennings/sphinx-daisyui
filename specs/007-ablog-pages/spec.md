@@ -118,6 +118,38 @@ samueljennings.dev's `publish-articles` build.
 
 ---
 
+### User Story 3 - A reader sees which category a post is filed under (Priority: P2)
+
+A reader opens a post and sees its first category above its title, as a link to that category's
+page. A site author who does not want this sets one value in `conf.py`. A post can set its own
+line, or turn the line off, in its front matter, as any page can (spec 009).
+
+**Why this priority**: it helps a reader find related posts, but the archive pages and the rest of
+the blog read fully without it.
+
+**Independent Test**: build a test site with ABlog and posts that have two categories, one
+category and none, a post that sets its own `eyebrow` and a post that sets `eyebrow: false`,
+beside a page that is not a post; build it with `daisyui_ablog_eyebrow` unset and set to `False`,
+and check each page's markup. Build a site that does not load ABlog.
+
+**Acceptance Scenarios**:
+
+1. **Given** a site with ABlog loaded, **When** it builds, **Then** a post with categories has an
+   eyebrow naming its first category, linked to that category's page, above its title.
+2. **Given** a post whose front matter sets `eyebrow` to some text, or to `false`, **When** the
+   site builds, **Then** the post shows that text, or no eyebrow, in place of its category.
+3. **Given** `daisyui_ablog_eyebrow = False` in `conf.py`, **When** the site builds, **Then** no
+   post shows its category, and each post follows the `page_eyebrow` theme option like any other
+   page.
+4. **Given** a post with no category, or a page that is not a post, **When** the site builds,
+   **Then** the page follows the `page_eyebrow` theme option like any other page.
+5. **Given** the pages ABlog writes (the archive, the tag, category and author pages) and the
+   post information, **When** a reader views them, **Then** none shows an eyebrow.
+6. **Given** a site that does not load ABlog, **When** it builds, **Then** it builds as before,
+   and ABlog is never imported.
+
+---
+
 ### Edge Cases
 
 - A post with no date (a draft) shows "Draft" and carries no machine-readable date.
@@ -126,6 +158,7 @@ samueljennings.dev's `publish-articles` build.
 - A very long title wraps within its row.
 - ABlog's Font Awesome icons, when a site switches them on, sit in the previous and next links and
   the post information without breaking their layout.
+- A post with several categories shows only the first, the one ABlog lists first.
 
 ## Requirements *(mandatory)*
 
@@ -168,6 +201,20 @@ samueljennings.dev's `publish-articles` build.
   `_templates/ablog/` and its chip and previous-and-next styles and keep the same pages, links
   and information.
 
+**The category above a post's title (US3)**
+
+- **FR-013**: With ABlog loaded, a post that has a category MUST show its first category as the
+  page's eyebrow (spec 009), linked to that category's page, unless its front matter sets
+  `eyebrow`, which wins on a post as on any page, `eyebrow: false` included.
+- **FR-014**: The `daisyui_ablog_eyebrow` value in `conf.py`, `True` by default, MUST turn this off
+  for every post when it is `False`. Posts then follow the `page_eyebrow` theme option like any
+  other page. It is a value of its own and not a theme option, since it belongs to the ABlog
+  integration.
+- **FR-015**: A post with no category and a page that is not a post MUST follow `page_eyebrow`.
+  The pages ABlog writes from its templates, and the post information, MUST show no eyebrow.
+- **FR-016**: The eyebrow's code MUST work with ABlog absent, and MUST NOT import ABlog unless the
+  site has loaded it (FR-005, FR-011).
+
 ### Key Entities
 
 - **Catalog**: an ABlog page listing every group of one kind (tags, categories, authors,
@@ -187,6 +234,8 @@ samueljennings.dev's `publish-articles` build.
 - **SC-002**: The test site's build with ABlog loaded passes with warnings as errors.
 - **SC-003**: No value from a post or ABlog's configuration reaches a built page unescaped.
 - **SC-004**: Every ABlog page in the test site passes a keyboard and screen-reader walk.
+- **SC-005**: Every post with a category in the test site shows it above its title, as a link that
+  leads to that category's page, and no page ABlog writes from its templates shows one.
 
 ## Clarifications
 
@@ -209,6 +258,14 @@ samueljennings.dev's `publish-articles` build.
   archives, categories and authors sidebars are out of scope.
 - Q: Does ABlog become a dependency? → A: A test and documentation dependency only, as
   sphinx-design is.
+
+### Session 2026-12-15
+
+- Q: Is the category above a post's title a theme option? → A: No (Sam). It belongs to the ABlog
+  integration, so its switch is a value of its own in `conf.py`, `daisyui_ablog_eyebrow`, on by
+  default, and the theme must still work with ABlog absent. It builds on the eyebrow of spec 009
+  rather than adding a second path.
+- Q: Do post cards and listings show it? → A: No. Only the post's own page does.
 
 ## Assumptions
 

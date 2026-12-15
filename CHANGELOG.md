@@ -12,6 +12,9 @@ All notable changes to this project are recorded here. The format follows
   matter, or in a reStructuredText field at the top of the file, or set the `page_eyebrow` theme
   option to `section` to show the top-level section of the site navigation the page sits under.
   `eyebrow: false` turns it off on one page. `--daisy-sphinx-eyebrow` sets its colour.
+- With ABlog loaded, a post shows its first category above its title, linked to the category's
+  page, unless its front matter sets `eyebrow`. Set `daisyui_ablog_eyebrow = False` in `conf.py`
+  to turn this off for every post; posts then follow `page_eyebrow` like any other page.
 
 ## [v0.4.0] - 2026-12-11
 
