@@ -26,6 +26,9 @@ footer_start = ["copyright", "sphinx-version"]
 footer_center = []
 footer_end = ["theme-version"]
 show_prev_next = "true"
+# Fills the line above a page's title when its front matter sets no eyebrow: "category"
+# (an ABlog post's first category), "section" (its top-level navigation entry), or both.
+page_eyebrow = ""
 back_to_top_button = "true"
 navigation_with_keys = "false"
 # The search dialog owns "/", so Sphinx's own listener for it stays off.

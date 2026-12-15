@@ -11,6 +11,7 @@ from sphinx.locale import _, get_translation
 from sphinx.util.math import get_node_equation_number
 from sphinx.writers.html5 import HTML5Translator
 
+from .eyebrow import page_eyebrow
 from .icons import ICONS
 from .navigation import NavigationMenu
 
@@ -243,13 +244,46 @@ class PageBodyTranslator(HTML5Translator):
             if 'class="headerlink"' in link and "aria-label" not in link:
                 title = _("Link to this heading")
                 self.body[index] = self.name_permalink(link, title, node.parent)
+        if node.get("daisy_eyebrow"):
+            self.body.append("</hgroup>\n")
+
+    def is_page_title(self, node: nodes.title) -> bool:
+        """Whether this title is the page's own, the first top-level heading."""
+        if getattr(self, "page_title_seen", False):
+            return False
+        section = node.parent
+        if isinstance(section, nodes.section) and isinstance(section.parent, nodes.document):
+            self.page_title_seen = True
+            return True
+        return False
+
+    def open_eyebrow(self, node: nodes.title) -> None:
+        """Write the eyebrow above the page's title, both inside one ``hgroup``."""
+        docname = getattr(self.builder, "current_docname", None)
+        if not docname or not self.is_page_title(node):
+            return
+        eyebrow = page_eyebrow(self.builder, docname)
+        if eyebrow is None:
+            return
+        node["daisy_eyebrow"] = True
+        text = escape(eyebrow.text)
+        if eyebrow.docname:
+            uri = escape(self.builder.get_relative_uri(docname, eyebrow.docname))
+            text = f'<a href="{uri}">{text}</a>'
+        self.body.append(
+            '<hgroup class="daisy-sphinx-title-group">'
+            f'<p class="daisy-sphinx-eyebrow" data-eyebrow-source="{eyebrow.source}">{text}</p>'
+        )
 
     def visit_title(self, node: nodes.title) -> None:
         """Start an admonition's title with the icon for its kind.
 
+        The page's own title gets its eyebrow first, when it has one.
+
         Args:
             node: The title.
         """
+        self.open_eyebrow(node)
         super().visit_title(node)
         parent = node.parent
         if isinstance(parent, nodes.Admonition) and isinstance(parent, nodes.Element):

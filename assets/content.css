@@ -263,8 +263,44 @@
   }
 
   /* The heading's own bottom margin is the whole gap to what it introduces. */
-  :scope :is(h1, h2, h3, h4, h5, h6) + * {
+  :scope :is(h1, h2, h3, h4, h5, h6, hgroup.daisy-sphinx-title-group) + * {
     margin-top: 0;
+  }
+
+  /* The eyebrow: a short line above the page title naming what the page belongs
+     to, such as its category or section. It and the title are one hgroup. A site
+     recolours it with --daisy-sphinx-eyebrow. */
+  :scope hgroup.daisy-sphinx-title-group {
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
+
+  :scope hgroup.daisy-sphinx-title-group > h1 {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  :scope .daisy-sphinx-eyebrow {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--daisy-sphinx-eyebrow, var(--daisy-text-muted));
+  }
+
+  :scope .daisy-sphinx-eyebrow a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :scope .daisy-sphinx-eyebrow a:hover,
+  :scope .daisy-sphinx-eyebrow a:focus-visible {
+    color: var(--daisy-sphinx-link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   /* A heading straight after another heading sits close to it. */
@@ -275,7 +311,7 @@
   /* A page that hides its heading (html_theme.hide_page_heading) keeps it for
      screen readers, the tab and the navigation. Its # link is not displayed, so
      nothing invisible takes keyboard focus. */
-  :scope.daisy-hide-page-heading > section > h1 {
+  :scope.daisy-hide-page-heading > section > :is(h1, hgroup.daisy-sphinx-title-group) {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -286,7 +322,7 @@
     white-space: nowrap;
   }
 
-  :scope.daisy-hide-page-heading > section > h1 .headerlink {
+  :scope.daisy-hide-page-heading > section > :is(h1, hgroup) .headerlink {
     display: none;
   }
 
@@ -300,8 +336,8 @@
 
   /* The first paragraph under the page title introduces the page, and so does
      the first paragraph under whatever stands in for a hidden title. */
-  :scope > section > h1 + p,
-  :scope.daisy-hide-page-heading > section > h1 ~ p:first-of-type {
+  :scope > section > :is(h1, hgroup.daisy-sphinx-title-group) + p,
+  :scope.daisy-hide-page-heading > section > :is(h1, hgroup.daisy-sphinx-title-group) ~ p:first-of-type {
     font-size: 1.125rem;
     line-height: 1.65;
     color: var(--daisy-text-muted);
@@ -322,8 +358,8 @@
       font-size: 1.1875rem;
     }
 
-    :scope > section > h1 + p,
-    :scope.daisy-hide-page-heading > section > h1 ~ p:first-of-type {
+    :scope > section > :is(h1, hgroup.daisy-sphinx-title-group) + p,
+    :scope.daisy-hide-page-heading > section > :is(h1, hgroup.daisy-sphinx-title-group) ~ p:first-of-type {
       font-size: 1.0625rem;
     }
   }
