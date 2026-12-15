@@ -69,3 +69,15 @@ MyST gives `eyebrow: false` as the text `False` and an empty `eyebrow:` as `null
 The section is the first top-level entry marked current, none when the page is itself a top-level entry; the eyebrow's navigation is built at depth one; the translator decides whether to link; the link is written with `starttag`. `Eyebrow` and `Section` are added to `CONTEXT.md`.
 
 **ADR:** none — local to this feature, nothing downstream inherits it.
+
+## The gap after a title with an eyebrow follows the spec, not the prototype's stylesheet
+
+Two rules that key on a heading directly before a section or a light and dark image pair named only `h1`, so a title with an eyebrow got a 2.5rem gap before a subsection where a plain title gets 1rem. The prototype has the same omission. FR-010 says the spacing after the title is unchanged, so both rules name the heading group too.
+
+**ADR:** none — local to this feature, nothing downstream inherits it.
+
+## An unquoted `No` in Markdown front matter is read by YAML as false
+
+The parser turns the word into a boolean before the theme sees it, so the clarification that a series called "No" can be named holds for the quoted word, `eyebrow: "No"`. The reference says so.
+
+**ADR:** none — local to this feature, nothing downstream inherits it.
