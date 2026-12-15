@@ -2,9 +2,11 @@
 
 import json
 import re
+from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+from ablog.blog import Blog
 from sphinx.testing.util import SphinxTestApp
 
 from test_templates.page import Page
@@ -203,3 +205,44 @@ class TestText:
 
         assert "field-list" not in text
         assert "<h1" in text
+
+
+class TestAblogPosts:
+    @pytest.fixture(autouse=True)
+    def fresh_blog(self) -> Iterator[None]:
+        """Forget the posts of earlier builds: ABlog keeps them for the whole process."""
+        Blog._dict.clear()
+        yield
+        Blog._dict.clear()
+
+    @pytest.mark.sphinx("html", testroot="ablog-eyebrow", freshenv=True)
+    def test_a_post_carries_its_category_as_a_link_in_the_title_group(
+        self, app: SphinxTestApp
+    ) -> None:
+        text = read(app, "posts/categorised")
+
+        group = GROUPS.findall(text)
+        assert len(group) == 1
+        link = re.search(
+            r'<a [^>]*href="([^"]*)"[^>]*>Notes</a>', eyebrows(group[0])[0]
+        )
+        assert link is not None
+        assert link.group(1) == "../blog/category/notes.html"
+        assert group[0].index(EYEBROW) < group[0].index("<h1")
+
+    @pytest.mark.sphinx("html", testroot="ablog-eyebrow", freshenv=True)
+    def test_pages_ablog_writes_carry_no_eyebrow(self, app: SphinxTestApp) -> None:
+        app.build()
+
+        for name in ["blog", "blog/category", "blog/category/notes", "blog/archive"]:
+            text = (Path(app.outdir) / f"{name}.html").read_text(encoding="utf-8")
+            assert EYEBROW not in text
+
+    @pytest.mark.sphinx(
+        "html",
+        testroot="ablog-eyebrow",
+        freshenv=True,
+        confoverrides={"daisyui_ablog_eyebrow": False},
+    )
+    def test_switched_off_a_post_carries_no_eyebrow(self, app: SphinxTestApp) -> None:
+        assert EYEBROW not in read(app, "posts/categorised")

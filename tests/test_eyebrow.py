@@ -1,7 +1,9 @@
 import posixpath
+from collections.abc import Iterator
 from typing import Any
 
 import pytest
+from ablog.blog import Blog
 from sphinx.testing.util import SphinxTestApp
 
 from sphinx_daisyui.eyebrow import Eyebrow, Eyebrows
@@ -118,3 +120,76 @@ class TestMetadata:
         self, app: SphinxTestApp, word: str
     ) -> None:
         assert eyebrows(app, eyebrow=word).eyebrow() == Eyebrow(text=word, href="")
+
+
+@pytest.fixture
+def fresh_blog() -> Iterator[None]:
+    """Forget the posts of earlier builds: ABlog keeps them for the whole process."""
+    Blog._dict.clear()
+    yield
+    Blog._dict.clear()
+
+
+def posts(**overrides: Any) -> pytest.MarkDecorator:
+    return pytest.mark.sphinx(
+        "html", testroot="ablog-eyebrow", freshenv=True, confoverrides=overrides
+    )
+
+
+@pytest.mark.usefixtures("fresh_blog")
+class TestAblogCategory:
+    @posts()
+    def test_a_post_shows_its_first_category_linked_to_its_page(
+        self, app: SphinxTestApp
+    ) -> None:
+        found = eyebrows(app, "posts/categorised").eyebrow()
+
+        assert found is not None
+        assert found.text == "Notes"
+        assert posixpath.normpath(posixpath.join("posts", found.href)) == (
+            "blog/category/notes.html"
+        )
+
+    @posts()
+    def test_a_post_with_no_category_draws_nothing(self, app: SphinxTestApp) -> None:
+        assert eyebrows(app, "posts/plain").eyebrow() is None
+
+    @posts()
+    def test_a_page_that_is_not_a_post_draws_nothing(self, app: SphinxTestApp) -> None:
+        assert eyebrows(app, "about").eyebrow() is None
+
+    @posts()
+    def test_the_posts_own_text_beats_its_category(self, app: SphinxTestApp) -> None:
+        found = eyebrows(app, "posts/categorised", eyebrow="Series").eyebrow()
+
+        assert found == Eyebrow(text="Series", href="")
+
+    @posts()
+    @pytest.mark.parametrize("off", ["false", "null"])
+    def test_an_off_value_beats_the_category(
+        self, app: SphinxTestApp, off: str
+    ) -> None:
+        assert eyebrows(app, "posts/categorised", eyebrow=off).eyebrow() is None
+
+    @posts(daisyui_ablog_eyebrow=False)
+    def test_switched_off_a_post_draws_nothing(self, app: SphinxTestApp) -> None:
+        assert eyebrows(app, "posts/categorised").eyebrow() is None
+
+    @posts(
+        daisyui_ablog_eyebrow=False,
+        html_theme_options={"page_eyebrow": "section"},
+    )
+    def test_switched_off_a_post_follows_the_page_option(
+        self, app: SphinxTestApp
+    ) -> None:
+        found = eyebrows(app, "posts/categorised").eyebrow()
+
+        assert found is not None
+        assert found.text == "Writing"
+
+    @posts(html_theme_options={"page_eyebrow": "section"})
+    def test_the_category_beats_the_page_option(self, app: SphinxTestApp) -> None:
+        found = eyebrows(app, "posts/categorised").eyebrow()
+
+        assert found is not None
+        assert found.text == "Notes"

@@ -2,6 +2,7 @@
 
 from collections.abc import Mapping
 from dataclasses import dataclass
+from importlib import import_module
 from typing import Any
 
 from sphinx.application import Sphinx
@@ -71,7 +72,9 @@ class Eyebrows:
 
         The page's own ``eyebrow`` metadata comes first. Both parsers hand it
         over as text, so ``false``, ``null`` and an empty value turn the eyebrow
-        off. Otherwise the section is named when the option says so.
+        off. Next comes the first category of an ABlog post, unless
+        ``daisyui_ablog_eyebrow`` is off. Otherwise the section is named when the
+        option says so.
 
         Returns:
             The eyebrow, with a link only when it names the section, or ``None``.
@@ -83,9 +86,36 @@ class Eyebrows:
             if text.lower() in METADATA_OFF_WORDS or text == "":
                 return None
             return Eyebrow(text=text, href="")
+        category = self.category()
+        if category is not None:
+            return category
         if self.mode() == SECTION:
             return self.section()
         return None
+
+    def category(self) -> Eyebrow | None:
+        """Name the first category of the ABlog post written on the page.
+
+        Returns:
+            The category's name and address, or ``None`` when ABlog is not
+            loaded, the site turned this off, or the page is no post with a category.
+        """
+        app = self.builder.app
+        if "ablog" not in app.extensions or not app.config.daisyui_ablog_eyebrow:
+            return None
+        # ABlog is the site's own extension, never a requirement of this package, so
+        # it is imported by name and only once the site has loaded it.
+        blog = import_module("ablog.blog").Blog(app)
+        if self.docname not in blog:
+            return None
+        categories = blog[self.docname].category
+        if not categories:
+            return None
+        first = categories[0]
+        return Eyebrow(
+            text=first.name,
+            href=self.builder.get_relative_uri(self.docname, first.docname),
+        )
 
     def section(self) -> Eyebrow | None:
         """Name the top-level section the page belongs to.

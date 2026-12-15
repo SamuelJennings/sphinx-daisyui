@@ -1,0 +1,7 @@
+Writing
+=======
+
+.. toctree::
+   :glob:
+
+   posts/*
