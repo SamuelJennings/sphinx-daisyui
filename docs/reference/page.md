@@ -60,13 +60,16 @@ The text is plain: it is not parsed as Markdown or reStructuredText and it has n
 When a page sets none, `page_eyebrow = "section"` fills it in with the page's section of the
 site, the top-level entry of the site navigation the page sits under, as a link to that entry.
 The front page, the top-level pages and a page in no toctree get none. `eyebrow: false` turns it
-off on one page, whatever the option says, and so does an empty `eyebrow`:
+off on one page, whatever the option says, and so does an empty `eyebrow` or the word `null`:
 
 ```md
 ---
 eyebrow: false
 ---
 ```
+
+YAML reads an unquoted `No`, `Off` or `Yes` as a true or false value, so quote a line that is
+one of those words: `eyebrow: "No"`.
 
 The eyebrow and the title are written as one `hgroup`, so a screen reader reads the line as part
 of the heading rather than as a paragraph of the page:
@@ -80,7 +83,7 @@ of the heading rather than as a paragraph of the page:
 
 A page without an eyebrow keeps its plain `h1`. A page that
 [hides its heading](page-body.md#a-page-without-a-visible-heading) keeps the eyebrow's text for screen
-readers and the tab, but the text has no link, so nothing invisible takes keyboard focus.
+readers, but the text has no link, so nothing invisible takes keyboard focus.
 
 The eyebrow is drawn small, in capitals, in the muted text colour. The custom property
 `--daisy-sphinx-eyebrow` sets its colour, for example the primary colour:

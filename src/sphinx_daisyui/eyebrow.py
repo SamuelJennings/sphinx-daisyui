@@ -1,6 +1,8 @@
 """The eyebrow: a short line above a page's title naming what it belongs to."""
 
+from collections.abc import Mapping
 from dataclasses import dataclass
+from typing import Any
 
 from sphinx.application import Sphinx
 from sphinx.builders import Builder
@@ -8,7 +10,7 @@ from sphinx.builders.html import StandaloneHTMLBuilder
 from sphinx.util import logging
 
 from .navigation import SiteNavigation
-from .options import FALSE_WORDS, ThemeOptions
+from .options import ThemeOptions
 
 LOGGER = logging.getLogger(__name__)
 SECTION = "section"
@@ -41,18 +43,28 @@ class Eyebrows:
         self.builder = builder
         self.docname = docname
 
-    def mode(self) -> str:
-        """Read the ``page_eyebrow`` theme option.
+    @staticmethod
+    def read_mode(values: Mapping[str, Any]) -> str:
+        """Read the ``page_eyebrow`` theme option from a set of option values.
+
+        Args:
+            values: The theme's option values by name.
 
         Returns:
             The option in lower case, empty for none; ``"false"`` is empty.
         """
-        theme = getattr(self.builder, "theme", None)
-        if theme is None:
-            return ""
-        values = theme.get_options(self.builder.config.html_theme_options)
         word = ThemeOptions(values).text("page_eyebrow").strip().lower()
-        return "" if word in FALSE_WORDS else word
+        return "" if word == "false" else word
+
+    def mode(self) -> str:
+        """Read the page's ``page_eyebrow`` option from the template context.
+
+        Returns:
+            The option in lower case, empty for none.
+        """
+        return self.read_mode(
+            ThemeOptions.from_context(getattr(self.builder, "globalcontext", {})).values
+        )
 
     def eyebrow(self) -> Eyebrow | None:
         """Give the eyebrow of the page.
@@ -105,7 +117,8 @@ def check_eyebrow(app: Sphinx) -> None:
         return
     if app.config.html_theme != "daisyui":
         return
-    word = Eyebrows(builder, "").mode()
+    values = builder.theme.get_options(app.config.html_theme_options)
+    word = Eyebrows.read_mode(values)
     if word and word != SECTION:
         LOGGER.warning(
             "The theme option page_eyebrow is %r. Use %s, or leave it empty for "

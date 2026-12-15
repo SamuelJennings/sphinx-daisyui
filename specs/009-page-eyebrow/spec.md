@@ -208,8 +208,9 @@ structure.
 ### Session 2026-12-15
 
 - Q: Which front-matter values turn the eyebrow off on a page? → A: `false`, as a boolean or the
-  word in any case, and an empty value. Every other value is text to show, so a series called "No"
-  or "None" can still be named. Integrated into FR-005.
+  word in any case, and an empty value. Every other value is text to show, so a series called "None"
+  can still be named, and one called "No" can be named when it is quoted, since YAML reads an
+  unquoted `No` as false. Integrated into FR-005.
 - Q: What does a `page_eyebrow` value the theme does not know do? → A: The build warns once and
   draws no eyebrow from the option, as `default_mode` does for an unknown mode. `False` and
   `"false"` mean none, as the theme's other options read them. Integrated into FR-001.

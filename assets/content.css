@@ -304,7 +304,7 @@
   }
 
   /* A heading straight after another heading sits close to it. */
-  :scope :is(h1, h2, h3, h4, h5) + section > :is(h2, h3, h4, h5, h6):first-child {
+  :scope :is(h1, h2, h3, h4, h5, hgroup.daisy-sphinx-title-group) + section > :is(h2, h3, h4, h5, h6):first-child {
     margin-top: 0.75rem;
   }
 
@@ -329,8 +329,8 @@
   /* A light and a dark version side by side take the same place in either mode.
      The second takes the flow gap the first had, which is none when the first
      opens its block or follows a heading. */
-  :scope :is(:is(h1, h2, h3, h4, h5, h6) + *, :first-child):is(.only-light) + .only-dark,
-  :scope :is(:is(h1, h2, h3, h4, h5, h6) + *, :first-child):is(.only-dark) + .only-light {
+  :scope :is(:is(h1, h2, h3, h4, h5, h6, hgroup.daisy-sphinx-title-group) + *, :first-child):is(.only-light) + .only-dark,
+  :scope :is(:is(h1, h2, h3, h4, h5, h6, hgroup.daisy-sphinx-title-group) + *, :first-child):is(.only-dark) + .only-light {
     margin-top: 0;
   }
 

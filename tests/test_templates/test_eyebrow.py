@@ -13,7 +13,7 @@ EYEBROW = "daisy-sphinx-eyebrow"
 GROUP = "daisy-sphinx-title-group"
 PARAGRAPH = re.compile(rf'<p class="{EYEBROW}">(.*?)</p>', re.DOTALL)
 GROUPS = re.compile(rf'<hgroup class="{GROUP}">(.*?)</hgroup>', re.DOTALL)
-TEXT_PAGES = {"markdown-text", "rst-text"}
+TEXT_PAGES = {"markdown-text", "rst-text", "quoted"}
 
 
 def section(value: str) -> pytest.MarkDecorator:
@@ -138,13 +138,15 @@ class TestSection:
         )
         plain.build()
         title = re.compile(r"<title>.*?</title>", re.DOTALL)
-        nav = re.compile(r"<nav[^>]*daisy-sphinx-nav.*?</nav>", re.DOTALL)
+        nav = re.compile(r"<nav\b.*?</nav>", re.DOTALL)
 
         for name in ["guide/page", "guide/deep/page", "reference/item", "index"]:
             with_eyebrow = (Path(app.outdir) / f"{name}.html").read_text("utf-8")
             without = (Path(plain.outdir) / f"{name}.html").read_text("utf-8")
             assert title.findall(with_eyebrow) == title.findall(without)
-            assert nav.findall(with_eyebrow) == nav.findall(without)
+            navs = nav.findall(without)
+            assert navs
+            assert nav.findall(with_eyebrow) == navs
         assert (Path(app.outdir) / "searchindex.js").read_bytes() == (
             Path(plain.outdir) / "searchindex.js"
         ).read_bytes()
@@ -165,6 +167,12 @@ class TestSection:
 
 
 class TestText:
+    @SECTION
+    def test_a_quoted_word_that_looks_like_off_is_the_text(
+        self, app: SphinxTestApp
+    ) -> None:
+        assert eyebrows(read(app, "guide/quoted")) == ["No"]
+
     @SECTION
     @pytest.mark.parametrize("name", ["guide/markdown-text", "guide/rst-text"])
     def test_text_is_escaped_and_not_linked(

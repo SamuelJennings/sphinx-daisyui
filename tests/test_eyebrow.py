@@ -56,13 +56,13 @@ class TestMode:
     ) -> None:
         assert eyebrows(app, "orphan").eyebrow() is None
 
-    @pytest.mark.parametrize("value", [option("sectoin")])
+    @pytest.mark.parametrize("value", [option("sectoin"), option("off")])
     def test_an_unknown_word_draws_nothing(
         self, app: SphinxTestApp, value: str
     ) -> None:
         assert eyebrows(app).eyebrow() is None
 
-    @pytest.mark.parametrize("value", [option("sectoin")])
+    @pytest.mark.parametrize("value", [option("sectoin"), option("off")])
     def test_an_unknown_word_warns_once_naming_the_option(
         self, app: SphinxTestApp, value: str
     ) -> None:

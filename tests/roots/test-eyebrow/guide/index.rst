@@ -14,5 +14,6 @@ Guide
    rst-text
    off
    empty
+   quoted
    hidden-heading
    two-headings

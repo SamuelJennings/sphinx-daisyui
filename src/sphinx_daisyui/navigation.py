@@ -376,6 +376,18 @@ class SiteNavigation:
                 current="current" in item["classes"],
                 external=False,
             )
+            for item, link in self.top_entries()
+        ]
+
+    def top_entries(self) -> list[tuple[nodes.list_item, nodes.reference]]:
+        """Pair each first-level entry with its link.
+
+        Returns:
+            The entry and the first link in it, in order; an entry with no
+            link is left out.
+        """
+        return [
+            (item, link)
             for item in self.top_items()
             if (link := next(item.findall(nodes.reference), None)) is not None
         ]
@@ -387,11 +399,7 @@ class SiteNavigation:
             The section's header link, or ``None`` when the page is the page of
             a section, the root page, or in no toctree.
         """
-        entries = [
-            (item, link)
-            for item in self.top_items()
-            if (link := next(item.findall(nodes.reference), None)) is not None
-        ]
+        entries = self.top_entries()
         if any("current" in link["classes"] for _, link in entries):
             return None
         for item, link in entries:
