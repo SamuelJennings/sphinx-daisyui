@@ -74,7 +74,8 @@ class Eyebrows:
 
         The page's own ``eyebrow`` metadata comes first, in the language
         ``eyebrow-lang`` names when it is set. Both parsers hand it over as text,
-        so ``false``, ``null`` and an empty value turn the eyebrow off. Next comes the first category of an ABlog post, unless
+        so ``false``, ``null`` and an empty value turn the eyebrow off. Next
+        comes the first category of an ABlog post, unless
         ``daisyui_ablog_eyebrow`` is off. Otherwise the section is named when the
         option says so.
 
