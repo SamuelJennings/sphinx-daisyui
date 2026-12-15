@@ -380,6 +380,30 @@ class SiteNavigation:
             if (link := next(item.findall(nodes.reference), None)) is not None
         ]
 
+    def section(self) -> HeaderLink | None:
+        """Name the top-level section the current page belongs to.
+
+        Returns:
+            The section's header link, or ``None`` when the page is the page of
+            a section, the root page, or in no toctree.
+        """
+        entries = [
+            (item, link)
+            for item in self.top_items()
+            if (link := next(item.findall(nodes.reference), None)) is not None
+        ]
+        if any("current" in link["classes"] for _, link in entries):
+            return None
+        for item, link in entries:
+            if "current" in item["classes"]:
+                return HeaderLink(
+                    title=link.astext(),
+                    href=str(link.get("refuri") or "#"),
+                    current=True,
+                    external=False,
+                )
+        return None
+
     def section_menu(self, show_nav_level: int) -> Markup:
         """Draw the pages of the current top-level section as the menu.
 

@@ -524,6 +524,40 @@ class TestTopLevel:
         assert navigation(app).top_level() == []
 
 
+EYEBROW = pytest.mark.sphinx("html", testroot="eyebrow", freshenv=True)
+
+
+class TestSection:
+    @staticmethod
+    def section(app: SphinxTestApp, docname: str) -> HeaderLink | None:
+        return navigation(app, docname, maxdepth=1).section()
+
+    @EYEBROW
+    @pytest.mark.parametrize("docname", ["guide/page", "guide/deep/page"])
+    def test_a_page_in_a_section_gives_the_sections_header_link(
+        self, app: SphinxTestApp, docname: str
+    ) -> None:
+        link = self.section(app, docname)
+
+        assert link is not None
+        assert link.title == "Guide"
+        assert resolved(docname, [link.href]) == ["guide/index.html"]
+
+    @EYEBROW
+    def test_an_explicit_toctree_title_is_the_name(self, app: SphinxTestApp) -> None:
+        link = self.section(app, "reference/item")
+
+        assert link is not None
+        assert link.title == "Reference manual"
+
+    @EYEBROW
+    @pytest.mark.parametrize("docname", ["index", "top", "orphan", "guide/index"])
+    def test_a_page_outside_every_section_gives_none(
+        self, app: SphinxTestApp, docname: str
+    ) -> None:
+        assert self.section(app, docname) is None
+
+
 class TestSectionMenu:
     @SECTIONS
     def test_the_menu_holds_the_pages_of_the_current_section_only(
