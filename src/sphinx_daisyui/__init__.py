@@ -12,6 +12,7 @@ from sphinx.util.typing import ExtensionMetadata
 from . import directives
 from .body import install_translator
 from .events import add_page_context, check_layout
+from .eyebrow import check_eyebrow
 from .links import check_icon_links
 from .modes import check_modes
 from .navigation import CurrentLink, depart_current_link, visit_current_link
@@ -38,6 +39,7 @@ def setup(app: Sphinx) -> ExtensionMetadata:
     directives.setup(app)
     app.connect("builder-inited", check_layout)
     app.connect("builder-inited", check_modes)
+    app.connect("builder-inited", check_eyebrow)
     app.connect("builder-inited", check_icon_links)
     app.connect("builder-inited", install_translator)
     app.connect("builder-inited", write_pygments_styles)

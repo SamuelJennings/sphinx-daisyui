@@ -52,6 +52,7 @@ pygments_dark_style = ""
 light_theme = "light"
 dark_theme = "dark"
 default_mode = "auto"
+page_eyebrow = ""
 theme_picker = ""
 # Read by ABlog, not by the theme: ABlog puts its templates after the theme's, so the theme's
 # own ABlog templates draw the blog. Setting it in a site's options has no effect.
