@@ -33,10 +33,7 @@ Checked on 2026-12-15 against `main` (`6faa9ee`) and the prototype's documentati
   public function for a page's ancestors in the toctrees. `SiteNavigation.section_doc` already
   calls the private `_get_toctree_ancestors` and is the one place that does. The eyebrow asks
   `SiteNavigation` for the section instead, so the private call stays where it is. `section_doc`
-  returns the section only when it is listed in the root page's toctree, so it answers the same
-  pages as the prototype for every page the site navigation shows, and returns `None` for a page
-  whose ancestor chain ends outside the root's own toctree, where the prototype would have named a
-  top ancestor the header does not list. The name comes from the header link of the entry marked
+  is not used: the eyebrow reads the first top-level entry marked current in the navigation, which is the entry the sidebar draws, so the two agree. The name comes from the header link of the entry marked
   current, which is the text of the entry as the navigation writes it, so an explicit toctree title
   wins. `env.titles` would give the page's own title.
 - **(b) A class — adopted.** `Eyebrows` in `eyebrow.py` holds the option, the metadata reader and
@@ -66,4 +63,5 @@ Checked on 2026-12-15 against `main` (`6faa9ee`) and the prototype's documentati
 - Escaping text: `html.escape`, as `body.py` already does.
 - Reading a page's hide-heading flag: `ThemeOptions(meta).flag("html_theme.hide_page_heading")` in
   `events.py`. Reused by the translator.
+- The `Eyebrow` record and `is_page_title`: new code, nothing in the repo or Sphinx holds them.
 - The eyebrow's markup and styles: new code, ported from the prototype.

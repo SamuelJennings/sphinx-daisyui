@@ -57,3 +57,15 @@ entry, so the eyebrow names the section as the header and sidebar do and the pri
 stays in one place (FR-002, FR-003).
 
 **ADR:** none — local to this feature, nothing downstream inherits it.
+
+## Front-matter off words are read as text
+
+MyST gives `eyebrow: false` as the text `False` and an empty `eyebrow:` as `null`, so the reader takes `false` and `null` in any case, and an empty value, as off. A page cannot name a series "null". This narrows the spec's "any other value is the eyebrow's text" by one word.
+
+**ADR:** none — local to this feature, nothing downstream inherits it.
+
+## Review notes carried into the build
+
+The section is the first top-level entry marked current, none when the page is itself a top-level entry; the eyebrow's navigation is built at depth one; the translator decides whether to link; the link is written with `starttag`. `Eyebrow` and `Section` are added to `CONTEXT.md`.
+
+**ADR:** none — local to this feature, nothing downstream inherits it.

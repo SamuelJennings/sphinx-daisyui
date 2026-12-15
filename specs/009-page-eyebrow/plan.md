@@ -16,7 +16,7 @@ No new dependency.
 
 ## Constitution check
 
-- **Article V (escaping).** Front-matter text is written with `html.escape`; nothing is interpreted.
+- **Article V (escaping).** Front-matter text is written with `markupsafe.escape`; nothing is interpreted.
 - **Article VI (documented and changelogged).** Reference, README feature list and changelog are tasks.
 - **Article IX (cohesion).** `eyebrow.py` holds one class, `Eyebrows`, not module functions.
 - **Article X (options).** `page_eyebrow` is the theme's own option; an unknown value warns.
@@ -30,7 +30,7 @@ No new dependency.
 
 | Prototype file | Lands as |
 |---|---|
-| `assets/content.css` | The eyebrow's type and colour, the title group's spacing and the four `section > h1` selectors widened to the heading group, copied as they are; one added rule is not needed (the hidden group writes no link, so the `.headerlink` rule widens to `hgroup` only). |
+| `assets/content.css` | The eyebrow's type and colour, the title group's spacing and the four `section > h1` selectors widened to the heading group, copied as they are; the `section > h1 .headerlink` rule widens to `section > :is(h1, hgroup) .headerlink`. |
 | `src/sphinx_daisyui/body.py` | `open_eyebrow`, `is_page_title` and the closing `</hgroup>` in `depart_title`. `page_title_seen` becomes a class attribute. The link is left out when the page's heading is hidden. |
 | `src/sphinx_daisyui/eyebrow.py` | Rebuilt as the class `Eyebrows`, without the ABlog source and without the private Sphinx import. |
 | `theme.toml` | `page_eyebrow = ""`. |
@@ -44,19 +44,23 @@ No new dependency.
 - `mode()` reads `theme_page_eyebrow` through `ThemeOptions.text` on the builder's theme options
   (`builder.theme.get_options(config.html_theme_options)`), lower-cased: `""` and `"false"` mean none,
   `"section"` the section, anything else is unknown.
-- `eyebrow(linked)` returns the page's eyebrow: the page's `eyebrow` metadata first (`false` as a
-  boolean or word in any case, `None` or empty text gives none; any other value is its text, with no
-  link), then the section when the mode is `section`, else none.
-- `section()` builds `SiteNavigation(env, docname, builder, maxdepth=EVERY_LEVEL, collapse=False,
+- `eyebrow()` returns the page's eyebrow: the page's `eyebrow` metadata first, then the section when
+  the mode is `section`, else none. Both parsers hand the value over as text: MyST gives `False` as
+  `'False'` and an empty YAML value as `'null'`, reStructuredText gives the field's text. The reader
+  therefore takes `false`, `null` (any case), `None` and an empty value as off. A page that must
+  name a series "null" cannot, which narrows FR-005 and is recorded in `decisions.md`. The section
+  eyebrow always carries its link; the translator decides whether to write it.
+- `section()` builds `SiteNavigation(env, docname, builder, maxdepth=1, collapse=False,
   includehidden=True)` and returns its `section()`.
 - `check_eyebrow(app)` is the `builder-inited` handler: warn once (type `daisyui`, subtype
   `eyebrow`) naming `page_eyebrow` and `section`, when the mode is unknown.
 
 ### The navigation (`navigation.py`)
 
-`SiteNavigation.section()` returns the `HeaderLink` of the top-level entry marked current when
-`section_doc()` is not `None` and not the page itself, else `None`. Every call to the private
-Sphinx function stays in `section_doc`.
+`SiteNavigation.section()` returns `None` when any top-level entry's own link is the page (the page
+is a section's page), otherwise the first top-level entry marked current, in header order, which is
+the entry `section_menu` draws. The root page and a page in no toctree are current nowhere, so they
+get `None`. It makes no private Sphinx call.
 
 ### The translator (`body.py`)
 
@@ -64,7 +68,7 @@ Sphinx function stays in `section_doc`.
 current document and `is_page_title(node)` (the first title whose section is a child of the
 document). It asks `Eyebrows` for the eyebrow; when there is one it writes
 `<hgroup class="daisy-sphinx-title-group"><p class="daisy-sphinx-eyebrow">…</p>`, with the text
-escaped and, for a section on a page that does not hide its heading, inside a link to the section.
+escaped (`markupsafe.escape`, as `body.py` imports it) and, for a section on a page that does not hide its heading, inside a link written with `self.starttag` so its address is escaped too.
 It marks the node so `depart_title` closes `</hgroup>`. A page's hidden heading is read from its
 metadata exactly as `events.py` reads it.
 
@@ -86,4 +90,4 @@ a Markdown and a reStructuredText page with their own text, an `eyebrow: false` 
 a hidden-heading page and a page with two top-level headings. Tests build it with the option unset,
 `section` and an unknown word and read each page's markup, the warnings, the page `<title>`, the
 search index and the navigation. A `-b json` build checks the eyebrow reaches the body. A unit test
-covers `SiteNavigation.section`.
+covers `SiteNavigation.section`, including a top-level page also listed under another section. T003 asserts the test site builds with no warnings (SC-005). The page title, navigation and search index are asserted unchanged (FR-011); breadcrumbs, On this page and previous/next read data the translator never touches. FR-003 and FR-013 are code-structure rules checked at review. SC-001 and SC-003 are checked by eye in T006.
