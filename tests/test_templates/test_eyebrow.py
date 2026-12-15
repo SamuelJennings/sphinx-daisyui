@@ -210,7 +210,7 @@ class TestText:
 class TestAblogPosts:
     @pytest.fixture(autouse=True)
     def fresh_blog(self) -> Iterator[None]:
-        """Forget the posts of earlier builds: ABlog keeps them for the whole process."""
+        """Forget the posts of earlier builds: ABlog keeps them for the process."""
         Blog._dict.clear()
         yield
         Blog._dict.clear()
