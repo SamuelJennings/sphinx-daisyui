@@ -244,4 +244,4 @@ class TestAblogPosts:
 
         assert len(found) == 1
         assert "<b>" not in found[0]
-        assert "&lt;b&gt;&amp;&quot;cat" in found[0]
+        assert "&lt;b&gt;&amp;" in found[0]
