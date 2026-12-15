@@ -64,6 +64,9 @@ To draw one of these yourself, put a template of the same name, such as
 theme's. ABlog's postlist, the list its `postlist` directive writes into a page, is not drawn by
 the theme.
 
+A post also shows its first category above its title, as the page's [eyebrow](page.md#the-eyebrow).
+Set `daisyui_ablog_eyebrow = False` in `conf.py` to turn that off for every post.
+
 The theme does not require ABlog. It sets the `ablog_inject_templates_after_theme` option, which
 ABlog reads to put its own templates after the theme's. Setting that option in
 `html_theme_options` has no effect.
