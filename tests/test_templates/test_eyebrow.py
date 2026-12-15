@@ -238,11 +238,10 @@ class TestAblogPosts:
             text = (Path(app.outdir) / f"{name}.html").read_text(encoding="utf-8")
             assert EYEBROW not in text
 
-    @pytest.mark.sphinx(
-        "html",
-        testroot="ablog-eyebrow",
-        freshenv=True,
-        confoverrides={"daisyui_ablog_eyebrow": False},
-    )
-    def test_switched_off_a_post_carries_no_eyebrow(self, app: SphinxTestApp) -> None:
-        assert EYEBROW not in read(app, "posts/categorised")
+    @pytest.mark.sphinx("html", testroot="ablog-eyebrow", freshenv=True)
+    def test_a_category_is_written_escaped(self, app: SphinxTestApp) -> None:
+        found = eyebrows(read(app, "posts/hostile"))
+
+        assert len(found) == 1
+        assert "<b>" not in found[0]
+        assert "&lt;b&gt;&amp;&quot;cat" in found[0]
