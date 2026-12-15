@@ -6,6 +6,8 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [v0.5.0] - 2026-12-15
+
 ### Added
 
 - A page can show an eyebrow, a short line above its title. Set `eyebrow` in a page's front
