@@ -9,21 +9,24 @@ One new way for a site author to work: **show what a page belongs to above its t
 
 Stories:
 
-1. An author sets `eyebrow: <text>` in a page's front matter (`:eyebrow:` as the first field of a
-   reStructuredText page) and the text shows above the title.
-2. A site sets `page_eyebrow = "category"` and every ABlog post shows its first category above its
-   title, linked to the category's page.
-3. A site sets `page_eyebrow = "section"` and every page shows the top-level entry of the site
-   navigation it sits under, linked to it. The front page and the top-level pages show none.
-4. Both, `"category, section"`, tried in that order.
-5. An author turns it off on one page with `eyebrow: false`.
-6. A site recolours it with `--daisy-sphinx-eyebrow`.
+1. A site sets `page_eyebrow = "section"` in `html_theme_options` and every page shows the
+   top-level entry of the site navigation it sits under, linked to it. The front page and the
+   top-level pages show none. `""` (the default) shows none.
+2. An author sets `eyebrow: <text>` in a page's front matter (YAML front matter on a Markdown
+   page, `:eyebrow:` as the first field of a reStructuredText page). It wins over the option.
+3. An author turns it off on one page with `eyebrow: false`.
+4. A site recolours it with `--daisy-sphinx-eyebrow`.
+
+The ABlog integration, separate from the theme options: with ABlog loaded, a post shows its first
+category, linked, unless its front matter sets `eyebrow`. `daisyui_ablog_eyebrow = False` in
+`conf.py` turns that off for every post, and posts then follow `page_eyebrow` like any page.
 
 Screens, on the dev server's docs build (port 8062), at 390px and 1440px, light and dark:
 
 | Screen | Shows |
 |---|---|
 | `/kitchen-sink/typography.html` | Set in front matter (reStructuredText field), no link |
+| `/kitchen-sink/code.html` | Set in front matter (Markdown), no link |
 | `/kitchen-sink/lists.html` | From the section, linked to Kitchen sink |
 | `/integrations/ablog/posts/layout-codes.html` | From the ABlog category, linked to Guides |
 | `/kitchen-sink/wide-page.html` | Turned off with `eyebrow: false` |
@@ -37,6 +40,8 @@ Screens, on the dev server's docs build (port 8062), at 390px and 1440px, light 
 | `src/sphinx_daisyui/body.py` | `open_eyebrow`, `is_page_title`, and the `</hgroup>` in `depart_title` |
 | `src/sphinx_daisyui/eyebrow.py` | Where the text comes from: front matter, ABlog category, navigation section |
 | `src/sphinx_daisyui/theme/daisyui/theme.toml` | `page_eyebrow = ""` |
+| `src/sphinx_daisyui/__init__.py` | The `daisyui_ablog_eyebrow` config value |
+| `docs/integrations/ablog/index.md` | The ABlog post eyebrow |
 | `docs/reference/page.md`, `docs/reference/options.md` | The reference text |
 
 ## Decisions
@@ -55,8 +60,14 @@ Screens, on the dev server's docs build (port 8062), at 390px and 1440px, light 
 ## Faked or skipped
 
 - No tests.
-- Front matter text cannot be a link.
 - ABlog post cards and listings do not show the eyebrow.
 - `section` uses Sphinx's private `_get_toctree_ancestors`; the build should use the theme's own
   navigation code or a public API.
 - On a page with `hide_page_heading`, the eyebrow is hidden with the title.
+
+## Sam's decisions
+
+- 2026-12-15: Two levels, global in `html_theme_options` and per page in front matter.
+- 2026-12-15: ABlog is an add-on the theme styles, not part of the theme. The category eyebrow
+  lives outside the theme options, in the ABlog integration with its own `conf.py` value.
+- 2026-12-15: Front matter text needs no link for now.

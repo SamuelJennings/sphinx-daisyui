@@ -4,6 +4,17 @@ Posts written with [ABlog](https://ablog.readthedocs.io/), so the pages it write
 against the theme: the <a href="archive/tag.html">tags</a>, <a href="archive/category.html">categories</a>, <a href="archive/author.html">authors</a>
 and the <a href="archive/archive.html">whole archive</a>, and the previous and next links at the foot of each post.
 
+## The eyebrow on a post
+
+A post shows its first category above its title, as a link to the category's page, in the same
+place and style as a page's [eyebrow](../../reference/page.md#the-eyebrow). A post's own
+`eyebrow` in its front matter wins over its category, and `eyebrow: false` turns it off on that
+post. To turn it off on every post, set this in `conf.py`:
+
+```python
+daisyui_ablog_eyebrow = False
+```
+
 ## Latest posts
 
 ```{postlist}

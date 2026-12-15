@@ -36,6 +36,8 @@ def setup(app: Sphinx) -> ExtensionMetadata:
     app.add_message_catalog("sphinx", str(LOCALE_DIR))
     app.add_node(CurrentLink, html=(visit_current_link, depart_current_link))
     directives.setup(app)
+    # Read only when ABlog is loaded: a post shows its category above its title.
+    app.add_config_value("daisyui_ablog_eyebrow", True, "html", bool)
     app.connect("builder-inited", check_layout)
     app.connect("builder-inited", check_modes)
     app.connect("builder-inited", check_icon_links)

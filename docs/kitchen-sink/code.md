@@ -1,3 +1,7 @@
+---
+eyebrow: Examples to copy
+---
+
 # Code
 
 Code blocks sit on daisyUI's neutral colour, as its mockup-code component does, and their

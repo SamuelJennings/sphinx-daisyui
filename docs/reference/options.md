@@ -89,13 +89,12 @@ one daisyUI theme. The [theme-switcher](components.md) component lets a reader c
 
 ### `page_eyebrow`
 
-- **Type:** string, or a list of strings
+- **Type:** string
 - **Default:** `""` (none)
-- **Meaning:** Where the eyebrow, the short line above a page's title, comes from when the page
-  sets none in its front matter. `"category"` uses an ABlog post's first category and links to
-  its page. `"section"` uses the top-level entry of the site navigation the page sits under and
-  links to it. `"category, section"` tries them in that order, so a blog post shows its
-  category and every other page its section. See [The eyebrow](page.md#the-eyebrow).
+- **Meaning:** What every page shows in its eyebrow, the short line above its title, when its
+  front matter sets none. `"section"` shows the top-level entry of the site navigation the page
+  sits under, linked to it. The front page and the top-level pages show none, as it would repeat
+  their title. `""` shows none. See [The eyebrow](page.md#the-eyebrow).
 
 ## Moving between pages
 

@@ -30,7 +30,13 @@ html_css_files = ["custom.css"]
 ## The eyebrow
 
 A short line above a page's title naming what the page belongs to: its category, its section,
-a series. The page sets it in its front matter:
+a series. It is set in two places:
+
+- **For every page**, in `conf.py`, with the [`page_eyebrow`](options.md#page-eyebrow) theme
+  option.
+- **For one page**, in its front matter. This wins over the option.
+
+A Markdown page sets it in the front matter at the top of the file:
 
 ```md
 ---
@@ -40,7 +46,7 @@ eyebrow: Field notes
 # Ten days on the glacier
 ```
 
-A reStructuredText page sets it in a field at the very top:
+A reStructuredText page sets it in a field at the very top, before the title:
 
 ```rst
 :eyebrow: Field notes
@@ -49,9 +55,14 @@ Ten days on the glacier
 =======================
 ```
 
-When a page sets none, the [`page_eyebrow`](options.md#page-eyebrow) option can fill it in
-from the page's ABlog category or its section of the site, as a link. `eyebrow: false` turns it
-off on one page.
+When a page sets none, `page_eyebrow = "section"` fills it in with the page's section of the
+site, as a link. `eyebrow: false` turns it off on one page, whatever the option says:
+
+```md
+---
+eyebrow: false
+---
+```
 
 The eyebrow and the title are written as one `hgroup`, so a screen reader reads the line as part
 of the heading rather than as a paragraph of the page:
@@ -63,7 +74,7 @@ of the heading rather than as a paragraph of the page:
 </hgroup>
 ```
 
-`data-eyebrow-source` is `page`, `category` or `section`. It is drawn small, in capitals, in
+`data-eyebrow-source` is `page` or `section`, and `category` on an [ABlog post](../integrations/ablog/index.md#the-eyebrow-on-a-post). It is drawn small, in capitals, in
 the muted text colour. `--daisy-sphinx-eyebrow` sets its colour, for example the primary
 colour:
 
