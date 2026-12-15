@@ -11,8 +11,11 @@ from sphinx.locale import _, get_translation
 from sphinx.util.math import get_node_equation_number
 from sphinx.writers.html5 import HTML5Translator
 
+from .events import HIDE_PAGE_HEADING
+from .eyebrow import Eyebrows
 from .icons import ICONS
 from .navigation import NavigationMenu
+from .options import ThemeOptions
 
 translate = get_translation("sphinx")
 
@@ -49,9 +52,11 @@ class PageBodyTranslator(HTML5Translator):
 
     Attributes:
         table_depth: How many tables the one being written is inside.
+        page_title_seen: Whether the page's own title has been written.
     """
 
     table_depth = 0
+    page_title_seen = False
 
     def region(self, name: str) -> str:
         """Write the opening tag of a focusable scroll region.
@@ -243,13 +248,58 @@ class PageBodyTranslator(HTML5Translator):
             if 'class="headerlink"' in link and "aria-label" not in link:
                 title = _("Link to this heading")
                 self.body[index] = self.name_permalink(link, title, node.parent)
+        if node.get("daisy_eyebrow"):
+            self.body.append("</hgroup>\n")
+
+    def is_page_title(self, node: nodes.title) -> bool:
+        """Tell whether a title is the page's own, its first top-level heading.
+
+        Args:
+            node: The title.
+
+        Returns:
+            Whether it is, which is true once for each page.
+        """
+        section = node.parent
+        if self.page_title_seen or not isinstance(section, nodes.section):
+            return False
+        if not isinstance(section.parent, nodes.document):
+            return False
+        self.page_title_seen = True
+        return True
+
+    def open_eyebrow(self, node: nodes.title) -> None:
+        """Write the eyebrow above the page's title, both inside one ``hgroup``.
+
+        Args:
+            node: The title, marked so that ``depart_title`` closes the group.
+        """
+        docname = getattr(self.builder, "current_docname", None)
+        if not docname or not self.is_page_title(node):
+            return
+        eyebrow = Eyebrows(self.builder, docname).eyebrow()
+        if eyebrow is None:
+            return
+        node["daisy_eyebrow"] = True
+        text = str(escape(eyebrow.text))
+        metadata = ThemeOptions(self.builder.env.metadata.get(docname, {}))
+        if eyebrow.href and not metadata.flag(HIDE_PAGE_HEADING):
+            link = self.starttag(nodes.Element(), "a", "", href=eyebrow.href)
+            text = f"{link.strip()}{text}</a>"
+        self.body.append(
+            f'<hgroup class="daisy-sphinx-title-group"><p class="daisy-sphinx-eyebrow">'
+            f"{text}</p>"
+        )
 
     def visit_title(self, node: nodes.title) -> None:
         """Start an admonition's title with the icon for its kind.
 
+        The page's own title gets its eyebrow first, when it has one.
+
         Args:
             node: The title.
         """
+        self.open_eyebrow(node)
         super().visit_title(node)
         parent = node.parent
         if isinstance(parent, nodes.Admonition) and isinstance(parent, nodes.Element):

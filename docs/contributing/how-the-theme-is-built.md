@@ -87,6 +87,16 @@ site's `theme_picker = true` offers. `scripts/themes.mjs` writes it from daisyUI
 before the page is drawn and holds the one function that applies a reader's choice.
 `static/scripts/theme-menu.js` wires the theme menu to it.
 
+## The eyebrow
+
+`Eyebrows` in `sphinx_daisyui.eyebrow` works out the eyebrow of one page, as an `Eyebrow` holding
+its text and its address. A page's own `eyebrow` metadata comes first, as plain text without a
+link, and `false`, `null` and an empty value turn it off. Otherwise `page_eyebrow = "section"`
+names the section with `SiteNavigation.section`, the top-level entry the page sits under.
+`check_eyebrow` warns once at the start of the build when `page_eyebrow` is any other word.
+The translator writes the eyebrow and the page's own title, its first top-level heading, as one
+`hgroup`, and writes no link for a page that hides its heading.
+
 ## Search
 
 `SearchSettings` in `sphinx_daisyui.search` reads `search_bar_text`, `disable_search` and
