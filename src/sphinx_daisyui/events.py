@@ -16,6 +16,7 @@ from .icons import ICONS
 from .layout import LayoutCodeError
 from .links import IconLinks, SourceLinks
 from .modes import Modes
+from .groups import group_pages, skip_groups
 from .navigation import HeaderLinks, LazyMenu, PageContents, SiteNavigation
 from .options import ThemeOptions, component_names
 from .search import SearchSettings
@@ -187,6 +188,8 @@ def add_page_context(
     announcement = options.text("announcement").strip()
     is_url = announcement.startswith(("http://", "https://"))
     index_page = is_index_page(templatename)
+    groups = group_pages(app.builder, options.flag("sidebar_index_links", True))
+    skip_groups(app.builder, pagename, context, groups)
     site = SiteNavigation(
         app.env,
         pagename,
@@ -194,6 +197,7 @@ def add_page_context(
         maxdepth=options.number("navigation_depth", 4) or EVERY_LEVEL,
         collapse=options.flag("collapse_navigation"),
         includehidden=options.flag("sidebar_includehidden", True),
+        groups=groups,
     )
     show_nav_level = options.number("show_nav_level", 1)
     sectioned = NAVBAR_NAV in options.components("navbar_center")
