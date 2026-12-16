@@ -190,7 +190,9 @@ closing, in a browser.
 
 ---
 
-### User Story 4 - A site author shows an index page as a group, not a link (Priority: P3)
+### User Story 4 - A site author shows an index page as a group, not a link (Priority: P3) — **delivered**
+
+Delivered in https://github.com/SamuelJennings/sphinx-daisyui/pull/115
 
 Issue: https://github.com/SamuelJennings/sphinx-daisyui/issues/114
 
