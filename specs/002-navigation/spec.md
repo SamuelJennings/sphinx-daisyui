@@ -57,7 +57,8 @@ Check the toggles and the scrolling into view in a browser.
    group of entries under it in the menu.
 3. **Given** an entry with pages under it, **When** a reader activates its toggle, by pointer or
    from the keyboard, **Then** the pages under it are shown or hidden, the toggle reports whether
-   it is open, and the entry itself stays a link to its own page.
+   it is open, and the entry itself stays a link to its own page. The toggle sits inside the end
+   of the entry, so the link and its toggle are highlighted as one row.
 4. **Given** the page being read, **When** it is built, **Then** its entry is marked as the current
    page for sighted and screen-reader readers alike, the entries above it are marked as on its
    path, and every branch on that path starts open.
@@ -165,8 +166,8 @@ closing, in a browser.
    by level, each linking to its heading, and leaves out the page's own title.
 2. **Given** a page with no headings below its title, **When** it is built, **Then** no list and
    no disclosure of the page's headings are drawn.
-3. **Given** a reader scrolling the page, **When** a heading reaches the top of the reading area,
-   **Then** its entry is marked as the one being read, for sighted and screen-reader readers
+3. **Given** a reader scrolling the page, **When** a heading reaches the line a jump to it stops
+   at, below the header, **Then** its entry is marked as the one being read, for sighted and screen-reader readers
    alike, and the mark leaves the entry before it.
 4. **Given** a reader at the foot of the page, **When** the last heading never reaches the top,
    **Then** the last heading's entry is the one marked.
@@ -183,6 +184,50 @@ closing, in a browser.
    it, **Then** its entry is marked like any other.
 9. **Given** Sphinx's search or index page, **When** it is built, **Then** no list of the page's
    headings is drawn.
+10. **Given** a reader who follows an entry in the list, or opens the page at a heading's address,
+    **When** the page has scrolled to that heading, **Then** that heading's entry is the one
+    marked, and scrolling on from there marks the next heading as it reaches the same line.
+
+---
+
+### User Story 4 - A site author shows an index page as a group, not a link (Priority: P3)
+
+Issue: https://github.com/SamuelJennings/sphinx-daisyui/issues/114
+
+A site author whose index pages hold little more than a title and a table of contents shows them
+in the primary sidebar as groups: an entry that opens and closes the pages under it wherever it is
+clicked, and leads nowhere. They switch it on for the whole site with `sidebar_index_links`, or
+for one page in its front matter with `sidebar_link`. The pages are still built, and a link to one
+still opens it.
+
+**Why this priority**: many sites have index pages a reader has no reason to open, and a sidebar
+link to one is a click that leads nowhere useful. Index pages stay links unless the site author
+chooses otherwise, so no site changes on upgrade.
+
+**Independent Test**: build a test site with an index page whose front matter asks to be a group,
+one that asks to stay a link, one that says nothing and a page with nothing below it, with
+`sidebar_index_links` at its default and switched off. Check which entries are groups, their
+state on and below their own page, the previous and next links and the breadcrumbs. Check opening
+and closing a group in a browser.
+
+**Acceptance Scenarios**:
+
+1. **Given** `sidebar_index_links` left at its default and no page's front matter setting
+   `sidebar_link`, **When** a page is built, **Then** every entry with pages under it is a link
+   with a toggle, as US1 describes.
+2. **Given** an index page whose front matter sets `sidebar_link: false`, **When** a page is
+   built, **Then** its entry is one control that opens and closes the pages under it wherever it
+   is clicked, reports whether it is open, and links to no page.
+3. **Given** `sidebar_index_links` switched off, **When** a page is built, **Then** every page
+   with pages under it except the home page is a group, unless its front matter sets
+   `sidebar_link: true`.
+4. **Given** a page with nothing below it whose front matter sets `sidebar_link: false`, **When**
+   a page is built, **Then** its entry stays a link.
+5. **Given** a group, **When** the reader is on its page or a page below it, **Then** the group
+   starts open and is marked as current or on the path, as a link would be.
+6. **Given** a group page, **When** it is built, **Then** it opens at its own address, the
+   previous and next links of the pages around it lead past it, and a breadcrumb for it names it
+   without linking to it.
 
 ---
 
@@ -192,7 +237,7 @@ closing, in a browser.
   lead from the home page to the page.
 - A toctree entry that is a bare address with no title: the menu shows it as Sphinx titles it.
 - A page title long enough to wrap: the entry wraps within the primary sidebar and its toggle stays
-  beside it.
+  at the end of the row.
 - A site built with the `dirhtml` builder: every menu, header and breadcrumb link reaches its page.
 - A site built with a builder that gives no toctree, such as `singlehtml`: the build succeeds.
 - `header_links_before_dropdown` set to zero: every header link is in the menu.
@@ -211,9 +256,10 @@ closing, in a browser.
 - **FR-001**: The theme MUST ship the `sidebar-nav` component, under that one name and named in
   the theme's default `html_sidebars`, that draws the site's toctrees in the primary sidebar as one menu, in
   toctree order, with each toctree's caption labelling its group.
-- **FR-002**: Every menu entry with pages under it MUST carry a toggle beside its link that shows
-  and hides those pages, is reachable and operable from the keyboard, exposes its state to
-  assistive technology and is named for the entry it belongs to. The entry MUST stay a link.
+- **FR-002**: Every menu entry with pages under it MUST carry a toggle inside the end of its row
+  that shows and hides those pages, is reachable and operable from the keyboard, exposes its state
+  to assistive technology and is named for the entry it belongs to. The link and its toggle MUST
+  be highlighted as one row, and the entry MUST stay a link unless US4 makes it a group.
 - **FR-003**: The current page's entry MUST be marked as the current page, including for assistive
   technology, and the entries on its path MUST be marked as on its path and start open.
 - **FR-004**: When a page loads, the current page's entry MUST be scrolled into view inside the
@@ -257,13 +303,27 @@ closing, in a browser.
   its title, nested by level, each linking to its heading, as a named landmark, and draws nothing
   on a page with no such headings.
 - **FR-015**: As the reader scrolls, the entry of the heading being read MUST be marked, including
-  for assistive technology, and at the foot of the page the last heading's entry MUST be marked.
+  for assistive technology, and at the foot of the page the last heading's entry MUST be marked. A
+  heading is being read once it reaches the line a jump to it stops at, worked out from the page's
+  styles, so following an entry marks that entry (US3 scenario 10).
 - **FR-016**: The theme MUST accept `show_toc_level`, a number of heading levels:
   headings down to that level are listed at all times and deeper ones are shown while the reader
   is in the section that holds them. Its default MUST be 2.
 - **FR-017**: When `page-toc` is in `secondary_sidebar_items`, a page with headings MUST also
   carry, on screens with no secondary sidebar, a disclosure above the page body that starts closed,
   holds the same headings, and closes when one of them is followed.
+
+**Index pages as groups (US4)**
+
+- **FR-024**: The theme MUST accept `sidebar_index_links` (default on). Switched off, every page
+  with pages under it in a toctree, except the home page, MUST be drawn in the primary sidebar as
+  a group: one control, operable from the keyboard and exposing its state to assistive
+  technology, that shows and hides the pages under it and links nowhere.
+- **FR-025**: A page's front matter MUST be able to set `sidebar_link`, `true` or `false`, which
+  decides for that page over `sidebar_index_links`. It MUST have no effect on a page with nothing
+  below it.
+- **FR-026**: A group page MUST still be built at its address. The previous and next links MUST
+  lead past it, and a breadcrumb for it MUST name it without a link.
 
 **Across the feature**
 

@@ -6,6 +6,23 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- An index page can be drawn in the sidebar as a group that opens and closes the pages below it
+  wherever it is pressed, instead of as a link. Set the `sidebar_index_links` theme option to
+  `False` for every index page, or `sidebar_link: false` in one page's front matter;
+  `sidebar_link: true` keeps a page a link when the option is off. The page is still built, and
+  previous and next lead past it.
+
+### Changed
+
+- A sidebar entry's toggle sits inside the end of the entry, so the link and its toggle are
+  highlighted as one row.
+
+### Fixed
+
+- Following a link in On this page marks that link's heading, not the one above it.
+
 ## [v0.5.0] - 2026-12-15
 
 ### Added
