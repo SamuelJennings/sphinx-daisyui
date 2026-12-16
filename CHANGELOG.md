@@ -6,6 +6,8 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [v0.6.0] - 2026-12-16
+
 ### Added
 
 - An index page can be drawn in the sidebar as a group that opens and closes the pages below it
