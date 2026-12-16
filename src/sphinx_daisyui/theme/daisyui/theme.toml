@@ -36,6 +36,8 @@ navigation_depth = "4"
 show_nav_level = "1"
 collapse_navigation = "false"
 sidebar_includehidden = "true"
+# Index pages in the sidebar: links with a toggle, or, when false, groups that only open and close.
+sidebar_index_links = "true"
 external_links = []
 icon_links = []
 icon_links_label = ""

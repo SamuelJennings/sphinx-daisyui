@@ -108,6 +108,13 @@ if os.environ.get("DAISY_FOOTER_ICONS"):
         "navbar-icon-links",
     ]
 
+if os.environ.get("DAISY_INDEX_GROUPS"):
+    html_theme_options["sidebar_index_links"] = False
+    html_theme_options["announcement"] = (
+        "This build sets <code>sidebar_index_links = False</code>: every index page in the "
+        "sidebar is a group that opens and closes."
+    )
+
 if os.environ.get("DAISY_SOURCE_SIDEBAR"):
     html_theme_options["secondary_sidebar_items"] = [
         "page-toc",

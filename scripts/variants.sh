@@ -8,4 +8,5 @@ done
 DAISY_NAVBAR_CENTER=navbar-nav build "header-links" &
 DAISY_SOURCE_SIDEBAR=1 build "source-sidebar" &
 DAISY_FOOTER_ICONS=1 build "footer-icons" &
+DAISY_INDEX_GROUPS=1 build "index-groups" &
 wait

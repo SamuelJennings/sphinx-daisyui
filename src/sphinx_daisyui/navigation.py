@@ -31,6 +31,11 @@ TOGGLE_HTML = (
     '<button type="button" class="daisy-nav-toggle btn btn-ghost btn-xs btn-square" '
     'aria-expanded="{expanded}" aria-label="{label}">{icon}</button>'
 )
+GROUP_HTML = (
+    '<button type="button" class="daisy-nav-link daisy-nav-group daisy-nav-toggle{state}" '
+    'aria-expanded="{expanded}"><span class="daisy-nav-group-title">{title}</span>'
+    '<span class="daisy-nav-group-icon">{icon}</span></button>'
+)
 
 
 class LazyMenu:
@@ -162,10 +167,15 @@ class NavigationMenu:
     Args:
         show_nav_level: How many levels of entries are open on a page off the
             current path.
+        group_uris: The addresses, from the page being built, of the index
+            pages drawn as groups that open and close instead of as links.
     """
 
-    def __init__(self, show_nav_level: int) -> None:
+    def __init__(
+        self, show_nav_level: int, group_uris: frozenset[str] = frozenset()
+    ) -> None:
         self.show_nav_level = show_nav_level
+        self.group_uris = group_uris
 
     def decorate(self, bullets: nodes.bullet_list) -> None:
         """Mark a top-level list of entries, and the lists under it.
@@ -224,6 +234,13 @@ class NavigationMenu:
         children = [c for c in item.children if isinstance(c, nodes.bullet_list)]
         item["classes"] = ["daisy-nav-item"]
         link = next(item[0].findall(nodes.reference), None) if item.children else None
+        is_open = on_path or depth < self.show_nav_level - 1
+        if children and link is not None and link.get("refuri") in self.group_uris:
+            for bullets in children:
+                self.decorate_list(bullets, depth + 1)
+            item["classes"] += ["daisy-nav-branch"]
+            self.replace_with_group(link, on_path, is_open)
+            return
         if link is not None:
             link["classes"] += ["daisy-nav-link"]
             # Sphinx marks the current page's own link; an entry whose pages lie
@@ -239,7 +256,30 @@ class NavigationMenu:
         if children:
             item["classes"] += ["daisy-nav-branch"]
             title = link.astext() if link is not None else ""
-            self.add_toggle(item, title, on_path or depth < self.show_nav_level - 1)
+            self.add_toggle(item, title, is_open)
+
+    @staticmethod
+    def replace_with_group(link: nodes.reference, on_path: bool, is_open: bool) -> None:
+        """Swap an index page's link for a button that opens and closes its pages.
+
+        Args:
+            link: The index page's link, replaced in its entry.
+            on_path: Whether the page being read is the index page or below it.
+            is_open: Whether the entry's pages are shown to begin with.
+        """
+        state = ""
+        if "current" in link["classes"]:
+            state = " menu-active"
+        elif on_path:
+            state = " daisy-on-path"
+        # The template is this module's own; format() escapes every value given.
+        html = Markup(GROUP_HTML).format(  # noqa: S704
+            state=state,
+            expanded="true" if is_open else "false",
+            title=link.astext(),
+            icon=ICONS.svg("chevron-right", "size-4"),
+        )
+        link.replace_self(nodes.raw("", str(html), format="html"))
 
     @staticmethod
     def replace_with_current_link(link: nodes.reference) -> None:
@@ -301,6 +341,7 @@ class SiteNavigation:
         collapse: Whether to leave out the children of entries off the
             current page's path.
         includehidden: Whether to include the toctrees marked ``:hidden:``.
+        groups: The index pages the sidebar draws as groups, not links.
     """
 
     def __init__(
@@ -311,6 +352,7 @@ class SiteNavigation:
         maxdepth: int,
         collapse: bool,
         includehidden: bool,
+        groups: frozenset[str] = frozenset(),
     ) -> None:
         self.env = env
         self.docname = docname
@@ -318,6 +360,19 @@ class SiteNavigation:
         self.maxdepth = maxdepth
         self.collapse = collapse
         self.includehidden = includehidden
+        self.groups = groups
+
+    @cached_property
+    def group_uris(self) -> frozenset[str]:
+        """The group pages' addresses, as the menu's links give them.
+
+        Returns:
+            One address for each group page, relative to the page being built.
+        """
+        return frozenset(
+            self.builder.get_relative_uri(self.docname, docname)
+            for docname in self.groups
+        )
 
     @cached_property
     def tree(self) -> nodes.Element | None:
@@ -353,7 +408,7 @@ class SiteNavigation:
         """
         if self.tree is None:
             return Markup()
-        menu = NavigationMenu(show_nav_level)
+        menu = NavigationMenu(show_nav_level, self.group_uris)
         tree = copy.deepcopy(self.tree)
         for bullets in tree.children:
             if isinstance(bullets, nodes.bullet_list):
@@ -435,7 +490,7 @@ class SiteNavigation:
             if bullets is None:
                 return Markup()
             bullets = copy.deepcopy(bullets)
-            NavigationMenu(show_nav_level).decorate(bullets)
+            NavigationMenu(show_nav_level, self.group_uris).decorate(bullets)
             # Sphinx wrote the titles and Docutils escaped them when rendering.
             return Markup(self.builder.render_partial(bullets)["fragment"])  # type: ignore[attr-defined]  # noqa: S704
         return Markup()
@@ -497,7 +552,7 @@ class SiteNavigation:
             )
             if resolved is not None:
                 wrapper += resolved
-        menu = NavigationMenu(show_nav_level)
+        menu = NavigationMenu(show_nav_level, self.group_uris)
         for bullets in wrapper.findall(nodes.bullet_list):
             if not menu.decorated(bullets):
                 menu.decorate(bullets)

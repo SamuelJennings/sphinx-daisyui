@@ -138,3 +138,32 @@ html[data-mode="dark"] .diagram {
 The theme's own text is translatable. Setting `language` in `conf.py` selects the translation, and
 Sphinx reads the theme's messages from the `sphinx` domain with the rest of its own. The catalogue
 template ships in the package at `sphinx_daisyui/locale/sphinx.pot`.
+
+## Index pages in the sidebar
+
+An index page, a page with pages listed below it in a `toctree`, is drawn in the sidebar as a
+link with a toggle at its end. Many index pages hold nothing but a title and the list of the
+pages below them, and a reader gains nothing by opening one. Such a page can be drawn as a group
+instead: one row that opens and closes the pages below it wherever it is pressed.
+
+- **For every index page**, in `conf.py`, with the
+  [`sidebar_index_links`](options.md#sidebar-index-links) theme option set to `False`.
+- **For one page**, with the `sidebar_link` key in its front matter. This wins over the option,
+  either way.
+
+````md
+---
+sidebar_link: false
+---
+
+# Field notes
+
+```{toctree}
+glacier
+moraine
+```
+````
+
+A group page is still built. A link to it from another page still works, and its address still
+opens it. Only the sidebar stops linking to it: previous and next lead past it, and its
+breadcrumb names it without a link. `sidebar_link` on a page with nothing below it has no effect.
