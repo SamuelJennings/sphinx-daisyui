@@ -3,7 +3,11 @@
   <ul>
     <li><a href="{{ pathto(root_doc)|e }}" aria-label="{{ _('Home')|e }}">{{ daisy.icon('book-open', 'size-4') }}</a></li>
     {%- for parent in parents %}
+    {%- if parent.group %}
+    <li><span>{{ parent.title }}</span></li>
+    {%- else %}
     <li><a href="{{ parent.link|e }}">{{ parent.title }}</a></li>
+    {%- endif %}
     {%- endfor %}
     <li aria-current="page"><span class="truncate">{{ title|striptags|e }}</span></li>
   </ul>

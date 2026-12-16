@@ -18,8 +18,14 @@ stops the build when the `layout` option is not a layout code, which `LayoutCode
 
 `SiteNavigation` in `sphinx_daisyui.navigation` reads the site's toctrees once for a page as
 docutils nodes, with Sphinx's `global_toctree_for_doc`. It marks the nodes for the stylesheet,
-adds a toggle beside every entry with pages under it, and renders them once with the builder.
-Nothing is parsed back from HTML.
+adds a toggle at the end of every entry with pages under it, and renders them once with the
+builder. Nothing is parsed back from HTML.
+
+`group_pages` in `sphinx_daisyui.groups` names the index pages drawn as groups, from the
+`sidebar_index_links` option and each page's `sidebar_link` front matter. `SiteNavigation` swaps
+each group's link for a button that opens and closes its pages. `skip_groups` takes group pages
+out of a page's previous and next links and marks their breadcrumbs, which the `breadcrumbs`
+component then writes without a link.
 
 The HTML writer's link takes no `aria-current`, so the link to the current page is swapped for a
 `CurrentLink` node, which the theme registers with `visit_current_link` and
@@ -51,7 +57,9 @@ deeper than `show_toc_level` with `daisy-toc-deep`, and renders them once. `add_
 the templates the result as `daisy.page_toc`, with `daisy.page_toc_count` and
 `daisy.show_toc_level`. `static/scripts/page-toc.js` marks the heading being read with
 `aria-current="location"` and its entries with `daisy-toc-on-path`, which shows the deeper
-headings of that section.
+headings of that section. A heading counts as being read once it reaches the line a jump to it
+stops at: the page's `scroll-padding-top` plus the heading's `scroll-margin-top`, read from the
+styles in use. A followed link marks its own heading until the reader scrolls on.
 
 `LazyMenu` in `sphinx_daisyui.navigation` wraps the site menu as `daisy.navigation`: it is drawn the
 first time a template prints or tests it, once, so a page whose sidebars leave `sidebar-nav` out

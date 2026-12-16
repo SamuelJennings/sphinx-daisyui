@@ -239,6 +239,16 @@ directives.
 - **Default:** `True`
 - **Meaning:** Whether the navigation lists the pages of a `toctree` marked `:hidden:`.
 
+### `sidebar_index_links`
+
+- **Type:** boolean
+- **Default:** `True`
+- **Meaning:** Whether an index page, a page with pages listed below it, is a link in the sidebar.
+  When `False`, its entry is a group instead: pressing anywhere on it opens and closes the pages
+  below it, and nothing in the sidebar leads to the page itself. The page is still built, and
+  previous and next lead past it. A page overrides this with
+  [`sidebar_link`](page.md#index-pages-in-the-sidebar) in its front matter.
+
 ## Header links
 
 The `navbar-nav` component draws a link to each top-level page of the site's table of contents,
