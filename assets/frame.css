@@ -214,8 +214,12 @@ html:not([data-mode-choice]) [data-daisy-mode-icon="auto"] { display: inline-fle
   background: color-mix(in oklab, var(--color-primary) 16%, transparent);
   border-color: transparent;
 }
-/* An index page drawn as a group: the whole row opens and closes its pages. */
-.daisy-nav-branch > .daisy-nav-group {
+/* An index page drawn as a group: the whole row opens and closes its pages. On the
+   group page itself Sphinx wraps the button in a span, which must not become the cell. */
+.daisy-nav-branch > span:has(> .daisy-nav-group) { display: contents; }
+.daisy-nav-branch:has(> span > .daisy-nav-group[aria-expanded="false"]) > .daisy-nav-list { display: none; }
+.daisy-nav-branch > .daisy-nav-group,
+.daisy-nav-branch > span > .daisy-nav-group {
   grid-column: 1 / -1;
   margin: 0;
   width: 100%;
