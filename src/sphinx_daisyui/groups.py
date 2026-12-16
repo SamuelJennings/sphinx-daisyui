@@ -64,7 +64,7 @@ def skip_groups(
             docname = relations[docname][step]
         if docname is None:
             context[key] = None
-        elif docname != (relations[pagename][step]):
+        elif docname != relations[pagename][step]:
             context[key] = {
                 "link": builder.get_relative_uri(pagename, docname),
                 "title": builder.render_partial(builder.env.titles[docname])["title"],  # type: ignore[attr-defined]
