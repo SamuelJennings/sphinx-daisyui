@@ -32,7 +32,8 @@ TOGGLE_HTML = (
     'aria-expanded="{expanded}" aria-label="{label}">{icon}</button>'
 )
 GROUP_HTML = (
-    '<button type="button" class="daisy-nav-link daisy-nav-group daisy-nav-toggle{state}" '
+    '<button type="button" '
+    'class="daisy-nav-link daisy-nav-group daisy-nav-toggle{state}" '
     'aria-expanded="{expanded}"><span class="daisy-nav-group-title">{title}</span>'
     '<span class="daisy-nav-group-icon">{icon}</span></button>'
 )
