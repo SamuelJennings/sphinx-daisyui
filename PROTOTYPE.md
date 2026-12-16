@@ -55,8 +55,9 @@ A group is one `<button>` the width of the row, with the chevron at its end wher
 be. Pressing anywhere on it, or Enter or Space on it, opens and closes the pages below it. It
 looks the same as a link row. When the page being read is the group page itself (reached by a
 link from elsewhere), the group is drawn as the current entry, full width. Sphinx wraps the
-current page's entry in a `<span>` there; `frame.css` gives that span `display: contents` so the
-button stays a cell of the row.
+current page's entry in a `<span class="current">` there. The span stays, since its class marks
+the current entry for site styles and scripts; `frame.css` gives it `display: contents` so the
+button stays a cell of the row. Keep this as the approach in the rebuild.
 
 The page is still built and still opens at its address. Besides the sidebar:
 
@@ -114,6 +115,4 @@ configure the sidebar.
 - `skip_groups` matches breadcrumbs to pages by position and gives up when the counts differ.
 - `groups.py` calls `render_partial` for titles on every page that needs a replacement; the rebuild
   should cache it.
-- The span on the current group page is handled in CSS only; the rebuild may prefer not to write
-  it.
 - The scroll spy's 600ms hold after a click is a guess at smooth scrolling's length.
