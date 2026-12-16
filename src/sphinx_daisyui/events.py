@@ -12,11 +12,11 @@ from sphinx.util.matching import patmatch
 from sphinxcontrib.serializinghtml import SerializingHTMLBuilder
 
 from .brand import Brand
+from .groups import group_pages, skip_groups
 from .icons import ICONS
 from .layout import LayoutCodeError
 from .links import IconLinks, SourceLinks
 from .modes import Modes
-from .groups import group_pages, skip_groups
 from .navigation import HeaderLinks, LazyMenu, PageContents, SiteNavigation
 from .options import ThemeOptions, component_names
 from .search import SearchSettings
