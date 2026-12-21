@@ -38,7 +38,7 @@ uv run pre-commit install
    uv run --group docs sphinx-build -b html -W --keep-going docs docs/_build/html
    ```
 
-5. Add a line to `CHANGELOG.md` under `[Unreleased]` if the change is visible to a site author.
+5. If the change is visible to a site author, record it as a file in `changelog.d/` (run `uvx --from "scriv[toml]" scriv create`, then describe it under `### Added`, `### Changed` or `### Fixed`). Releasing collects the files into `CHANGELOG.md`.
 6. Open a pull request that says what changed and why.
 
 ## Standards
