@@ -6,6 +6,14 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+<!-- scriv-insert-here -->
+
+## [v0.6.1] - 2026-12-28
+
+### Changed
+
+- A draft pull request, and one that changes only documentation or a release, no longer runs the test suite. A change to the code or its configuration still does. A failure of the tests on `main` opens an issue, and a lock file conflict between `main` and an open pull request is resolved automatically.
+
 ## [v0.6.0] - 2026-12-16
 
 ### Added
